@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dist/**','scripts/**','tests/**','website-source.zip','.github/workflows/update.yml']
+    paths: ['dist/**','scripts/**','tests/**','website-source.zip','website-update-v2.zip','.github/workflows/update.yml']
 permissions:
   contents: read
 concurrency:
@@ -28,13 +28,19 @@ jobs:
           if [ ! -f dist/index.html ]; then
             python -m zipfile -e website-source.zip .
           fi
+          if [ ! -f .public-health-v2 ]; then
+            python -m zipfile -e website-update-v2.zip .
+            python scripts/merge_v2.py
+            touch .public-health-v2
+          fi
       - run: python -m unittest discover -s tests
+      - run: node --check dist/app.js && node --check dist/owner.js
       - run: python scripts/scan.py
       - name: Persist source, archive and review queue
         run: |
           git config user.name "public-health-careers-bot"
           git config user.email "public-health-careers-bot@users.noreply.github.com"
-          git add README.md dist scripts/scan.py tests/test_scan.py review_queue.json
+          git add README.md dist scripts/scan.py scripts/merge_v2.py tests/test_scan.py review_queue.json .public-health-v2 jobs-v2.json
           if ! git diff --cached --quiet; then git commit -m "Refresh public health opportunities"; git push; fi
       - uses: actions/upload-pages-artifact@v3
         with:
