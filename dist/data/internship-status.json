@@ -1,0 +1,30 @@
+{
+  "last_run": "2026-12-27T00:47:46.648901+05:30",
+  "results": [
+    {
+      "source": "UNFPA careers",
+      "status": "scanned",
+      "candidates": 0
+    },
+    {
+      "source": "UNICEF vacancies",
+      "status": "scanned",
+      "candidates": 0
+    },
+    {
+      "source": "WHO internship vacancies",
+      "status": "skipped",
+      "reason": "robots.txt unavailable or disallows access"
+    },
+    {
+      "source": "NCDC internships",
+      "status": "skipped",
+      "reason": "robots.txt unavailable or disallows access"
+    },
+    {
+      "source": "PHFI careers",
+      "status": "scanned",
+      "candidates": 0
+    }
+  ]
+}

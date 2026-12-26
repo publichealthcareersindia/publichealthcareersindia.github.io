@@ -1,5 +1,5 @@
 # Trilok | Public Health Careers India
-Independent career board for MPH and PhD public health opportunities in India. No subscriptions or paid APIs are needed.
+Independent career board for public health and community medicine opportunities in India. No subscriptions or paid APIs are needed.
 
 ## Deploy the GitHub Pages version
 1. Sign into your own GitHub account and create a **public** repository named `trilokaiimsjodhpur-pixel.github.io` with default branch `main`. Public repository data is visible to everyone; never upload credentials or applicant information.
@@ -10,7 +10,7 @@ Independent career board for MPH and PhD public health opportunities in India. N
 
 ## Owner-only maintenance
 GitHub's authenticated repository write access is the security boundary. Owner workspace in the site is a local JSON export helper, not a server-side login. Visitors cannot commit files. To add/edit/remove jobs, use the helper, then replace `dist/data/jobs.json` in the repository, or directly edit that file through GitHub's authenticated editor. Never put a token/password in client code.
-The workflow scans public configured HTML recruitment tables only where robots.txt allows access; access failure is recorded, no bypass. Review `review_queue.json` after each scan. Open official notices, confirm active status, MPH/PhD Public Health eligibility, official application URL, India location, experience, salary and deadline; add approved roles via the owner helper or JSON. A candidate is NOT automatically an eligible job. The scanner does not read scanned PDFs or guarantee all sources. Only three sources are configured for scan; other links are directory-only pending suitable access/permissions. For new sources, add a verified career page to sources.json, confirm terms/robots and table support before enabling scan. Candidate dedup uses source and record fingerprint; public dedup uses ID and normalized role/organisation/notification. Expired roles move to archive after the IST end date; the page also hides expired dates without waiting on the scanner. Check actual time-of-day deadlines on the notice. Manual review remains essential. No claim of nationwide completeness.
+The workflow scans public configured HTML recruitment tables only where robots.txt allows access; access failure is recorded, no bypass. Review `review_queue.json` after each scan. Open official notices, confirm active status, MPH/PhD Public Health eligibility, official application URL, India location, experience, salary and deadline; add approved roles via the owner helper or JSON. A candidate is NOT automatically an eligible job. The scanner does not read scanned PDFs or guarantee all sources. Nine job sources are configured for scan; other links are directory-only pending suitable access/permissions. For new sources, add a verified career page to sources.json, confirm terms/robots and table support before enabling scan. Candidate dedup uses source and record fingerprint; public dedup uses ID and normalized role/organisation/notification. Expired roles move to archive after the IST end date; the page also hides expired dates without waiting on the scanner. Check actual time-of-day deadlines on the notice. Manual review remains essential. No claim of nationwide completeness.
 
 ## Local testing
 Run `python -m unittest discover -s tests`, `node --check dist/app.js`, `node --check dist/owner.js`.
@@ -19,3 +19,6 @@ Initial data manually checked against official WB Health and NHSRC notices on 27
 
 ## Expanded public health scope
 Qualification pathways include MPH, PhD, BDS, BSc Nursing, MBBS, MD Community Medicine, AYUSH and relevant allied public health qualifications. Tags are not proof of standalone eligibility. The public discovery section shows clearly unverified notices; only reviewed jobs go into jobs.json. Configured sources are checked every six hours where robots.txt allows. Directory-only and skipped sources require manual review.
+
+## Internships
+Open internships.html for the separate India/worldwide programme directory and unverified internship notices. Owner may edit dist/data/internships.json in GitHub. Programme records are not necessarily open positions. Internship scans are attempted at the six-hour interval; robots and parsing failures are recorded in dist/data/internship-status.json.

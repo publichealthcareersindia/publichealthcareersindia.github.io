@@ -57,7 +57,7 @@ def parse_rows(html,source,today):
     parser=Rows();parser.feed(html); candidates=[]
     for cells,links in parser.rows:
         raw=' | '.join(cells)
-        if not re.search(r'public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position',raw,re.I): continue
+        if not re.search(r'internship|dissertation|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position',raw,re.I): continue
         if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b',raw,re.I): continue
         dates=[]
         for cell in cells:
@@ -108,34 +108,67 @@ def main():
     write(DATA/'discovered.json',list(queue.values()))
     ok=sum(r['status']=='scanned' for r in reports)
     write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned. Candidate notices are displayed separately as unverified; verified job cards require manual eligibility verification. Other sources are directory-only.'})
-if __name__=='__main__': main()
-
-
 def clean_discovered(rows, day):
-    """Remove duplicate notice links, clearly unrelated roles and stale dated rows."""
     unique = {}
     for j in rows:
         raw = j['summary']
         if re.search(r'graphic designer|administrative officer|information technology \(IT\)|PFMS', raw, re.I) and not re.search(r'public.health|community.medicine|epidemiolog|health.policy', raw, re.I):
             continue
-        dates = []
-        for m in re.finditer(r'(?<!\d)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(20\d{2})(?!\d)', raw):
-            try:
-                dates.append(date(int(m[3]), int(m[2]), int(m[1])).isoformat())
-            except ValueError:
-                pass
-        deadline = j.get('deadline_candidate') or max(dates, default=None)
-        if deadline and deadline < day:
-            continue
-        links = j.get('official_links', [])
-        if not links:
-            continue
-        fingerprint = (j['source'], canonical(links[0]))
-        unique[fingerprint] = dict(j, deadline_candidate=deadline)
+        dates=[]
+        for m in re.finditer(r'(?<!\d)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(20\d{2})(?!\d)',raw):
+            try: dates.append(date(int(m[3]),int(m[2]),int(m[1])).isoformat())
+            except ValueError: pass
+        deadline=j.get('deadline_candidate') or max(dates,default=None)
+        if deadline and deadline<day: continue
+        links=j.get('official_links',[])
+        if not links: continue
+        key=(j['source'],canonical(links[0]))
+        unique[key]=dict(j,deadline_candidate=deadline)
     return list(unique.values())
 
-if __name__ == '__main__' and '--validate-only' not in sys.argv:
-    queue_path = ROOT / 'review_queue.json'
-    clean = clean_discovered(read(queue_path), now().date().isoformat())
-    write(queue_path, clean)
-    write(DATA / 'discovered.json', clean)
+def internship_leads(html, source, day):
+    class Anchors(HTMLParser):
+        def __init__(self): super().__init__(); self.href=None; self.words=[]; self.items=[]
+        def handle_starttag(self,tag,attrs):
+            if tag=='a': self.href=dict(attrs).get('href');self.words=[]
+        def handle_data(self,data):
+            if self.href: self.words.append(data)
+        def handle_endtag(self,tag):
+            if tag=='a' and self.href:
+                self.items.append((self.href,' '.join(' '.join(self.words).split())));self.href=None
+    p=Anchors();p.feed(html);result=[]
+    for href,title in p.items:
+        if not re.search(r'\bintern(?:ship)?\b|dissertation',title,re.I): continue
+        if not re.search(r'public.health|health|nutrition|epidemiolog|disease|population|water|sanitation|research|dissertation|global.internship.roster',title,re.I): continue
+        if len(title)<18 or len(title)>350: continue
+        url=urllib.parse.urljoin(source['url'],href)
+        up=urllib.parse.urlsplit(url)
+        if up.scheme!='https' or up.hostname!=urllib.parse.urlsplit(source['url']).hostname: continue
+        if not re.search(r'/job[s]?/|jobdetail|/upload|\.pdf',url,re.I): continue
+        result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True))
+    return result
+
+if __name__=='__main__':
+    main()
+    if '--validate-only' not in sys.argv:
+        day=now().date().isoformat()
+        q=ROOT/'review_queue.json'
+        all_rows=clean_discovered(read(q),day)
+        interns=[j for j in all_rows if re.search(r'\bintern(?:ship)?\b|dissertation',j['summary'],re.I)]
+        jobs=[j for j in all_rows if j not in interns]
+        # Separate internship pages: scan only permitted official HTML links.
+        reports=[]
+        for source in read(DATA/'internship-sources.json'):
+            try:
+                if not permitted(source['url']): raise RuntimeError('robots.txt unavailable or disallows access')
+                page=get(source['url'])
+                found=internship_leads(page,source,day)
+                interns.extend(found)
+                reports.append(dict(source=source['name'],status='scanned',candidates=len(found)))
+            except Exception as e: reports.append(dict(source=source['name'],status='skipped',reason=str(e)[:180]))
+        interns=clean_discovered(interns,day)
+        write(q,all_rows)
+        write(DATA/'discovered.json',jobs)
+        write(DATA/'internship-discovered.json',interns)
+        write(DATA/'internship-status.json',dict(last_run=now().isoformat(),results=reports))
+
