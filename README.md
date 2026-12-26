@@ -16,3 +16,6 @@ The workflow scans public configured HTML recruitment tables only where robots.t
 Run `python -m unittest discover -s tests`, `node --check dist/app.js`, `node --check dist/owner.js`.
 To preview, serve `dist` with `python -m http.server 8000 --directory dist`. Run `python scripts/scan.py` to exercise your permitted live sources, read status.json and review_queue.json. A failed network source must be inspected before claiming operation.
 Initial data manually checked against official WB Health and NHSRC notices on 27 Dec 2026; each listing has original document and official portal. No fabricated listings.
+
+## Expanded public health scope
+Qualification pathways include MPH, PhD, BDS, BSc Nursing, MBBS, MD Community Medicine, AYUSH and relevant allied public health qualifications. Tags are not proof of standalone eligibility. The public discovery section shows clearly unverified notices; only reviewed jobs go into jobs.json. Configured sources are checked every six hours where robots.txt allows. Directory-only and skipped sources require manual review.

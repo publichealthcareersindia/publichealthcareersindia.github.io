@@ -1,9 +1,116 @@
 [
- {"name":"NHSRC","sector":"Government","url":"https://recruitment.nhsrcindia.org/","scan":true},
- {"name":"ICMR","sector":"Research","url":"https://www.icmr.gov.in/employment-opportunities","scan":true},
- {"name":"ICMR-NIHR Jodhpur","sector":"Research","url":"https://nihrjodhpur.icmr.org.in/recruitment.php?lang=en","scan":true},
- {"name":"West Bengal Health","sector":"Government","url":"https://wbhealth.gov.in/","scan":false},
- {"name":"WHO","sector":"International organisation","url":"https://www.who.int/careers","scan":false},
- {"name":"UNICEF India","sector":"International organisation","url":"https://www.unicef.org/india/take-action/vacancies","scan":false},
- {"name":"PATH","sector":"International NGO","url":"https://www.path.org/who-we-are/careers/","scan":false}
+  {
+    "name": "NHSRC",
+    "sector": "Government",
+    "url": "https://recruitment.nhsrcindia.org/",
+    "scan": true
+  },
+  {
+    "name": "ICMR",
+    "sector": "Research",
+    "url": "https://www.icmr.gov.in/employment-opportunities",
+    "scan": true
+  },
+  {
+    "name": "ICMR-NIHR Jodhpur",
+    "sector": "Research",
+    "url": "https://nihrjodhpur.icmr.org.in/recruitment.php?lang=en",
+    "scan": true
+  },
+  {
+    "name": "West Bengal Health",
+    "sector": "Government",
+    "url": "https://wbhealth.gov.in/",
+    "scan": false
+  },
+  {
+    "name": "WHO",
+    "sector": "International organisation",
+    "url": "https://www.who.int/careers",
+    "scan": false
+  },
+  {
+    "name": "UNICEF India",
+    "sector": "International organisation",
+    "url": "https://www.unicef.org/india/take-action/vacancies",
+    "scan": false
+  },
+  {
+    "name": "PATH",
+    "sector": "International NGO",
+    "url": "https://www.path.org/who-we-are/careers/",
+    "scan": false
+  },
+  {
+    "name": "AIIMS New Delhi – Recruitment",
+    "sector": "Government",
+    "url": "https://aiims.edu/index.php?Itemid=2775&id=2034&lang=hi&option=com_content&view=article",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Official homepage",
+    "sector": "Government",
+    "url": "https://www.aiimsjodhpur.edu.in/",
+    "scan": false
+  },
+  {
+    "name": "NCDC Vacancies",
+    "sector": "Government",
+    "url": "https://ncdc.mohfw.gov.in/includes/Work_With_Us/Vacancies.php",
+    "scan": true
+  },
+  {
+    "name": "NHM Uttar Pradesh",
+    "sector": "Government",
+    "url": "https://nhm.up.gov.in/Home/Opportunities",
+    "scan": true
+  },
+  {
+    "name": "NHM Kerala – State-level recruitment",
+    "sector": "Government",
+    "url": "https://arogyakeralam.gov.in/2020/04/07/state-level/",
+    "scan": true
+  },
+  {
+    "name": "Ministry of Health & Family Welfare",
+    "sector": "Government",
+    "url": "https://www.mohfw-dohfw.gov.in/offerings/vacancies?persona=For+Allied+Health+Professionals",
+    "scan": true
+  },
+  {
+    "name": "ICMR Recruitment Portal",
+    "sector": "Research",
+    "url": "https://recruit.icmr.org.in/",
+    "scan": false
+  },
+  {
+    "name": "Public Health Foundation of India",
+    "sector": "Research",
+    "url": "https://phfi.org/work-with-us",
+    "scan": false
+  },
+  {
+    "name": "IIPH Shillong",
+    "sector": "University",
+    "url": "https://iiphs.ac.in/career/careers-at-iiph/",
+    "scan": false
+  },
+  {
+    "name": "Clinton Health Access Initiative",
+    "sector": "International NGO",
+    "url": "https://www.clintonhealthaccess.org/join-our-team/",
+    "scan": false
+  },
+  {
+    "name": "Jhpiego",
+    "sector": "International NGO",
+    "url": "https://career.jhpiego.org/",
+    "scan": false
+  },
+  {
+    "name": "Piramal Foundation",
+    "sector": "National NGO",
+    "url": "https://www.piramalfoundation.org/jobs",
+    "scan": true
+  }
 ]
