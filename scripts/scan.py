@@ -109,3 +109,33 @@ def main():
     ok=sum(r['status']=='scanned' for r in reports)
     write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned. Candidate notices are displayed separately as unverified; verified job cards require manual eligibility verification. Other sources are directory-only.'})
 if __name__=='__main__': main()
+
+
+def clean_discovered(rows, day):
+    """Remove duplicate notice links, clearly unrelated roles and stale dated rows."""
+    unique = {}
+    for j in rows:
+        raw = j['summary']
+        if re.search(r'graphic designer|administrative officer|information technology \(IT\)|PFMS', raw, re.I) and not re.search(r'public.health|community.medicine|epidemiolog|health.policy', raw, re.I):
+            continue
+        dates = []
+        for m in re.finditer(r'(?<!\d)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(20\d{2})(?!\d)', raw):
+            try:
+                dates.append(date(int(m[3]), int(m[2]), int(m[1])).isoformat())
+            except ValueError:
+                pass
+        deadline = j.get('deadline_candidate') or max(dates, default=None)
+        if deadline and deadline < day:
+            continue
+        links = j.get('official_links', [])
+        if not links:
+            continue
+        fingerprint = (j['source'], canonical(links[0]))
+        unique[fingerprint] = dict(j, deadline_candidate=deadline)
+    return list(unique.values())
+
+if __name__ == '__main__' and '--validate-only' not in sys.argv:
+    queue_path = ROOT / 'review_queue.json'
+    clean = clean_discovered(read(queue_path), now().date().isoformat())
+    write(queue_path, clean)
+    write(DATA / 'discovered.json', clean)
