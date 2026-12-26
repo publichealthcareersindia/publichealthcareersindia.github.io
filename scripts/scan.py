@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Conservative six-hour official-source discovery, archival and validation."""
+import json, re, hashlib, sys, urllib.request, urllib.parse, urllib.robotparser
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
+from pathlib import Path
+from html.parser import HTMLParser
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/'dist/data'
+AGENT='TrilokPublicHealthCareersBot/1.0'
+def read(p): return json.loads(p.read_text())
+def write(p,v): p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+def now(): return datetime.now(ZoneInfo('Asia/Kolkata'))
+def canonical(url):
+    p=urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip('/'),p.query,''))
+def key(j): return (re.sub(r'\W','',j['title'].lower()),re.sub(r'\W','',j['organization'].lower()),canonical(j['notification']))
+def dedupe(rows):
+    found={}; ids=set()
+    for j in rows:
+        if j['id'] in ids: continue
+        ids.add(j['id']); found.setdefault(key(j),j)
+    return list(found.values())
+def archive(active,old,today):
+    keep=[]; expired=list(old)
+    for j in dedupe(active):
+        if j.get('status')=='archived' or j['deadline']<today:
+            expired.append(dict(j,status='archived'))
+        else: keep.append(j)
+    ids={j['id'] for j in keep}; return keep,[j for j in dedupe(expired) if j['id'] not in ids]
+def validate(j):
+    required=['id','title','organization','sector','type','state','location','degree','eligibility','experience','deadline','notification','apply','verified','status']
+    for field in required:
+        if not j.get(field): raise ValueError('Missing '+field)
+    for field in ['deadline','verified']: date.fromisoformat(j[field])
+    if not set(j['degree'])<= {'MPH','PhD'}: raise ValueError('Not an MPH/PhD role')
+    for field in ['notification','apply']:
+        p=urllib.parse.urlsplit(j[field])
+        if p.scheme!='https' or not p.hostname or p.username: raise ValueError('Unsafe official URL')
+    if j['status'] not in ('active','archived'): raise ValueError('Bad status')
+    return j
+class Rows(HTMLParser):
+    def __init__(self): super().__init__(); self.rows=[]; self.row=None; self.cell=None; self.links=[]; self.anchor=None
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if tag=='tr': self.row=[]; self.links=[]
+        if tag in ('td','th') and self.row is not None: self.cell=[]
+        if tag=='a' and self.row is not None and attrs.get('href'): self.anchor=attrs['href']; self.links.append(self.anchor)
+    def handle_data(self,data):
+        if self.cell is not None: self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ('td','th') and self.cell is not None:
+            self.row.append(' '.join(' '.join(self.cell).split()));self.cell=None
+        if tag=='tr' and self.row is not None:
+            self.rows.append((self.row,self.links));self.row=None;self.cell=None
+def parse_rows(html,source,today):
+    parser=Rows();parser.feed(html); candidates=[]
+    for cells,links in parser.rows:
+        raw=' | '.join(cells)
+        if not re.search(r'public.health|health.policy|adolescent.health|epidemiolog|health.system|health.research|community.health|health.program|scientist|consultant|project.position|research.position',raw,re.I): continue
+        if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b',raw,re.I): continue
+        dates=[]
+        for cell in cells:
+            for fmt in ('%d/%m/%Y','%d-%m-%Y','%b. %d, %Y','%b %d, %Y','%B %d, %Y','%Y-%m-%d'):
+                try: dates.append(datetime.strptime(cell,fmt).date().isoformat());break
+                except ValueError: pass
+        deadline=max(dates,default='')
+        if deadline and deadline<today: continue
+        official=[]
+        for link in links:
+            url=urllib.parse.urljoin(source['url'],link)
+            p=urllib.parse.urlsplit(url)
+            if p.scheme=='https' and p.netloc==urllib.parse.urlsplit(source['url']).netloc and not re.search(r'login|signup|javascript:',url,re.I): official.append(url)
+        if not official: continue
+        ident=hashlib.sha256((source['name']+'|'+raw+'|'+official[0]).encode()).hexdigest()[:20]
+        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True})
+    return candidates
+def get(url):
+    req=urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/html, text/plain'})
+    with urllib.request.urlopen(req,timeout=20) as r:
+        if urllib.parse.urlsplit(r.url).hostname!=urllib.parse.urlsplit(url).hostname: raise RuntimeError('Cross-host redirect refused')
+        return r.read(2_000_001).decode('utf-8',errors='replace')[:2_000_000]
+def permitted(url):
+    p=urllib.parse.urlsplit(url); robots=f'{p.scheme}://{p.netloc}/robots.txt'
+    rp=urllib.robotparser.RobotFileParser()
+    try: rp.parse(get(robots).splitlines())
+    except Exception: return False
+    return rp.can_fetch(AGENT,url)
+def main():
+    day=now().date().isoformat()
+    active=read(DATA/'jobs.json'); old=read(DATA/'archive.json')
+    for j in active+old: validate(j)
+    active,old=archive(active,old,day)
+    write(DATA/'jobs.json',active);write(DATA/'archive.json',old)
+    if '--validate-only' in sys.argv: return
+    pending=ROOT/'review_queue.json'
+    queue={j['id']:j for j in read(pending) if not j.get('deadline_candidate') or j['deadline_candidate']>=day}
+    reports=[]
+    for s in read(DATA/'sources.json'):
+        if not s['scan']: continue
+        try:
+            if not permitted(s['url']): raise RuntimeError('robots.txt unavailable or disallows access')
+            rows=parse_rows(get(s['url']),s,day)
+            for j in rows: queue.setdefault(j['id'],j)
+            reports.append({'source':s['name'],'status':'scanned','candidates':len(rows)})
+        except Exception as e: reports.append({'source':s['name'],'status':'skipped','reason':str(e)[:220]})
+    write(pending,list(queue.values()))
+    ok=sum(r['status']=='scanned' for r in reports)
+    write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned. Candidate notices are collected into an owner review queue; publication requires manual eligibility verification. Other sources are directory-only.'})
+if __name__=='__main__': main()

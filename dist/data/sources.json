@@ -1,0 +1,9 @@
+[
+ {"name":"NHSRC","sector":"Government","url":"https://recruitment.nhsrcindia.org/","scan":true},
+ {"name":"ICMR","sector":"Research","url":"https://www.icmr.gov.in/employment-opportunities","scan":true},
+ {"name":"ICMR-NIHR Jodhpur","sector":"Research","url":"https://nihrjodhpur.icmr.org.in/recruitment.php?lang=en","scan":true},
+ {"name":"West Bengal Health","sector":"Government","url":"https://wbhealth.gov.in/","scan":false},
+ {"name":"WHO","sector":"International organisation","url":"https://www.who.int/careers","scan":false},
+ {"name":"UNICEF India","sector":"International organisation","url":"https://www.unicef.org/india/take-action/vacancies","scan":false},
+ {"name":"PATH","sector":"International NGO","url":"https://www.path.org/who-we-are/careers/","scan":false}
+]

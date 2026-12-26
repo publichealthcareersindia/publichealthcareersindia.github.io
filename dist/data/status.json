@@ -1,0 +1,21 @@
+{
+  "last_run": "2026-12-27T00:30:27.029462+05:30",
+  "results": [
+    {
+      "source": "NHSRC",
+      "status": "scanned",
+      "candidates": 5
+    },
+    {
+      "source": "ICMR",
+      "status": "scanned",
+      "candidates": 7
+    },
+    {
+      "source": "ICMR-NIHR Jodhpur",
+      "status": "skipped",
+      "reason": "robots.txt unavailable or disallows access"
+    }
+  ],
+  "note": "2/3 configured sources scanned. Candidate notices are collected into an owner review queue; publication requires manual eligibility verification. Other sources are directory-only."
+}

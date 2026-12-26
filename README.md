@@ -1,2 +1,18 @@
-# trilokaiimsjodhpur-pixel.github.io
-Independent public health career portal for MPH and PhD professionals in India.
+# Trilok | Public Health Careers India
+Independent career board for MPH and PhD public health opportunities in India. No subscriptions or paid APIs are needed.
+
+## Deploy the GitHub Pages version
+1. Sign into your own GitHub account and create a **public** repository named `trilokaiimsjodhpur-pixel.github.io` with default branch `main`. Public repository data is visible to everyone; never upload credentials or applicant information.
+2. Upload all files in this package, including the hidden `.github/workflows/update.yml` directory (use Git or GitHub Desktop). Ignore the Sites-specific `.openai` manifest.
+3. Settings → Pages → Build and deployment → Source: GitHub Actions. Enable Actions and allow the workflow its declared contents write permission. Do not grant write access to anyone else.
+4. Actions → Refresh public health careers → Run workflow. Verify scan log, changes, artifact, and deployment. URL will be `https://trilokaiimsjodhpur-pixel.github.io/`.
+5. After verifying the live results and links, add the URL to Instagram bio. GitHub schedules at UTC minute 17 every 6 hours (05:47, 11:47, 17:47, 23:47 IST); schedules may be delayed or disabled after inactivity.
+
+## Owner-only maintenance
+GitHub's authenticated repository write access is the security boundary. Owner workspace in the site is a local JSON export helper, not a server-side login. Visitors cannot commit files. To add/edit/remove jobs, use the helper, then replace `dist/data/jobs.json` in the repository, or directly edit that file through GitHub's authenticated editor. Never put a token/password in client code.
+The workflow scans public configured HTML recruitment tables only where robots.txt allows access; access failure is recorded, no bypass. Review `review_queue.json` after each scan. Open official notices, confirm active status, MPH/PhD Public Health eligibility, official application URL, India location, experience, salary and deadline; add approved roles via the owner helper or JSON. A candidate is NOT automatically an eligible job. The scanner does not read scanned PDFs or guarantee all sources. Only three sources are configured for scan; other links are directory-only pending suitable access/permissions. For new sources, add a verified career page to sources.json, confirm terms/robots and table support before enabling scan. Candidate dedup uses source and record fingerprint; public dedup uses ID and normalized role/organisation/notification. Expired roles move to archive after the IST end date; the page also hides expired dates without waiting on the scanner. Check actual time-of-day deadlines on the notice. Manual review remains essential. No claim of nationwide completeness.
+
+## Local testing
+Run `python -m unittest discover -s tests`, `node --check dist/app.js`, `node --check dist/owner.js`.
+To preview, serve `dist` with `python -m http.server 8000 --directory dist`. Run `python scripts/scan.py` to exercise your permitted live sources, read status.json and review_queue.json. A failed network source must be inspected before claiming operation.
+Initial data manually checked against official WB Health and NHSRC notices on 27 Dec 2026; each listing has original document and official portal. No fabricated listings.
