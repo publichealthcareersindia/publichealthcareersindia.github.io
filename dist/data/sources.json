@@ -50,8 +50,50 @@
   {
     "name": "AIIMS Jodhpur – Official homepage",
     "sector": "Government",
-    "url": "https://www.aiimsjodhpur.edu.in/",
+    "url": "https://aiimsjodhpur.edu.in/",
     "scan": false
+  },
+  {
+    "name": "AIIMS Jodhpur – Research recruitment",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/research-rec.php",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Faculty – Direct",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/fac-d-rec.php",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Faculty – Contract",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/fac-c-rec.php",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Faculty – Deputation",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/fac-dep-rec.php",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Fellowship",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/fellowship-rec.php",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Non-faculty recruitment",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/non-fac-rec.php",
+    "scan": true
+  },
+  {
+    "name": "AIIMS Jodhpur – Deputation",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/deputation-rec.php",
+    "scan": true
   },
   {
     "name": "NCDC Vacancies",
