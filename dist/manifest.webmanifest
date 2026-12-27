@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Public Health Careers India",
+  "short_name": "PH Careers",
+  "description": "Independent public health jobs, internships and career resources.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a4234",
+  "lang": "en",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "public-health-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
