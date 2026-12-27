@@ -2,10 +2,10 @@
 Independent career board for public health and community medicine opportunities in India. No subscriptions or paid APIs are needed.
 
 ## Deploy the GitHub Pages version
-1. Sign into your own GitHub account and create a **public** repository named `trilokaiimsjodhpur-pixel.github.io` with default branch `main`. Public repository data is visible to everyone; never upload credentials or applicant information.
+1. Sign into your own GitHub account and create a **public** repository named `publichealthcareersindia.github.io` with default branch `main`. Public repository data is visible to everyone; never upload credentials or applicant information.
 2. Upload all files in this package, including the hidden `.github/workflows/update.yml` directory (use Git or GitHub Desktop). Ignore the Sites-specific `.openai` manifest.
 3. Settings → Pages → Build and deployment → Source: GitHub Actions. Enable Actions and allow the workflow its declared contents write permission. Do not grant write access to anyone else.
-4. Actions → Refresh public health careers → Run workflow. Verify scan log, changes, artifact, and deployment. URL will be `https://trilokaiimsjodhpur-pixel.github.io/`.
+4. Actions → Refresh public health careers → Run workflow. Verify scan log, changes, artifact, and deployment. URL will be `https://publichealthcareersindia.github.io/`.
 5. After verifying the live results and links, add the URL to Instagram bio. GitHub schedules at UTC minute 17 every 6 hours (05:47, 11:47, 17:47, 23:47 IST); schedules may be delayed or disabled after inactivity.
 
 ## Owner-only maintenance
