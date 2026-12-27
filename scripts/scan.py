@@ -53,7 +53,36 @@ class Rows(HTMLParser):
             self.row.append(' '.join(' '.join(self.cell).split()));self.cell=None
         if tag=='tr' and self.row is not None:
             self.rows.append((self.row,self.links));self.row=None;self.cell=None
+def is_aiims_jodhpur_source(source):
+    return urllib.parse.urlsplit(source['url']).hostname in ('aiimsjodhpur.edu.in','www.aiimsjodhpur.edu.in') and urllib.parse.urlsplit(source['url']).path.endswith('-rec.php')
+
+def parse_aiims_jodhpur(html,source,today):
+    parser=Rows();parser.feed(html); candidates=[]; header=False
+    trusted={'aiimsjodhpur.edu.in','www.aiimsjodhpur.edu.in','rec.aiimsjodhpur.edu.in'}
+    for cells,links in parser.rows:
+        if len(cells)>=6 and 'subject' in cells[1].lower() and 'status' in cells[5].lower():
+            header=True;continue
+        if len(cells)<6 or cells[5].strip().lower() not in ('live','open','active'): continue
+        if not cells[1].strip(): continue
+        deadline=None
+        for fmt in ('%d-%m-%Y','%d/%m/%Y','%Y-%m-%d','%d.%m.%Y','%d %b %Y','%d %B %Y'):
+            try: deadline=datetime.strptime(cells[3],fmt).date().isoformat();break
+            except ValueError: pass
+        if deadline and deadline<today: continue
+        official=[]
+        for href in links:
+            url=urllib.parse.urljoin(source['url'],href)
+            p=urllib.parse.urlsplit(url)
+            if p.scheme=='https' and p.hostname in trusted and not p.username and not re.search(r'login|signup|javascript:|#',url,re.I) and canonical(url)!=canonical(source['url']):
+                official.append(url)
+        official=list(dict.fromkeys(official))[:1]+[source['url']]
+        ident=hashlib.sha256((source['name']+'|'+cells[0]+'|'+cells[1]).encode()).hexdigest()[:20]
+        candidates.append({'id':ident,'source':source['name'],'summary':' | '.join(cells[:7]),'deadline_candidate':deadline,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'aiims_live_notice':True})
+    if not header and not candidates: raise RuntimeError('AIIMS recruitment table not recognized; official page requires manual review')
+    return candidates
+
 def parse_rows(html,source,today):
+    if is_aiims_jodhpur_source(source): return parse_aiims_jodhpur(html,source,today)
     parser=Rows();parser.feed(html); candidates=[]
     for cells,links in parser.rows:
         raw=' | '.join(cells)
@@ -101,7 +130,9 @@ def main():
         try:
             if not permitted(s['url']): raise RuntimeError('robots.txt unavailable or disallows access')
             rows=parse_rows(get(s['url']),s,day)
-            for j in rows: queue.setdefault(j['id'],j)
+            if is_aiims_jodhpur_source(s):
+                queue={k:v for k,v in queue.items() if v['source']!=s['name']}
+            for j in rows: queue[j['id']]=j
             reports.append({'source':s['name'],'status':'scanned','candidates':len(rows)})
         except Exception as e: reports.append({'source':s['name'],'status':'skipped','reason':str(e)[:220]})
     write(pending,list(queue.values()))
@@ -112,6 +143,10 @@ def clean_discovered(rows, day):
     unique = {}
     for j in rows:
         raw = j['summary']
+        if j.get('aiims_live_notice'):
+            if not j.get('deadline_candidate') or j['deadline_candidate']>=day:
+                unique[(j['source'],j['id'])]=j
+            continue
         if re.search(r'graphic designer|administrative officer|information technology \(IT\)|PFMS', raw, re.I) and not re.search(r'public.health|community.medicine|epidemiolog|health.policy', raw, re.I):
             continue
         dates=[]
