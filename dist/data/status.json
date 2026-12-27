@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-27T16:27:21.153040+05:30",
+  "last_run": "2026-12-27T16:43:33.775676+05:30",
   "results": [
     {
       "source": "NHSRC",
@@ -43,9 +43,9 @@
     },
     {
       "source": "Piramal Foundation",
-      "status": "skipped",
-      "reason": "robots.txt unavailable or disallows access"
+      "status": "scanned",
+      "candidates": 0
     }
   ],
-  "note": "3/9 configured sources scanned. Candidate notices are displayed separately as unverified; verified job cards require manual eligibility verification. Other sources are directory-only."
+  "note": "4/9 configured sources scanned. Candidate notices are displayed separately as unverified; verified job cards require manual eligibility verification. Other sources are directory-only."
 }
