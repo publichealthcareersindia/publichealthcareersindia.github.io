@@ -4,7 +4,10 @@ const ctx=vm.createContext({console,Date,Set,Object,Array,String,Number,Math,JSO
 vm.runInContext(src,ctx);
 assert.equal(vm.runInContext("quote_(30,'Text chat')",ctx),49.5);
 assert.equal(vm.runInContext("quote_(60,'Voice call')",ctx),200);
-assert.equal(vm.runInContext("quote_(60,'Text chat')",ctx),99);
+assert.throws(()=>vm.runInContext("quote_(60,'Text chat')",ctx));
+assert.equal(vm.runInContext("Object.keys(SESSION_OPTIONS).length",ctx),5);
+assert.equal(vm.runInContext("Object.values(SESSION_OPTIONS).filter(s=>s.mode==='Text chat').length",ctx),1);
+assert.equal(vm.runInContext("Object.values(SESSION_OPTIONS).every(s=>quote_(s.minutes,s.mode)>0)",ctx),true);
 assert.equal(vm.runInContext("quote_(30,'Voice call')",ctx),100);
 assert.equal(vm.runInContext("quote_(30,'Video call')",ctx),150);
 assert.equal(vm.runInContext("quote_(60,'Video call')",ctx),300);
