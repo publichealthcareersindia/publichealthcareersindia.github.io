@@ -1,0 +1,251 @@
+"""Bounded, fail-closed official notice checks; no API, credentials or AI guesses."""
+import hashlib, html, json, re, subprocess, time, unicodedata
+import urllib.parse, urllib.request, urllib.robotparser, urllib.error
+from datetime import date, datetime
+from html.parser import HTMLParser
+
+METHOD = 'automated-official-source'
+AGENT = 'TrilokPublicHealthCareersBot/1.0'
+MAX_BYTES = 8_000_000
+RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*medicine|preventive[\s-]*medicine|epidemiolog|biostatistic|health[\s-]*(?:policy|system|program|management|promotion|econom|research)|human resources for health|adolescent health|maternal health|child health|global health|population health|disease surveillance|nutrition|immunization|reproductive health', re.I)
+ROLE = re.compile(r'\b(?:consultant|scientist|manager|officer|coordinator|research assistant|research associate|project assistant|analyst|faculty|professor|nurse|intern(?:ship)?|fellow(?:ship)?|dissertation|specialist|associate|advisor|researcher)\b', re.I)
+INTERNSHIP = re.compile(r'\bintern(?:ship)?\b|\bdissertation\b', re.I)
+FELLOWSHIP = re.compile(r'\bfellow(?:ship)?\b', re.I)
+DEGREES = {
+    'MPH': r'\bMPH\b|master(?:’s|\'s|s)?\s+(?:in|of)\s+public health',
+    'MBBS': r'\bMBBS\b', 'BDS': r'\bBDS\b', 'PhD': r'\bPh\.?\s*D\.?\b',
+    'MD Community Medicine': r'\bMD\b.{0,30}community medicine',
+    'BSc Nursing': r'\bB\.?\s*Sc\.?\s*(?:\(nursing\)|nursing)\b',
+    'MSc Nursing': r'\bM\.?\s*Sc\.?\s*(?:\(nursing\)|nursing)\b',
+    'AYUSH': r'\bAYUSH\b|\bBAMS\b|\bBHMS\b',
+    'Health Management': r'health(?:care| and hospital)?\s+(?:management|administration)',
+    'Biostatistics / Epidemiology': r'\b(?:biostatistics|epidemiology)\b',
+}
+EDUCATION = re.compile(r'\b(?:bachelor|master|undergraduate|postgraduate|graduate|degree|doctoral|enrolled|student|university|MBBS|BDS|MPH|PhD|AYUSH|nursing)\b', re.I)
+QUAL_LABEL = r'(?:(?:minimum|essential|required|educational|academic)\s+)?(?:qualifications?(?:,\s*skills\s+and\s+experience)?|eligibility(?:\s+criteria)?|education(?:\s+requirements?)?|who can apply)'
+DEADLINE_LABEL = r'(?:last\s+date(?:\s+(?:for|of|to)\s+(?:receipt|receiving|submission|submitting|apply|application(?:s)?)(?:\s+of\s+applications?)?)?|application\s+deadline|closing\s+date|apply\s+by|deadline(?:\s+for\s+applications?)?)'
+DATE_RE = re.compile(r'\b(?:20\d{2}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?[ ,]+20\d{2}|[A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?[ ,]+20\d{2})\b',re.I)
+CLOSED = re.compile(r'\b(?:applications?\s+(?:are|is|have been|has been)\s+(?:closed|withdrawn|cancelled)|vacancy\s+(?:cancelled|closed)|recruitment\s+(?:cancelled|withdrawn)|no longer accepting applications|position has been filled|job is no longer available)\b', re.I)
+
+def normalized(s):
+    return ' '.join(re.findall(r'[a-z0-9]+', unicodedata.normalize('NFKC',s).lower()))
+
+def clean(s): return ' '.join(html.unescape(s or '').split())
+
+def canonical(url):
+    p=urllib.parse.urlsplit(url); host=(p.hostname or '').removeprefix('www.')
+    return urllib.parse.urlunsplit(('https',host,p.path.rstrip('/'),p.query,''))
+
+def origin_ok(url, source):
+    try:
+        p=urllib.parse.urlsplit(url); base=urllib.parse.urlsplit(source)
+        return p.scheme=='https' and p.hostname==base.hostname and p.port in (None,443) and not p.username and not p.password and not p.fragment
+    except ValueError: return False
+
+def parse_date(v):
+    v=clean(v); v=re.sub(r'(?<=\d)(?:st|nd|rd|th)\b','',v,flags=re.I).replace(',',' ').replace('. ', ' ')
+    v=clean(v)
+    for fmt in ('%Y-%m-%d','%d/%m/%Y','%d-%m-%Y','%d.%m.%Y','%d %b %Y','%d %B %Y','%b %d %Y','%B %d %Y'):
+        try: return datetime.strptime(v,fmt).date().isoformat()
+        except ValueError: pass
+    return None
+
+def explicit_deadlines(text):
+    # A date must follow a closing/deadline label, never a posting date or an unrelated date.
+    found=set()
+    for label in re.finditer(DEADLINE_LABEL, text, re.I):
+        prefix=text[label.end():label.end()+120]
+        m=DATE_RE.search(prefix)
+        if not m or m.start()>70: continue
+        between=prefix[:m.start()]
+        if re.search(r'[.;]|\b(?:extended|extension)\b',between,re.I): continue
+        d=parse_date(m.group());
+        if d: found.add(d)
+    return found
+
+class SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not origin_ok(newurl,req.full_url): raise ValueError('Cross-origin redirect refused')
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+class DetailHTML(HTMLParser):
+    def __init__(self): super().__init__(convert_charrefs=True); self.parts=[]; self.json=[]; self.skip=0; self.ld=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag in ('script','style','noscript'): self.skip+=1
+        if tag=='script' and a.get('type','').lower()=='application/ld+json': self.ld=[]
+        if tag in ('p','br','li','h1','h2','h3','h4','tr','div'): self.parts.append('\n')
+    def handle_endtag(self,tag):
+        if tag=='script' and self.ld is not None:
+            try: self.json.append(json.loads(''.join(self.ld)))
+            except (ValueError,TypeError): pass
+            self.ld=None
+        if tag in ('script','style','noscript'): self.skip=max(0,self.skip-1)
+        if tag in ('p','li','h1','h2','h3','h4','tr','div'): self.parts.append('\n')
+    def handle_data(self,data):
+        if self.ld is not None:self.ld.append(data)
+        if not self.skip:self.parts.append(data+' ')
+
+def postings(obj):
+    if isinstance(obj,list):
+        for x in obj: yield from postings(x)
+    if isinstance(obj,dict):
+        t=obj.get('@type',[]); t=[t] if isinstance(t,str) else t
+        if isinstance(t,list) and 'JobPosting' in t: yield obj
+        if '@graph' in obj: yield from postings(obj['@graph'])
+
+def html_detail(s):
+    p=DetailHTML();p.feed(s);return clean(' '.join(p.parts)), [j for obj in p.json for j in postings(obj)]
+
+def extract_payload(payload,content_type):
+    if payload.startswith(b'%PDF-'):
+        # Poppler reads only bounded text pages, never executes document scripts.
+        result=subprocess.run(['pdftotext','-f','1','-l','15','-layout','-','-'],input=payload,capture_output=True,timeout=8,check=True)
+        return clean(result.stdout.decode('utf-8','replace')), []
+    if 'html' not in content_type and b'<html' not in payload[:1000].lower(): raise ValueError('Unsupported detail document')
+    return html_detail(payload.decode('utf-8','replace'))
+
+class Reader:
+    def __init__(self): self.opener=urllib.request.build_opener(SameHostRedirect());self.robots={};self.count=0
+    def raw(self,url,limit):
+        req=urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,application/pdf,text/plain'})
+        with self.opener.open(req,timeout=10) as r:
+            if not origin_ok(r.url,url): raise ValueError('Redirect refused')
+            data=r.read(limit+1)
+            if len(data)>limit: raise ValueError('Document exceeds safe limit')
+            return data,r.headers.get('Content-Type','')
+    def allowed(self,url):
+        p=urllib.parse.urlsplit(url); base=f'{p.scheme}://{p.netloc}'
+        if base not in self.robots:
+            rp=urllib.robotparser.RobotFileParser()
+            try:
+                data,kind=self.raw(base+'/robots.txt',500_000)
+                if 'html' in kind or data.lstrip().lower().startswith(b'<'):raise ValueError('Non-robots response')
+                rp.parse(data.decode('utf-8','replace').splitlines());self.robots[base]=rp
+            except urllib.error.HTTPError as e:
+                # Explicit missing robots file is not an access denial. 401/403/429,
+                # 5xx and transport errors all remain fail-closed.
+                self.robots[base]=True if e.code in (404,410) else None
+            except Exception: self.robots[base]=None
+        rp=self.robots[base];return rp is True or bool(rp and rp.can_fetch(AGENT,url))
+    def detail(self,url):
+        if not self.allowed(url): raise ValueError('Official document access not permitted')
+        self.count+=1
+        return extract_payload(*self.raw(url,MAX_BYTES))
+
+def qualification_block(text):
+    # Start only at an explicit criteria label, not an incidental keyword in job duties.
+    for m in re.finditer(r'\b'+QUAL_LABEL+r'\s*(?:[:–—-]|(?=(?:[•●▪]|\(?[0-9]+[.)]|(?:only|a |an |the |minimum|bachelor|master|degree|MBBS|BDS|MPH|PhD|enrolled|students?|graduate|postgraduate|at least)\b)))',text,re.I):
+        block=text[m.end():m.end()+1800]
+        stop=re.search(r'\b(?:how to apply|application procedure|job responsibilities|key responsibilities|remuneration|work location|salary|selection process|age limit|desirable qualifications?|preferred qualifications?)\b',block,re.I)
+        if stop: block=block[:stop.start()]
+        if len(block)>=30 and EDUCATION.search(block): return block
+    return ''
+
+def degree_tags(block):
+    # Mentions are pathways, not a decision that a person qualifies. Exclude expressly negative contexts.
+    tags=[]
+    for name,pat in DEGREES.items():
+        for m in re.finditer(pat,block,re.I):
+            around=block[max(0,m.start()-35):m.end()+40]
+            if not re.search(r'\b(?:not eligible|not accepted|not considered|not required|excluded|ineligible)\b',around,re.I): tags.append(name);break
+    return tags
+
+def single_title(title):
+    return 12<=len(title)<=220 and ROLE.search(title) and RELEVANCE.search(title) and not re.search(r'\b(?:various|multiple|several)\s+(?:posts?|positions?|vacanc)|\bpositions\s+of\b|\bposts\s+of\b|\b(?:corrigendum|cancellation|result|shortlist|interview schedule|extension notice|merit list)\b',title,re.I)
+
+def row_title(candidate):
+    cells=candidate.get('cells',[]);source=candidate['source']
+    if source=='NHSRC' and len(cells)>=4:
+        return clean(cells[1]),parse_date(cells[3])
+    if candidate.get('aiims_live_notice') and len(cells)>=6 and cells[5].strip().lower() in ('live','open','active'):
+        return clean(cells[1]),parse_date(cells[3])
+    if source=='ICMR' and len(cells)>=6 and cells[3].strip().lower()=='open':
+        title=clean(cells[1]); title=re.sub(r'^advertisement\s+(?:\([^)]{1,110}\)\s*)?(?:for\s+(?:engagement\s+of|recruitment\s+of|the position of|position of)\s+)?','',title,flags=re.I)
+        return title,parse_date(cells[5])
+    title=clean(candidate.get('title',''))
+    if not title:
+        plausible=[clean(v) for v in cells if single_title(clean(v))]
+        if len(plausible)==1:title=plausible[0]
+    return title,None
+
+def choose_post(postings_,hint):
+    if len(postings_)!=1:return None
+    p=postings_[0];title=clean(p.get('title','')) if isinstance(p.get('title'),str) else ''
+    if not single_title(title):return None
+    if hint and normalized(title)!=normalized(hint) and normalized(hint) not in normalized(title):return None
+    return p
+
+def verify(candidate, source, body, structured, day, url):
+    hint, listed_deadline=row_title(candidate)
+    if CLOSED.search(body):return None
+    post=choose_post(structured,hint)
+    if post:
+        title=clean(post['title']); raw_date=post.get('validThrough','')
+        if not isinstance(raw_date,str):return None
+        deadline=parse_date(raw_date[:10]); q=post.get('qualifications','');e=post.get('educationRequirements','')
+        if isinstance(e,dict):e=e.get('credentialCategory','')
+        criteria=clean(' '.join(x for x in (q,e) if isinstance(x,str))) or qualification_block(body)
+        if listed_deadline and listed_deadline!=deadline:return None
+        # If the body shows a date too, it must not contradict structured expiry.
+        dates=explicit_deadlines(body)
+        if dates and dates!={deadline}:return None
+    else:
+        title=hint
+        if not single_title(title) or normalized(title) not in normalized(body):return None
+        dates=explicit_deadlines(body)
+        if len(dates)!=1:return None
+        deadline=next(iter(dates))
+        if listed_deadline and listed_deadline!=deadline:return None
+        criteria=qualification_block(body)
+    if not deadline or deadline<=day or not criteria or not EDUCATION.search(criteria):return None
+    tags=degree_tags(criteria)
+    if not tags and not INTERNSHIP.search(title):return None
+    if not tags:tags=['Other relevant qualifications']
+    # Require an explicit application instruction or a JobPosting with direct application eligibility.
+    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (post and post.get('directApply') is True):return None
+    if not origin_ok(url,source['url']):return None
+    category='internship' if INTERNSHIP.search(title) else 'fellowship' if FELLOWSHIP.search(title) else 'job'
+    org='National Health Systems Resource Centre' if source['name']=='NHSRC' else source['name']
+    location='See official notice';state='Check notice';region='Worldwide' if source['name'] in ('UNFPA careers','UNICEF vacancies','WHO internship vacancies') else 'India'
+    if re.search(r'\b(?:work location|place of posting|duty station|job location)\s*[:–-]?\s*new delhi\b',body,re.I): location='New Delhi';state='Delhi'
+    kind='Fellowship' if category=='fellowship' else 'Contractual' if re.search(r'\b(?:contractual basis|contract position|fixed[- ]term)\b',body,re.I) else 'Permanent' if re.search(r'\b(?:permanent post|regular basis)\b',body,re.I) else 'Project based' if re.search(r'\bproject\b',title,re.I) else 'Check notice'
+    description='The official qualification section mentions '+', '.join(tags)+'. Read the complete education, experience, age and combination requirements in the original notice; tags do not establish individual eligibility.'
+    # Keep the official detail as the application instructions, never guess a portal URL.
+    apply=source['url'] if source['name']=='NHSRC' else url
+    ident='auto-'+hashlib.sha256((canonical(url)+'|'+normalized(title)).encode()).hexdigest()[:20]
+    base={'verification_method':METHOD,'auto_source':source['name'],'verified':day,'id':ident,'deadline':deadline}
+    if category=='internship':
+        return category,dict(base,title=title,org=org,region=region,field='Public health / related discipline',eligibility=description,funding='See official notice',window='Applications close '+deadline,status='Automatically checked call',url=url,apply=apply)
+    return category,dict(base,title=title,organization=org,sector=source.get('sector','International organisation' if region=='Worldwide' else 'Research'),type=kind,state=state,location=location,degree=tags,eligibility=description,experience='See full official criteria',salary='See official notice',deadline_note='Date checked from the official notice; verify exact time and current status before applying.',notification=url,apply=apply,apply_label='Official application instructions',status='active')
+
+def collect(fresh, sources, day, budget=100, max_details=16, reader=None):
+    """Only current-run candidates; caps prevent free runner overruns. Never retry blocked hosts."""
+    reader=reader or Reader(); started=time.monotonic(); jobs=[];interns=[]; checked=0; failures=0; seen=set(); accepted=set()
+    mapping={s['name']:s for s in sources}
+    # Round-robin opportunity categories; prioritize precise titles; no stale queue inputs.
+    candidates=[]
+    for c in fresh:
+        source=mapping.get(c['source']);hint,_=row_title(c)
+        if source and (single_title(hint) or (hint and ROLE.search(hint) and RELEVANCE.search(hint))): candidates.append((c,source))
+    candidates.sort(key=lambda x: (0 if INTERNSHIP.search(row_title(x[0])[0]) or FELLOWSHIP.search(row_title(x[0])[0]) else 1,0 if x[0]['source']=='NHSRC' else 1))
+    for c,source in candidates:
+        if time.monotonic()-started>budget or checked>=max_details:break
+        for url in c.get('official_links',[])[:1]:
+            if not origin_ok(url,source['url']) or canonical(url)==canonical(source['url']) or canonical(url) in seen:continue
+            seen.add(canonical(url));checked+=1
+            try:
+                body,structured=reader.detail(url); result=verify(c,source,body,structured,day,url)
+                if result:
+                    category,record=result;accepted.add(canonical(url));(interns if category=='internship' else jobs).append(record)
+            except Exception:failures+=1
+    return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details}
+
+def merge_manual(existing,new,link_key):
+    """Refresh machine records only. Preserve reviewed records byte-for-byte and dedupe by official link."""
+    manual=[x for x in existing if x.get('verification_method')!=METHOD]; used={canonical(x[link_key]) for x in manual}
+    result=list(manual)
+    for x in new:
+        k=canonical(x[link_key]);
+        if k not in used:result.append(x);used.add(k)
+    return result

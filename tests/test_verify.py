@@ -1,0 +1,63 @@
+import sys,unittest,urllib.error
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import verify,scan
+DAY='2026-12-28'
+HOST='https://recruitment.nhsrcindia.org/'
+URL=HOST+'web/content/123?download=true'
+SRC={'name':'NHSRC','sector':'Government','url':HOST,'scan':True}
+TITLE='Junior Consultant - Health Policy and Integrated Planning'
+CAND={'source':'NHSRC','cells':['JC',TITLE,'04/12/2026','05/01/2027'],'official_links':[URL]}
+BODY=TITLE+' Terms of reference. Qualifications: MBBS and a Master of Public Health (MPH). Experience: At least one year in public health. Work Location: New Delhi. How to apply: submit your application online. Last date for receiving applications is 5th January 2027.'
+class VerifyTests(unittest.TestCase):
+    def test_nhsrc_check(self):
+        kind,j=verify.verify(CAND,SRC,BODY,[],DAY,URL)
+        self.assertEqual(kind,'job');self.assertEqual(j['deadline'],'2027-01-05');self.assertEqual(j['verification_method'],verify.METHOD)
+        self.assertIn('MPH',j['degree']);self.assertIn('MBBS',j['degree']);self.assertEqual(j['state'],'Delhi')
+        scan.validate(j)
+    def test_no_guessing(self):
+        for body in [BODY.replace('5th January 2027','6th January 2027'),BODY.replace('Last date for receiving applications is','Posted on'), BODY.replace('Qualifications: MBBS and a Master of Public Health (MPH).','Duties: support public health.'), BODY+' Applications are closed.',BODY.replace(TITLE,'Other role'), BODY.replace('How to apply: submit your application online.',''),BODY+' Closing date: 06/01/2027.']:
+            self.assertIsNone(verify.verify(CAND,SRC,body,[],DAY,URL),body)
+        self.assertIsNone(verify.verify(CAND,SRC,BODY,[],'2027-01-05',URL))
+        self.assertIsNone(verify.verify(CAND,SRC,BODY,[],DAY,'https://external.example/notice'))
+    def test_fellowship(self):
+        title='Public Health Fellowship'
+        c={'source':'Example','title':title,'official_links':['https://example.org/jobs/fellowship']}
+        src={'name':'Example','url':'https://example.org/jobs','sector':'Research'}
+        body=title+' Eligibility: Master of Public Health (MPH). Application deadline: 10 January 2027. How to apply: submit your application online.'
+        kind,j=verify.verify(c,src,body,[],DAY,c['official_links'][0]);self.assertEqual(kind,'fellowship');self.assertEqual(j['type'],'Fellowship')
+        self.assertEqual(j['deadline'],'2027-01-10');scan.validate(j)
+    def test_internship_and_jsonld(self):
+        title='Public Health Internship'
+        src={'name':'UNICEF vacancies','url':'https://jobs.unicef.org/'}
+        url='https://jobs.unicef.org/jobs/health-intern'
+        c={'source':src['name'],'title':title,'official_links':[url]}
+        post={'@context':'https://schema.org','@type':'JobPosting','title':title,'validThrough':'2027-01-15T12:00:00Z','qualifications':'Enrolled in an undergraduate degree in public health','directApply':True}
+        h='<html><head><script type="application/ld+json">'+__import__('json').dumps(post)+'</script></head><body><h1>'+title+'</h1><p>Apply now</p></body></html>'
+        b,posts=verify.html_detail(h)
+        kind,j=verify.verify(c,src,b,posts,DAY,url);self.assertEqual(kind,'internship');self.assertEqual(j['region'],'Worldwide');self.assertEqual(j['deadline'],'2027-01-15')
+        self.assertIsNone(verify.verify(c,src,b,[post,post],DAY,url))
+    def test_manual_preserved_and_no_duplicates(self):
+        original={'notification':URL, 'id':'manual'}
+        old={'notification':'https://recruitment.nhsrcindia.org/web/content/other', 'id':'auto-old','verification_method':verify.METHOD}
+        replacement={'notification':URL,'id':'auto-duplicate','verification_method':verify.METHOD}
+        self.assertEqual(verify.merge_manual([original,old],[replacement],'notification'),[original])
+        self.assertEqual(verify.merge_manual([original,old],[],'notification'),[original])
+    def test_blocked_documents_are_not_promoted(self):
+        class Blocked:
+            def detail(self,url):raise ValueError('Blocked')
+        j,i,a,status=verify.collect([CAND],[SRC],DAY,reader=Blocked())
+        self.assertEqual((j,i,a),([],[],set()));self.assertEqual(status['detail_failures'],1)
+    def test_robots_missing_vs_denied(self):
+        for code,allowed in [(404,True),(410,True),(403,False),(429,False),(503,False)]:
+            reader=verify.Reader()
+            def raw(url,lim): raise urllib.error.HTTPError(url,code,'fixture',{},None)
+            reader.raw=raw
+            self.assertEqual(reader.allowed(URL),allowed)
+        reader=verify.Reader();reader.raw=lambda url,lim:(b'User-agent: *\nDisallow: /web/', 'text/plain')
+        self.assertFalse(reader.allowed(URL))
+    def test_discovery_fellowship_and_internship(self):
+        source={'name':'Example','url':'https://example.org/jobs'}
+        page='<a href="/jobs/public-health-fellow">Public Health Fellowship</a><a href="/jobs/health-intern">Public Health Internship</a><a href="/jobs/random">Finance Internship</a>'
+        self.assertEqual(len(scan.opportunity_links(page,source,DAY,only_training=True)),2)
+if __name__=='__main__': unittest.main()

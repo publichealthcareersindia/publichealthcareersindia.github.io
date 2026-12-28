@@ -5,9 +5,11 @@ from datetime import datetime, date
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from html.parser import HTMLParser
+import verify
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'dist/data'
 AGENT='TrilokPublicHealthCareersBot/1.0'
+READER=verify.Reader()
 def read(p): return json.loads(p.read_text())
 def write(p,v): p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
 def now(): return datetime.now(ZoneInfo('Asia/Kolkata'))
@@ -77,7 +79,7 @@ def parse_aiims_jodhpur(html,source,today):
                 official.append(url)
         official=list(dict.fromkeys(official))[:1]+[source['url']]
         ident=hashlib.sha256((source['name']+'|'+cells[0]+'|'+cells[1]).encode()).hexdigest()[:20]
-        candidates.append({'id':ident,'source':source['name'],'summary':' | '.join(cells[:7]),'deadline_candidate':deadline,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'aiims_live_notice':True})
+        candidates.append({'id':ident,'source':source['name'],'summary':' | '.join(cells[:7]),'deadline_candidate':deadline,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'aiims_live_notice':True,'cells':cells[:7]})
     if not header and not candidates: raise RuntimeError('AIIMS recruitment table not recognized; official page requires manual review')
     return candidates
 
@@ -86,7 +88,7 @@ def parse_rows(html,source,today):
     parser=Rows();parser.feed(html); candidates=[]
     for cells,links in parser.rows:
         raw=' | '.join(cells)
-        if not re.search(r'internship|dissertation|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position',raw,re.I): continue
+        if not re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position',raw,re.I): continue
         if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b',raw,re.I): continue
         dates=[]
         for cell in cells:
@@ -102,19 +104,13 @@ def parse_rows(html,source,today):
             if p.scheme=='https' and p.netloc==urllib.parse.urlsplit(source['url']).netloc and not re.search(r'login|signup|javascript:',url,re.I): official.append(url)
         if not official: continue
         ident=hashlib.sha256((source['name']+'|'+canonical(official[0])+'|'+raw).encode()).hexdigest()[:20]
-        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True})
+        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8]})
     return candidates
 def get(url):
-    req=urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/html, text/plain'})
-    with urllib.request.urlopen(req,timeout=20) as r:
-        if urllib.parse.urlsplit(r.url).hostname!=urllib.parse.urlsplit(url).hostname: raise RuntimeError('Cross-host redirect refused')
-        return r.read(2_000_001).decode('utf-8',errors='replace')[:2_000_000]
+    data,kind=READER.raw(url,2_000_000)
+    return data.decode('utf-8',errors='replace')
 def permitted(url):
-    p=urllib.parse.urlsplit(url); robots=f'{p.scheme}://{p.netloc}/robots.txt'
-    rp=urllib.robotparser.RobotFileParser()
-    try: rp.parse(get(robots).splitlines())
-    except Exception: return False
-    return rp.can_fetch(AGENT,url)
+    return READER.allowed(url)
 def main():
     day=now().date().isoformat()
     active=read(DATA/'jobs.json'); old=read(DATA/'archive.json')
@@ -124,12 +120,15 @@ def main():
     if '--validate-only' in sys.argv: return
     pending=ROOT/'review_queue.json'
     queue={j['id']:j for j in read(pending) if not j.get('deadline_candidate') or j['deadline_candidate']>=day}
-    reports=[]
+    reports=[]; fresh=[]
     for s in read(DATA/'sources.json'):
         if not s['scan']: continue
         try:
             if not permitted(s['url']): raise RuntimeError('robots.txt unavailable or disallows access')
-            rows=parse_rows(get(s['url']),s,day)
+            page=get(s['url'])
+            rows=parse_rows(page,s,day)
+            rows+=opportunity_links(page,s,day)
+            fresh.extend(rows)
             if is_aiims_jodhpur_source(s):
                 queue={k:v for k,v in queue.items() if v['source']!=s['name']}
             for j in rows: queue[j['id']]=j
@@ -138,7 +137,8 @@ def main():
     write(pending,list(queue.values()))
     write(DATA/'discovered.json',list(queue.values()))
     ok=sum(r['status']=='scanned' for r in reports)
-    write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned. Candidate notices are displayed separately as unverified; verified job cards require manual eligibility verification. Other sources are directory-only.'})
+    write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only.'})
+    return fresh
 def clean_discovered(rows, day):
     unique = {}
     for j in rows:
@@ -161,7 +161,7 @@ def clean_discovered(rows, day):
         unique[key]=dict(j,deadline_candidate=deadline)
     return list(unique.values())
 
-def internship_leads(html, source, day):
+def opportunity_links(html, source, day, only_training=False):
     class Anchors(HTMLParser):
         def __init__(self): super().__init__(); self.href=None; self.words=[]; self.items=[]
         def handle_starttag(self,tag,attrs):
@@ -173,18 +173,18 @@ def internship_leads(html, source, day):
                 self.items.append((self.href,' '.join(' '.join(self.words).split())));self.href=None
     p=Anchors();p.feed(html);result=[]
     for href,title in p.items:
-        if not re.search(r'\bintern(?:ship)?\b|dissertation',title,re.I): continue
-        if not re.search(r'public.health|health|nutrition|epidemiolog|disease|population|water|sanitation|research|dissertation|global.internship.roster',title,re.I): continue
+        if only_training and not (verify.INTERNSHIP.search(title) or verify.FELLOWSHIP.search(title)): continue
+        if not verify.ROLE.search(title) or not verify.RELEVANCE.search(title): continue
         if len(title)<18 or len(title)>350: continue
         url=urllib.parse.urljoin(source['url'],href)
         up=urllib.parse.urlsplit(url)
         if up.scheme!='https' or up.hostname!=urllib.parse.urlsplit(source['url']).hostname: continue
-        if not re.search(r'/job[s]?/|jobdetail|/upload|\.pdf',url,re.I): continue
-        result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True))
+        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)/|/career[s]?/|/upload|/internship/|/fellowship/|\.pdf|/web/content/',url,re.I): continue
+        result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True,title=title))
     return result
 
 if __name__=='__main__':
-    main()
+    fresh=main()
     if '--validate-only' not in sys.argv:
         day=now().date().isoformat()
         q=ROOT/'review_queue.json'
@@ -197,13 +197,36 @@ if __name__=='__main__':
             try:
                 if not permitted(source['url']): raise RuntimeError('robots.txt unavailable or disallows access')
                 page=get(source['url'])
-                found=internship_leads(page,source,day)
-                interns.extend(found)
+                found=opportunity_links(page,source,day,only_training=True)
+                interns.extend(j for j in found if verify.INTERNSHIP.search(j['summary']))
+                jobs.extend(j for j in found if not verify.INTERNSHIP.search(j['summary']))
+                fresh.extend(found)
                 reports.append(dict(source=source['name'],status='scanned',candidates=len(found)))
             except Exception as e: reports.append(dict(source=source['name'],status='skipped',reason=str(e)[:180]))
         interns=clean_discovered(interns,day)
-        write(q,all_rows)
-        write(DATA/'discovered.json',jobs)
-        write(DATA/'internship-discovered.json',interns)
-        write(DATA/'internship-status.json',dict(last_run=now().isoformat(),results=reports))
+        jobs=clean_discovered(jobs,day)
+        # Verify only fresh notices from this run, then refresh machine-published records.
+        # Human-reviewed existing listings are preserved. Stale/unreadable automatic
+        # notices disappear rather than masquerade as currently verified.
+        sources=read(DATA/'sources.json')+read(DATA/'internship-sources.json')
+        aut_jobs,aut_interns,accepted,stats=verify.collect(fresh,sources,day,reader=READER)
+        merged_jobs=verify.merge_manual(read(DATA/'jobs.json'),aut_jobs,'notification')
+        merged_interns=verify.merge_manual(read(DATA/'internships.json'),aut_interns,'url')
+        for j in merged_jobs: validate(j)
+        write(DATA/'jobs.json',dedupe(merged_jobs))
+        write(DATA/'internships.json',merged_interns)
+        def outstanding(items):
+            return [j for j in items if not any(verify.canonical(u) in accepted for u in j.get('official_links',[]))]
+        # Never relabel an incomplete candidate as a checked opportunity.
+        write(q,outstanding(all_rows))
+        write(DATA/'discovered.json',outstanding(jobs))
+        write(DATA/'internship-discovered.json',outstanding(interns))
+        status=read(DATA/'status.json')
+        stats['published_auto_jobs']=sum(j.get('verification_method')==verify.METHOD and j['type']!='Fellowship' for j in merged_jobs)
+        stats['published_auto_fellowships']=sum(j.get('verification_method')==verify.METHOD and j['type']=='Fellowship' for j in merged_jobs)
+        stats['published_auto_internships']=sum(j.get('verification_method')==verify.METHOD for j in merged_interns)
+        status['verification']=stats
+        status['note'] += f" Automatic source checks this run: {stats['detail_checks']}; published {stats['published_auto_jobs']} jobs, {stats['published_auto_fellowships']} fellowships and {stats['published_auto_internships']} internships. Full applicant eligibility must still be checked against the notice."
+        write(DATA/'status.json',status)
+        write(DATA/'internship-status.json',dict(last_run=now().isoformat(),results=reports,verification=stats))
 
