@@ -1,7 +1,7 @@
 "use strict";
-const rates=Object.freeze({"Text chat":99,"Voice call":200,"Video call":300});
+const fees=Object.freeze({"Text chat":{15:49.5},"Voice call":{30:100,60:200},"Video call":{30:200,60:300}});
 const el=id=>document.getElementById(id);
-function showQuote(){const mode=el("mode").value,duration=el("minutes"),hour=duration.querySelector('option[value="60"]');hour.hidden=hour.disabled=mode==="Text chat";if(mode==="Text chat")duration.value="30";const minutes=Number(duration.value),language=el("language").value;el("quote").textContent=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:(rates[mode]*minutes/60)%1?2:0,maximumFractionDigits:2}).format(rates[mode]*minutes/60);el("selection").textContent=mode+" · "+minutes+" minutes · "+language;}
+function showQuote(){const mode=el("mode").value,duration=el("minutes"),allowed=fees[mode];for(const opt of duration.options)opt.hidden=opt.disabled=!Object.hasOwn(allowed,opt.value);if(!Object.hasOwn(allowed,duration.value))duration.value=Object.keys(allowed)[0];const minutes=Number(duration.value),language=el("language").value,amount=allowed[minutes];el("quote").textContent=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:amount%1?2:0,maximumFractionDigits:2}).format(amount);el("selection").textContent=mode+" · "+minutes+" minutes · "+language;}
 for(const id of ["mode","minutes","language"])el(id).addEventListener("change",showQuote);
 showQuote();
 fetch("data/guidance.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json()}).then(cfg=>{
