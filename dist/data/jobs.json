@@ -289,6 +289,33 @@
     "status": "active"
   },
   {
+    "id": "nimhans-sbif-project-coordinator-02112-202612",
+    "title": "Project Coordinator – Genomic biomarkers for predicting antipsychotic response",
+    "organization": "NIMHANS Bengaluru · Centre for Brain and Mind, Department of Psychiatry",
+    "sector": "Government",
+    "type": "Project based",
+    "state": "Karnataka",
+    "location": "Bengaluru",
+    "degree": [
+      "MPH",
+      "MBBS",
+      "BDS",
+      "AYUSH",
+      "PhD",
+      "Other relevant qualifications"
+    ],
+    "eligibility": "Specified MSc/MCom/MBA/MCA/BTech/MPhil in relevant disciplines, including public health, with at least five years of relevant experience; OR MBBS/BDS/MPH/BHMS/BAMS/MPharm/MTech/PhD in listed disciplines. Maximum age 50; read official notice for full criteria.",
+    "experience": "Five years relevant post-qualification experience for the first eligibility route; clinical research, GCP and research coordination experience desirable.",
+    "salary": "₹70,000/month consolidated",
+    "deadline": "2026-12-28",
+    "deadline_note": "Notification dated 14 Dec; closes 14 days from notification (28 Dec). Closing time not specified; check form availability immediately. Initial appointment 12 months, extendable.",
+    "notification": "https://nimhansbkt.demo-appiness.com/prodnimhans/documents/announcements/05584d029e9545fd9c93cd1c0668f35b.pdf",
+    "apply": "https://forms.gle/bFjb1kJDzPhaRZPV6",
+    "apply_label": "Application form specified in NIMHANS notification",
+    "verified": "2026-12-28",
+    "status": "active"
+  },
+  {
     "verification_method": "automated-official-source",
     "auto_source": "NHSRC",
     "verified": "2026-12-28",
@@ -314,33 +341,6 @@
     "notification": "https://recruitment.nhsrcindia.org/web/content/3006994?download=true",
     "apply": "https://recruitment.nhsrcindia.org/",
     "apply_label": "Official application instructions",
-    "status": "active"
-  },
-  {
-    "id": "nimhans-sbif-project-coordinator-02112-202612",
-    "title": "Project Coordinator – Genomic biomarkers for predicting antipsychotic response",
-    "organization": "NIMHANS Bengaluru · Centre for Brain and Mind, Department of Psychiatry",
-    "sector": "Government",
-    "type": "Project based",
-    "state": "Karnataka",
-    "location": "Bengaluru",
-    "degree": [
-      "MPH",
-      "MBBS",
-      "BDS",
-      "AYUSH",
-      "PhD",
-      "Other relevant qualifications"
-    ],
-    "eligibility": "Specified MSc/MCom/MBA/MCA/BTech/MPhil in relevant disciplines, including public health, with at least five years of relevant experience; OR MBBS/BDS/MPH/BHMS/BAMS/MPharm/MTech/PhD in listed disciplines. Maximum age 50; read official notice for full criteria.",
-    "experience": "Five years relevant post-qualification experience for the first eligibility route; clinical research, GCP and research coordination experience desirable.",
-    "salary": "₹70,000/month consolidated",
-    "deadline": "2026-12-28",
-    "deadline_note": "Notification dated 14 Dec; closes 14 days from notification (28 Dec). Closing time not specified; check form availability immediately. Initial appointment 12 months, extendable.",
-    "notification": "https://nimhansbkt.demo-appiness.com/prodnimhans/documents/announcements/05584d029e9545fd9c93cd1c0668f35b.pdf",
-    "apply": "https://forms.gle/bFjb1kJDzPhaRZPV6",
-    "apply_label": "Application form specified in NIMHANS notification",
-    "verified": "2026-12-28",
     "status": "active"
   }
 ]
