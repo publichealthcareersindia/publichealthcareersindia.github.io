@@ -316,34 +316,6 @@
     "status": "active"
   },
   {
-    "verification_method": "automated-official-source",
-    "auto_source": "NHSRC",
-    "verified": "2026-12-28",
-    "id": "auto-69fa1c7941fcc6b2a26b",
-    "deadline": "2026-12-29",
-    "title": "Junior Consultant- Health Policy and Integrated Planning/ Human Resources for Health",
-    "organization": "National Health Systems Resource Centre",
-    "sector": "Government",
-    "type": "Contractual",
-    "state": "Delhi",
-    "location": "New Delhi",
-    "degree": [
-      "MPH",
-      "MBBS",
-      "BDS",
-      "AYUSH",
-      "Health Management"
-    ],
-    "eligibility": "The official qualification section mentions MPH, MBBS, BDS, AYUSH, Health Management. Read the complete education, experience, age and combination requirements in the original notice; tags do not establish individual eligibility.",
-    "experience": "See full official criteria",
-    "salary": "See official notice",
-    "deadline_note": "Date checked from the official notice; verify exact time and current status before applying.",
-    "notification": "https://recruitment.nhsrcindia.org/web/content/3006994?download=true",
-    "apply": "https://recruitment.nhsrcindia.org/",
-    "apply_label": "Official application instructions",
-    "status": "active"
-  },
-  {
     "id": "neigrihms-oralhealth-202701-prs1-medical",
     "title": "Project Research Scientist-I (Medical) – Oral Health and Healthy Ageing",
     "organization": "NEIGRIHMS Shillong · Community Medicine · PGIMER-led ICMR oral health and healthy ageing project",
@@ -498,6 +470,34 @@
     "apply": "https://phd.leeds.ac.uk/project/2181-behavioural-and-psychological-approaches-to-physical-activity-and-health-promotion",
     "apply_label": "Official PhD project / apply",
     "verified": "2026-12-28",
+    "status": "active"
+  },
+  {
+    "verification_method": "automated-official-source",
+    "auto_source": "NHSRC",
+    "verified": "2026-12-28",
+    "id": "auto-69fa1c7941fcc6b2a26b",
+    "deadline": "2026-12-29",
+    "title": "Junior Consultant- Health Policy and Integrated Planning/ Human Resources for Health",
+    "organization": "National Health Systems Resource Centre",
+    "sector": "Government",
+    "type": "Contractual",
+    "state": "Delhi",
+    "location": "New Delhi",
+    "degree": [
+      "MPH",
+      "MBBS",
+      "BDS",
+      "AYUSH",
+      "Health Management"
+    ],
+    "eligibility": "The official qualification section mentions MPH, MBBS, BDS, AYUSH, Health Management. Read the complete education, experience, age and combination requirements in the original notice; tags do not establish individual eligibility.",
+    "experience": "See full official criteria",
+    "salary": "See official notice",
+    "deadline_note": "Date checked from the official notice; verify exact time and current status before applying.",
+    "notification": "https://recruitment.nhsrcindia.org/web/content/3006994?download=true",
+    "apply": "https://recruitment.nhsrcindia.org/",
+    "apply_label": "Official application instructions",
     "status": "active"
   }
 ]

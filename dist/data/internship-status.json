@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-28T17:36:46.651171+05:30",
+  "last_run": "2026-12-28T17:59:05.218548+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -28,27 +28,17 @@
     }
   ],
   "verification": {
-    "detail_checks": 5,
-    "detail_failures": 0,
+    "detail_checks": 6,
+    "detail_failures": 1,
     "auto_jobs": 1,
     "auto_fellowships": 0,
     "auto_internships": 0,
-    "scanner_limit": 16,
+    "scanner_limit": 32,
     "outcomes": [
       {
         "source": "NHSRC",
         "id": "6c43be0a6bbe97bfb73f",
         "result": "missing or ambiguous closing date"
-      },
-      {
-        "source": "NHSRC",
-        "id": "c38d8a8c5a161eaac972",
-        "result": "checked"
-      },
-      {
-        "source": "NHSRC",
-        "id": "e418b49dac65fadb980c",
-        "result": "title not matched in notice"
       },
       {
         "source": "ICMR",
@@ -58,6 +48,21 @@
       {
         "source": "AIIMS Rishikesh – Project jobs",
         "id": "c3aeb368db5602c04894",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "NHM Meghalaya – Recruitment",
+        "id": "5454189e2f4f91a50419",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "NHSRC",
+        "id": "c38d8a8c5a161eaac972",
+        "result": "checked"
+      },
+      {
+        "source": "NHSRC",
+        "id": "e418b49dac65fadb980c",
         "result": "title not matched in notice"
       }
     ],
