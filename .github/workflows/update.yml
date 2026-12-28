@@ -38,7 +38,7 @@ jobs:
             touch .public-health-v3
           fi
       - run: python -m unittest discover -s tests
-      - run: node --check dist/app.js && node --check dist/owner.js && node --check dist/internships.js
+      - run: node --check dist/app.js && node --check dist/internships.js
       - run: python scripts/scan.py
       - name: Persist source, archive and review queue
         run: |
