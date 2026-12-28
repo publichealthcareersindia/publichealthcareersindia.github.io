@@ -20,6 +20,14 @@ class VerifyTests(unittest.TestCase):
             self.assertIsNone(verify.verify(CAND,SRC,body,[],DAY,URL),body)
         self.assertIsNone(verify.verify(CAND,SRC,BODY,[],'2027-01-05',URL))
         self.assertIsNone(verify.verify(CAND,SRC,BODY,[],DAY,'https://external.example/notice'))
+    def test_document_date_and_explicit_table_header(self):
+        page='<tr><th>Job code</th><th>Job application title</th><th>Publish date</th><th>Last date</th></tr><tr><td>JC</td><td>'+TITLE+'</td><td>04/12/2026</td><td>05/01/2027</td><td><a href="/web/content/123?download=true">Notice</a></td></tr>'
+        candidate=scan.parse_rows(page,SRC,DAY)[0]
+        self.assertTrue(candidate['explicit_table_deadline'])
+        body=BODY.replace('Last date for receiving applications is','Applications accepted until').replace('5th January','5 th January')
+        result=verify.verify(candidate,SRC,body,[],DAY,URL)
+        self.assertIsNotNone(result)
+        self.assertIsNone(verify.verify(candidate,SRC,body.replace('5 th January','6 th January'),[],DAY,URL))
     def test_fellowship(self):
         title='Public Health Fellowship'
         c={'source':'Example','title':title,'official_links':['https://example.org/jobs/fellowship']}

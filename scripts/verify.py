@@ -24,7 +24,7 @@ DEGREES = {
 EDUCATION = re.compile(r'\b(?:bachelor|master|undergraduate|postgraduate|graduate|degree|doctoral|enrolled|student|university|MBBS|BDS|MPH|PhD|AYUSH|nursing)\b', re.I)
 QUAL_LABEL = r'(?:(?:minimum|essential|required|educational|academic)\s+)?(?:qualifications?(?:,\s*skills\s+and\s+experience)?|eligibility(?:\s+criteria)?|education(?:\s+requirements?)?|who can apply)'
 DEADLINE_LABEL = r'(?:last\s+date(?:\s+(?:for|of|to)\s+(?:receipt|receiving|submission|submitting|apply|application(?:s)?)(?:\s+of\s+applications?)?)?|application\s+deadline|closing\s+date|apply\s+by|deadline(?:\s+for\s+applications?)?)'
-DATE_RE = re.compile(r'\b(?:20\d{2}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?[ ,]+20\d{2}|[A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?[ ,]+20\d{2})\b',re.I)
+DATE_RE = re.compile(r'\b(?:20\d{2}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}(?:\s*(?:st|nd|rd|th))?\s+[A-Za-z]{3,9}\.?[ ,]+20\d{2}|[A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?[ ,]+20\d{2})\b',re.I)
 CLOSED = re.compile(r'\b(?:applications?\s+(?:are|is|have been|has been)\s+(?:closed|withdrawn|cancelled)|vacancy\s+(?:cancelled|closed)|recruitment\s+(?:cancelled|withdrawn)|no longer accepting applications|position has been filled|job is no longer available)\b', re.I)
 
 def normalized(s):
@@ -43,7 +43,7 @@ def origin_ok(url, source):
     except ValueError: return False
 
 def parse_date(v):
-    v=clean(v); v=re.sub(r'(?<=\d)(?:st|nd|rd|th)\b','',v,flags=re.I).replace(',',' ').replace('. ', ' ')
+    v=clean(v); v=re.sub(r'(?<=\d)\s*(?:st|nd|rd|th)\b','',v,flags=re.I).replace(',',' ').replace('. ', ' ')
     v=clean(v)
     for fmt in ('%Y-%m-%d','%d/%m/%Y','%d-%m-%Y','%d.%m.%Y','%d %b %Y','%d %B %Y','%b %d %Y','%B %d %Y'):
         try: return datetime.strptime(v,fmt).date().isoformat()
@@ -176,35 +176,49 @@ def choose_post(postings_,hint):
     if hint and normalized(title)!=normalized(hint) and normalized(hint) not in normalized(title):return None
     return p
 
-def verify(candidate, source, body, structured, day, url):
+def verify(candidate, source, body, structured, day, url, diagnostic=None):
+    def reject(reason):
+        if diagnostic is not None:diagnostic.append(reason)
+        return None
     hint, listed_deadline=row_title(candidate)
-    if CLOSED.search(body):return None
+    if CLOSED.search(body):return reject('closed notice')
     post=choose_post(structured,hint)
     if post:
         title=clean(post['title']); raw_date=post.get('validThrough','')
-        if not isinstance(raw_date,str):return None
+        if not isinstance(raw_date,str):return reject('structured deadline missing')
         deadline=parse_date(raw_date[:10]); q=post.get('qualifications','');e=post.get('educationRequirements','')
         if isinstance(e,dict):e=e.get('credentialCategory','')
         criteria=clean(' '.join(x for x in (q,e) if isinstance(x,str))) or qualification_block(body)
-        if listed_deadline and listed_deadline!=deadline:return None
+        if listed_deadline and listed_deadline!=deadline:return reject('deadline disagreement')
         # If the body shows a date too, it must not contradict structured expiry.
         dates=explicit_deadlines(body)
-        if dates and dates!={deadline}:return None
+        if dates and dates!={deadline}:return reject('deadline disagreement')
     else:
         title=hint
-        if not single_title(title) or normalized(title) not in normalized(body):return None
+        if not single_title(title):return reject('title not specific or relevant')
+        norm_title=normalized(title);norm_body=normalized(body)
+        if norm_title not in norm_body:
+            # For titles with departmental suffixes or PDF wrapping, require the
+            # complete role and discipline phrase after removing only known suffixes.
+            core=normalized(re.sub(r',?\s*(?:RCH\s*,?\s*)?MoHFW\s*$', '', title, flags=re.I))
+            if len(core.split())<3 or core not in norm_body:return reject('title not matched in notice')
         dates=explicit_deadlines(body)
-        if len(dates)!=1:return None
-        deadline=next(iter(dates))
-        if listed_deadline and listed_deadline!=deadline:return None
+        if len(dates)==1:deadline=next(iter(dates))
+        elif not dates and listed_deadline and candidate.get('explicit_table_deadline') is True and source['name']=='NHSRC' and listed_deadline in {parse_date(m.group()) for m in DATE_RE.finditer(body)}:
+            # The official table explicitly labels Last Date; the document must
+            # contain the same date, even if PDF line layout obscures its label.
+            deadline=listed_deadline
+        else:return reject('missing or ambiguous closing date')
+        if listed_deadline and listed_deadline!=deadline:return reject('deadline disagreement')
         criteria=qualification_block(body)
-    if not deadline or deadline<=day or not criteria or not EDUCATION.search(criteria):return None
+    if not deadline or deadline<=day:return reject('deadline has passed or is today')
+    if not criteria or not EDUCATION.search(criteria):return reject('qualification section not readable')
     tags=degree_tags(criteria)
-    if not tags and not INTERNSHIP.search(title):return None
+    if not tags and not INTERNSHIP.search(title):return reject('no supported degree in qualification section')
     if not tags:tags=['Other relevant qualifications']
     # Require an explicit application instruction or a JobPosting with direct application eligibility.
-    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (post and post.get('directApply') is True):return None
-    if not origin_ok(url,source['url']):return None
+    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (post and post.get('directApply') is True):return reject('application instructions not readable')
+    if not origin_ok(url,source['url']):return reject('official host mismatch')
     category='internship' if INTERNSHIP.search(title) else 'fellowship' if FELLOWSHIP.search(title) else 'job'
     org='National Health Systems Resource Centre' if source['name']=='NHSRC' else source['name']
     location='See official notice';state='Check notice';region='Worldwide' if source['name'] in ('UNFPA careers','UNICEF vacancies','WHO internship vacancies') else 'India'
@@ -221,7 +235,7 @@ def verify(candidate, source, body, structured, day, url):
 
 def collect(fresh, sources, day, budget=100, max_details=16, reader=None):
     """Only current-run candidates; caps prevent free runner overruns. Never retry blocked hosts."""
-    reader=reader or Reader(); started=time.monotonic(); jobs=[];interns=[]; checked=0; failures=0; seen=set(); accepted=set()
+    reader=reader or Reader(); started=time.monotonic(); jobs=[];interns=[]; checked=0; failures=0; seen=set(); accepted=set(); outcomes=[]
     mapping={s['name']:s for s in sources}
     # Round-robin opportunity categories; prioritize precise titles; no stale queue inputs.
     candidates=[]
@@ -235,11 +249,12 @@ def collect(fresh, sources, day, budget=100, max_details=16, reader=None):
             if not origin_ok(url,source['url']) or canonical(url)==canonical(source['url']) or canonical(url) in seen:continue
             seen.add(canonical(url));checked+=1
             try:
-                body,structured=reader.detail(url); result=verify(c,source,body,structured,day,url)
+                body,structured=reader.detail(url); diagnostic=[]; result=verify(c,source,body,structured,day,url,diagnostic)
+                outcomes.append({'source':source['name'],'id':c.get('id',''), 'result':'checked' if result else diagnostic[0] if diagnostic else 'incomplete'})
                 if result:
                     category,record=result;accepted.add(canonical(url));(interns if category=='internship' else jobs).append(record)
-            except Exception:failures+=1
-    return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details}
+            except Exception:failures+=1;outcomes.append({'source':source['name'],'id':c.get('id',''),'result':'official detail inaccessible or unreadable'})
+    return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details,'outcomes':outcomes}
 
 def merge_manual(existing,new,link_key):
     """Refresh machine records only. Preserve reviewed records byte-for-byte and dedupe by official link."""

@@ -86,6 +86,7 @@ def parse_aiims_jodhpur(html,source,today):
 def parse_rows(html,source,today):
     if is_aiims_jodhpur_source(source): return parse_aiims_jodhpur(html,source,today)
     parser=Rows();parser.feed(html); candidates=[]
+    nhsrc_header=source['name']=='NHSRC' and any(len(row)>=4 and 'job application title' in row[1].lower() and 'last date' in row[3].lower() for row,_ in parser.rows)
     for cells,links in parser.rows:
         raw=' | '.join(cells)
         if not re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position',raw,re.I): continue
@@ -104,7 +105,7 @@ def parse_rows(html,source,today):
             if p.scheme=='https' and p.netloc==urllib.parse.urlsplit(source['url']).netloc and not re.search(r'login|signup|javascript:',url,re.I): official.append(url)
         if not official: continue
         ident=hashlib.sha256((source['name']+'|'+canonical(official[0])+'|'+raw).encode()).hexdigest()[:20]
-        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8]})
+        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8],'explicit_table_deadline':nhsrc_header})
     return candidates
 def get(url):
     data,kind=READER.raw(url,2_000_000)
