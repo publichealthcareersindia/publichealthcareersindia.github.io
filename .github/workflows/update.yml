@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['dist/**','scripts/**','tests/**','website-source.zip','website-update-v2.zip','website-internships-v3.zip','.github/workflows/update.yml']
+    paths: ['dist/**','scripts/**','tests/**','backend/counselling/**','website-source.zip','website-update-v2.zip','website-internships-v3.zip','.github/workflows/update.yml']
 permissions:
   contents: read
 concurrency:
@@ -44,6 +44,7 @@ jobs:
           fi
       - run: python -m unittest discover -s tests
       - run: node --check dist/app.js && node --check dist/internships.js
+      - run: node --check dist/guidance.js && node backend/counselling/test.cjs
       - run: python scripts/scan.py
       - name: Persist source, archive and review queue
         run: |
