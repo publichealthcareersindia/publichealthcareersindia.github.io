@@ -7,5 +7,5 @@ showQuote();
 fetch("data/guidance.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("unavailable");return r.json()}).then(cfg=>{
  if(!cfg.registrationOpen||typeof cfg.registrationUrl!=="string")return;
  const u=new URL(cfg.registrationUrl);if(u.protocol!=="https:"||!(u.hostname==="docs.google.com"&&u.pathname.startsWith("/forms/")||u.hostname==="forms.gle"))return;
- const a=el("booking-link");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.removeAttribute("aria-disabled");a.textContent="Open registration form";el("booking-status").textContent="Registration is separate from payment. Select your language, topic and timing in the form.";
+ const a=el("booking-link");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.removeAttribute("aria-disabled");a.textContent="Open registration form";el("booking-status").textContent="Sign in with your verified Google account to register. Select your language, topic and preferred timing. Do not pay until the owner approves your slot.";
 }).catch(()=>{});
