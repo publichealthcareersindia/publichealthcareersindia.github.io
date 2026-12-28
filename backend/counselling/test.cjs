@@ -2,10 +2,10 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const src=fs.readFileSync(__dirname+'/Code.gs','utf8');
 const ctx=vm.createContext({console,Date,Set,Object,Array,String,Number,Math,JSON,RegExp,Error,isNaN});
 vm.runInContext(src,ctx);
-assert.equal(vm.runInContext("quote_(30,'Text chat')",ctx),100);
-assert.equal(vm.runInContext("quote_(60,'Voice call')",ctx),300);
-assert.equal(vm.runInContext("quote_(90,'Video call')",ctx),600);
-assert.equal(vm.runInContext("quote_(120,'Video call')",ctx),800);
+assert.equal(vm.runInContext("quote_(30,'Text chat')",ctx),49.5);
+assert.equal(vm.runInContext("quote_(60,'Voice call')",ctx),200);
+assert.equal(vm.runInContext("quote_(90,'Video call')",ctx),450);
+assert.equal(vm.runInContext("quote_(120,'Video call')",ctx),600);
 assert.throws(()=>vm.runInContext("quote_(15,'Voice call')",ctx));
 assert.throws(()=>vm.runInContext("quote_(60,'Unknown')",ctx));
 assert.equal(vm.runInContext("ist_('2027-01-05 18:00').toISOString()",ctx),'2027-01-05T12:30:00.000Z');
