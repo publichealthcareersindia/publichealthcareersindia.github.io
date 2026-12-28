@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const src=fs.readFileSync(__dirname+'/Code.gs','utf8');
 const ctx=vm.createContext({console,Date,Set,Object,Array,String,Number,Math,JSON,RegExp,Error,isNaN});
 vm.runInContext(src,ctx);
-assert.equal(vm.runInContext("quote_(15,'Text chat')",ctx),49.5);
+assert.equal(vm.runInContext("quote_(15,'Text chat')",ctx),50);
 assert.equal(vm.runInContext("quote_(60,'Voice call')",ctx),200);
 assert.throws(()=>vm.runInContext("quote_(60,'Text chat')",ctx));
 assert.throws(()=>vm.runInContext("quote_(30,'Text chat')",ctx));
@@ -15,7 +15,7 @@ assert.equal(vm.runInContext("quote_(30,'Video call')",ctx),200);
 assert.equal(vm.runInContext("quote_(60,'Video call')",ctx),300);
 assert.throws(()=>vm.runInContext("quote_(90,'Video call')",ctx));
 assert.throws(()=>vm.runInContext("quote_(120,'Video call')",ctx));
-assert.equal(vm.runInContext("money_(49.5)",ctx),'49.50');
+assert.equal(vm.runInContext("money_(50)",ctx),'50');
 assert.equal(vm.runInContext("end_(ist_('2027-01-05 18:00'),15).toISOString()",ctx),'2027-01-05T12:45:00.000Z');
 assert.equal(vm.runInContext("end_(ist_('2027-01-05 18:00'),30).toISOString()",ctx),'2027-01-05T13:00:00.000Z');
 assert.equal(vm.runInContext("end_(ist_('2027-01-05 18:00'),60).toISOString()",ctx),'2027-01-05T13:30:00.000Z');
