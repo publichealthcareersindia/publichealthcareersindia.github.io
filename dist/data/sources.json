@@ -45,19 +45,22 @@
     "name": "PGIMER Chandigarh – Vacancies",
     "sector": "Government",
     "url": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/Vacancies/JSP/VIEW_CALL.jsp",
-    "scan": true
+    "scan": true,
+    "state": "Chandigarh"
   },
   {
     "name": "NIMHANS Bengaluru – Project vacancies",
     "sector": "Government",
     "url": "https://www.nimhans.ac.in/announcements/project-vacancy-announcement",
-    "scan": true
+    "scan": true,
+    "state": "Karnataka"
   },
   {
     "name": "NIMHANS Bengaluru – Recruitment notifications",
     "sector": "Government",
     "url": "https://www.nimhans.ac.in/announcements/notifications-announcement",
-    "scan": true
+    "scan": true,
+    "state": "Karnataka"
   },
   {
     "name": "SGPGIMS Lucknow – Active recruitment",
@@ -171,13 +174,15 @@
     "name": "NHM Uttar Pradesh",
     "sector": "Government",
     "url": "https://nhm.up.gov.in/Home/Opportunities",
-    "scan": true
+    "scan": true,
+    "state": "Uttar Pradesh"
   },
   {
     "name": "NHM Kerala – State-level recruitment",
     "sector": "Government",
     "url": "https://arogyakeralam.gov.in/2020/04/07/state-level/",
-    "scan": true
+    "scan": true,
+    "state": "Kerala"
   },
   {
     "name": "Ministry of Health & Family Welfare",
@@ -201,7 +206,9 @@
     "name": "IIPH Shillong",
     "sector": "University",
     "url": "https://iiphs.ac.in/career/careers-at-iiph/",
-    "scan": false
+    "scan": true,
+    "state": "Meghalaya",
+    "region": "India"
   },
   {
     "name": "Clinton Health Access Initiative",
@@ -220,5 +227,555 @@
     "sector": "National NGO",
     "url": "https://www.piramalfoundation.org/jobs",
     "scan": true
+  },
+  {
+    "name": "NHM India – State/UT directory",
+    "sector": "Government",
+    "url": "https://www.nhm.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "All India"
+  },
+  {
+    "name": "Rajasthan Health recruitment portal",
+    "sector": "Government",
+    "url": "https://recruitment.rajasthan.gov.in/departmentrecservlet",
+    "scan": false,
+    "region": "India",
+    "state": "Rajasthan"
+  },
+  {
+    "name": "NHM Maharashtra – Recruitments",
+    "sector": "Government",
+    "url": "https://nhm.maharashtra.gov.in/en/notice-category/recruitments/",
+    "scan": true,
+    "region": "India",
+    "state": "Maharashtra"
+  },
+  {
+    "name": "State Health Society Bihar – Advertisements",
+    "sector": "Government",
+    "url": "https://shs.bihar.gov.in/Advertisement",
+    "scan": true,
+    "region": "India",
+    "state": "Bihar"
+  },
+  {
+    "name": "NHM Odisha – Vacancies",
+    "sector": "Government",
+    "url": "https://nhmodisha.gov.in/vacancies/",
+    "scan": true,
+    "region": "India",
+    "state": "Odisha"
+  },
+  {
+    "name": "West Bengal Health – HR recruitment",
+    "sector": "Government",
+    "url": "https://hr.wbhealth.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "West Bengal"
+  },
+  {
+    "name": "NHM Assam",
+    "sector": "Government",
+    "url": "https://nhm.assam.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Assam"
+  },
+  {
+    "name": "Haryana Health – Recruitment",
+    "sector": "Government",
+    "url": "https://haryanahealth.gov.in/notice-category/recruitments/",
+    "scan": true,
+    "region": "India",
+    "state": "Haryana"
+  },
+  {
+    "name": "NHM Uttarakhand – Recruitment",
+    "sector": "Government",
+    "url": "https://nhm.uk.gov.in/notice-category/recruitments/",
+    "scan": true,
+    "region": "India",
+    "state": "Uttarakhand"
+  },
+  {
+    "name": "NHM Himachal Pradesh – Jobs",
+    "sector": "Government",
+    "url": "https://nhm.hp.gov.in/job-vacancies",
+    "scan": true,
+    "region": "India",
+    "state": "Himachal Pradesh"
+  },
+  {
+    "name": "Punjab Health & Family Welfare",
+    "sector": "Government",
+    "url": "https://punjab.gov.in/government/departments/department-of-health-family-welfare/",
+    "scan": false,
+    "region": "India",
+    "state": "Punjab"
+  },
+  {
+    "name": "NHM Tamil Nadu – Careers",
+    "sector": "Government",
+    "url": "https://nhm.tn.gov.in/careers/",
+    "scan": true,
+    "region": "India",
+    "state": "Tamil Nadu"
+  },
+  {
+    "name": "Andhra Pradesh HMFW",
+    "sector": "Government",
+    "url": "https://hmfw.ap.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Andhra Pradesh"
+  },
+  {
+    "name": "NHM Goa",
+    "sector": "Government",
+    "url": "https://nhm.goa.gov.in/home/",
+    "scan": false,
+    "region": "India",
+    "state": "Goa"
+  },
+  {
+    "name": "NHM Manipur – Recruitment",
+    "sector": "Government",
+    "url": "https://nrhmmanipur.org/?page_id=299",
+    "scan": true,
+    "region": "India",
+    "state": "Manipur"
+  },
+  {
+    "name": "NHM Meghalaya – Recruitment",
+    "sector": "Government",
+    "url": "https://nhmmeghalaya.nic.in/recruitment.html",
+    "scan": true,
+    "region": "India",
+    "state": "Meghalaya"
+  },
+  {
+    "name": "Mizoram Health – Advertisements",
+    "sector": "Government",
+    "url": "https://health.mizoram.gov.in/page/advertisement",
+    "scan": true,
+    "region": "India",
+    "state": "Mizoram"
+  },
+  {
+    "name": "NHM Nagaland – Advertisements",
+    "sector": "Government",
+    "url": "https://www.nhmnagaland.in/advertisement.aspx",
+    "scan": false,
+    "region": "India",
+    "state": "Nagaland"
+  },
+  {
+    "name": "NHM Sikkim",
+    "sector": "Government",
+    "url": "https://www.nhmsikkim.org/recruitment",
+    "scan": false,
+    "region": "India",
+    "state": "Sikkim"
+  },
+  {
+    "name": "NHM Arunachal Pradesh",
+    "sector": "Government",
+    "url": "https://nhm.arunachal.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Arunachal Pradesh"
+  },
+  {
+    "name": "NHM Ladakh",
+    "sector": "Government",
+    "url": "https://www.nhmladakh.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Ladakh"
+  },
+  {
+    "name": "Chandigarh Administration – Vacancies",
+    "sector": "Government",
+    "url": "https://www.chandigarh.gov.in/public-notices/vacancies",
+    "scan": true,
+    "region": "India",
+    "state": "Chandigarh"
+  },
+  {
+    "name": "Andaman & Nicobar DHS – Recruitment",
+    "sector": "Government",
+    "url": "https://dhs.andamannicobar.gov.in/Recruitment",
+    "scan": true,
+    "region": "India",
+    "state": "Andaman and Nicobar Islands"
+  },
+  {
+    "name": "DNH and Daman & Diu – Recruitment",
+    "sector": "Government",
+    "url": "https://ddd.gov.in/notice-category/Recruitments/",
+    "scan": true,
+    "region": "India",
+    "state": "Dadra and Nagar Haveli and Daman and Diu"
+  },
+  {
+    "name": "Lakshadweep – Recruitment",
+    "sector": "Government",
+    "url": "https://lakshadweep.gov.in/notice_category/recruitment/",
+    "scan": true,
+    "region": "India",
+    "state": "Lakshadweep"
+  },
+  {
+    "name": "NHM Jammu & Kashmir",
+    "sector": "Government",
+    "url": "https://jknhm.jk.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Jammu and Kashmir"
+  },
+  {
+    "name": "Delhi State Health Mission",
+    "sector": "Government",
+    "url": "https://dshm.delhi.gov.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Delhi"
+  },
+  {
+    "name": "AIIMS Bhubaneswar – Research projects",
+    "sector": "Government",
+    "url": "https://aiimsbhubaneswar.nic.in/category_recrutimentnotice/research-project-recruitment/",
+    "scan": true,
+    "region": "India",
+    "state": "Odisha"
+  },
+  {
+    "name": "AIIMS Patna – Advertisements",
+    "sector": "Government",
+    "url": "https://aiimspatna.edu.in/advertisement",
+    "scan": true,
+    "region": "India",
+    "state": "Bihar"
+  },
+  {
+    "name": "AIIMS Nagpur – Recruitment",
+    "sector": "Government",
+    "url": "https://aiimsnagpur.edu.in/recruitment",
+    "scan": true,
+    "region": "India",
+    "state": "Maharashtra"
+  },
+  {
+    "name": "AIIMS Bathinda – Recruitment",
+    "sector": "Government",
+    "url": "https://www.aiimsbathinda.edu.in/Recruitment_Types.aspx",
+    "scan": true,
+    "region": "India",
+    "state": "Punjab"
+  },
+  {
+    "name": "AIIMS Kalyani – Recruitment",
+    "sector": "Government",
+    "url": "https://www.aiimskalyani.edu.in/recruitment/",
+    "scan": true,
+    "region": "India",
+    "state": "West Bengal"
+  },
+  {
+    "name": "AIIMS Gorakhpur – Current notices",
+    "sector": "Government",
+    "url": "https://aiimsgorakhpur.edu.in/current-notices/",
+    "scan": false,
+    "region": "India",
+    "state": "Uttar Pradesh"
+  },
+  {
+    "name": "AIIMS Mangalagiri – Vacancies",
+    "sector": "Government",
+    "url": "https://www.aiimsmangalagiri.edu.in/vacancies/",
+    "scan": true,
+    "region": "India",
+    "state": "Andhra Pradesh"
+  },
+  {
+    "name": "AIIMS Jammu – Open positions",
+    "sector": "Government",
+    "url": "https://www.aiimsjammu.edu.in/open-positions/",
+    "scan": false,
+    "region": "India",
+    "state": "Jammu and Kashmir"
+  },
+  {
+    "name": "AIIMS Guwahati – Recruitment",
+    "sector": "Government",
+    "url": "https://aiimsguwahati.ac.in/page/recruitment",
+    "scan": true,
+    "region": "India",
+    "state": "Assam"
+  },
+  {
+    "name": "AIIMS Bilaspur – Recruitment",
+    "sector": "Government",
+    "url": "https://www.aiimsbilaspur.edu.in/recruitment",
+    "scan": true,
+    "region": "India",
+    "state": "Himachal Pradesh"
+  },
+  {
+    "name": "AIIMS Rajkot – Recruitment",
+    "sector": "Government",
+    "url": "https://recruite.aiimsrajkot.edu.in/jobs",
+    "scan": false,
+    "region": "India",
+    "state": "Gujarat"
+  },
+  {
+    "name": "AIIMS Bibinagar",
+    "sector": "Government",
+    "url": "https://aiimsbibinagar.edu.in/",
+    "scan": false,
+    "region": "India",
+    "state": "Telangana"
+  },
+  {
+    "name": "NEIGRIHMS Shillong – Recruitment notices",
+    "sector": "Government",
+    "url": "https://neigrihms.gov.in/adsnotification.html",
+    "scan": true,
+    "region": "India",
+    "state": "Meghalaya"
+  },
+  {
+    "name": "IIPH Gandhinagar – Careers",
+    "sector": "University",
+    "url": "https://iiphg.edu.in/work-with-us/",
+    "scan": true,
+    "region": "India",
+    "state": "Gujarat"
+  },
+  {
+    "name": "THSTI – Jobs",
+    "sector": "Research",
+    "url": "https://thsti.res.in/en/Jobs",
+    "scan": true,
+    "region": "India",
+    "state": "Haryana"
+  },
+  {
+    "name": "THSTI – Recruitment portal",
+    "sector": "Research",
+    "url": "https://recruitment.thsti.in/application/jobs",
+    "scan": false,
+    "region": "India",
+    "state": "Haryana"
+  },
+  {
+    "name": "Azim Premji Foundation – Careers",
+    "sector": "National NGO",
+    "url": "https://careers.azimpremjifoundation.org/apf",
+    "scan": false,
+    "region": "India",
+    "state": "All India"
+  },
+  {
+    "name": "TISS – Recruitment",
+    "sector": "University",
+    "url": "https://recruitment.tiss.edu/",
+    "scan": false,
+    "region": "India",
+    "state": "All India"
+  },
+  {
+    "name": "WHO – Apply for a position",
+    "sector": "International organisation",
+    "url": "https://www.who.int/careers/apply-for-a-position",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "UNICEF – Global vacancies",
+    "sector": "International organisation",
+    "url": "https://jobs.unicef.org/",
+    "scan": true,
+    "region": "Worldwide"
+  },
+  {
+    "name": "UNFPA – Global jobs",
+    "sector": "International organisation",
+    "url": "https://www.unfpa.org/jobs",
+    "scan": true,
+    "region": "Worldwide"
+  },
+  {
+    "name": "UNDP – Careers",
+    "sector": "International organisation",
+    "url": "https://www.undp.org/careers",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "World Bank – Careers",
+    "sector": "International organisation",
+    "url": "https://www.worldbank.org/ext/en/careers",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Gavi – Vacancies",
+    "sector": "International organisation",
+    "url": "https://www.gavi.org/about-us/work-us/vacancies",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Global Fund – Careers",
+    "sector": "International organisation",
+    "url": "https://www.theglobalfund.org/en/careers",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "CDC – Global health careers",
+    "sector": "Government",
+    "url": "https://www.cdc.gov/global-health/careers/",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "ECDC – Recruitment",
+    "sector": "International organisation",
+    "url": "https://www.ecdc.europa.eu/en/about-us/work-with-us/recruitment",
+    "scan": true,
+    "region": "Worldwide"
+  },
+  {
+    "name": "MSF – Jobs",
+    "sector": "International NGO",
+    "url": "https://www.msf.org/jobs",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Johns Hopkins Bloomberg School – Careers",
+    "sector": "University",
+    "url": "https://publichealth.jhu.edu/careers",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Harvard Chan School – Careers",
+    "sector": "University",
+    "url": "https://careers.harvard.edu/jobs-hsph",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "LSHTM – Vacancies",
+    "sector": "University",
+    "url": "https://jobs.lshtm.ac.uk/vacancies.aspx?cat=-1",
+    "scan": true,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Oxford Population Health – Careers",
+    "sector": "University",
+    "url": "https://www.ndph.ox.ac.uk/about/work-with-us",
+    "scan": true,
+    "region": "Worldwide"
+  },
+  {
+    "name": "EURAXESS – Research jobs directory",
+    "sector": "University",
+    "url": "https://euraxess.ec.europa.eu/jobs",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "University of Leeds – PhD projects",
+    "sector": "University",
+    "url": "https://phd.leeds.ac.uk/",
+    "scan": true,
+    "region": "Worldwide"
+  },
+  {
+    "name": "LSHTM – Doctoral funding and scholarships",
+    "sector": "University",
+    "url": "https://www.lshtm.ac.uk/study/fees-and-funding/funding-scholarships/doctoral-degrees-funding-and-scholarships?page=1",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Queen's University Belfast – PhD opportunities",
+    "sector": "University",
+    "url": "https://www.qub.ac.uk/courses/postgraduate-research/phd-opportunities/",
+    "scan": false,
+    "region": "Worldwide"
+  },
+  {
+    "name": "Gujarat – Arogya Sathi recruitment",
+    "url": "https://arogyasathi.gujarat.gov.in/",
+    "state": "Gujarat",
+    "scan": false,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Madhya Pradesh – MPOnline recruitment",
+    "url": "https://iforms.mponline.gov.in/",
+    "state": "Madhya Pradesh",
+    "scan": false,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Chhattisgarh – NHM Recruitment",
+    "url": "https://cghealth.nic.in/nhm/",
+    "state": "Chhattisgarh",
+    "scan": true,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Jharkhand Health Department",
+    "url": "https://jharkhand.jharkhand.gov.in/health",
+    "state": "Jharkhand",
+    "scan": false,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Karnataka – NHM",
+    "url": "https://nhm.karnataka.gov.in/",
+    "state": "Karnataka",
+    "scan": false,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Telangana – Health Department",
+    "url": "https://health.telangana.gov.in/",
+    "state": "Telangana",
+    "scan": false,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Tripura – Health Department",
+    "url": "https://health.tripura.gov.in/",
+    "state": "Tripura",
+    "scan": false,
+    "region": "India",
+    "sector": "Government"
+  },
+  {
+    "name": "Puducherry – Health recruitment",
+    "url": "https://health.py.gov.in/recruitments",
+    "state": "Puducherry",
+    "scan": true,
+    "region": "India",
+    "sector": "Government"
   }
 ]

@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from html.parser import HTMLParser
 import verify
+from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'dist/data'
 AGENT='TrilokPublicHealthCareersBot/1.0'
@@ -89,7 +91,7 @@ def parse_rows(html,source,today):
     nhsrc_header=source['name']=='NHSRC' and any(len(row)>=4 and 'job application title' in row[1].lower() and 'last date' in row[3].lower() for row,_ in parser.rows)
     for cells,links in parser.rows:
         raw=' | '.join(cells)
-        if not re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position',raw,re.I): continue
+        if not (verify.RELEVANCE.search(raw) or re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position|project.technical.support|field.investigator|doctoral|studentship|scholarship|\bPhD\b',raw,re.I)): continue
         if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b',raw,re.I): continue
         dates=[]
         for cell in cells:
@@ -122,19 +124,30 @@ def main():
     pending=ROOT/'review_queue.json'
     queue={j['id']:j for j in read(pending) if not j.get('deadline_candidate') or j['deadline_candidate']>=day}
     reports=[]; fresh=[]
-    for s in read(DATA/'sources.json'):
-        if not s['scan']: continue
-        try:
-            if not permitted(s['url']): raise RuntimeError('robots.txt unavailable or disallows access')
-            page=get(s['url'])
-            rows=parse_rows(page,s,day)
-            rows+=opportunity_links(page,s,day)
-            fresh.extend(rows)
-            if is_aiims_jodhpur_source(s):
-                queue={k:v for k,v in queue.items() if v['source']!=s['name']}
-            for j in rows: queue[j['id']]=j
-            reports.append({'source':s['name'],'status':'scanned','candidates':len(rows)})
-        except Exception as e: reports.append({'source':s['name'],'status':'skipped','reason':str(e)[:220]})
+    # Parallelize distinct hosts only; each host's pages are checked serially.
+    # Thread-local readers avoid sharing mutable robots caches or openers.
+    groups=defaultdict(list)
+    for source in read(DATA/'sources.json'):
+        if source['scan']: groups[urllib.parse.urlsplit(source['url']).hostname].append(source)
+    def scan_host(sources):
+        reader=verify.Reader(); completed=[]
+        for source in sources:
+            try:
+                if not reader.allowed(source['url']): raise RuntimeError('robots.txt unavailable or disallows access')
+                raw,kind=reader.raw(source['url'],2_000_000)
+                page=raw.decode('utf-8',errors='replace')
+                rows=parse_rows(page,source,day)+opportunity_links(page,source,day)
+                completed.append((source,rows,{'source':source['name'],'status':'scanned','candidates':len(rows)}))
+            except Exception as e:
+                completed.append((source,[],{'source':source['name'],'status':'skipped','reason':str(e)[:220]}))
+        return completed
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        for completed in executor.map(scan_host,groups.values()):
+            for source,rows,report in completed:
+                fresh.extend(rows); reports.append(report)
+                if report['status']=='scanned' and is_aiims_jodhpur_source(source):
+                    queue={k:v for k,v in queue.items() if v['source']!=source['name']}
+                for j in rows: queue[j['id']]=j
     write(pending,list(queue.values()))
     write(DATA/'discovered.json',list(queue.values()))
     ok=sum(r['status']=='scanned' for r in reports)
@@ -180,7 +193,7 @@ def opportunity_links(html, source, day, only_training=False):
         url=urllib.parse.urljoin(source['url'],href)
         up=urllib.parse.urlsplit(url)
         if up.scheme!='https' or up.hostname!=urllib.parse.urlsplit(source['url']).hostname: continue
-        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)/|/career[s]?/|/upload|/internship/|/fellowship/|\.pdf|/web/content/',url,re.I): continue
+        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/',url,re.I): continue
         result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True,title=title))
     return result
 

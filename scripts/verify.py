@@ -7,9 +7,12 @@ from html.parser import HTMLParser
 METHOD = 'automated-official-source'
 AGENT = 'TrilokPublicHealthCareersBot/1.0'
 MAX_BYTES = 8_000_000
-RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*medicine|preventive[\s-]*medicine|epidemiolog|biostatistic|health[\s-]*(?:policy|system|program|management|promotion|econom|research)|human resources for health|adolescent health|maternal health|child health|global health|population health|disease surveillance|nutrition|immunization|reproductive health', re.I)
-ROLE = re.compile(r'\b(?:consultant|scientist|manager|officer|coordinator|research assistant|research associate|project assistant|analyst|faculty|professor|nurse|intern(?:ship)?|fellow(?:ship)?|dissertation|specialist|associate|advisor|researcher)\b', re.I)
+RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*(?:medicine|health)|family[\s-]*medicine|preventive[\s-]*(?:and social[\s-]*)?medicine|\bPSM\b|epidemiolog|biostatistic|health[\s-]*(?:policy|system|program|management|promotion|econom|research|equity|informatic|education|service|surveillance|protection)|human resources for health|adolescent health|maternal health|child health|newborn care|global health|population health|population science|demograph|disease surveillance|nutrition|immuni[sz]ation|vaccin|reproductive health|mental health|behavio[u]?ral health|oral health|occupational health|environmental health|one health|implementation science|infection (?:prevention|control)|outbreak|tuberculosis|malaria|\bHIV\b|communicable disease|\bNCD\b|monitoring and evaluation|healthy ageing', re.I)
+ROLE = re.compile(r'\b(?:consultant|scientist|manager|officer|coordinator|research assistant|research associate|project assistant|project technical support|technical assistant|field investigator|field worker|enumerator|data analyst|analyst|faculty|professor|lecturer|demonstrator|nurse|intern(?:ship)?|fellow(?:ship)?|dissertation|specialist|associate|advisor|researcher|epidemiologist|biostatistician|statistician|trainee|JRF|SRF|Ph\.?\s*D\.?|doctoral|postdoctoral|postdoc|studentship|scholarship)\b', re.I)
 INTERNSHIP = re.compile(r'\bintern(?:ship)?\b|\bdissertation\b', re.I)
+DOCTORAL = re.compile(r'\b(?:Ph\.?\s*D\.?|doctoral|doctorate|studentship)\b', re.I)
+POSTDOCTORAL = re.compile(r'\b(?:post[- ]?doctoral|postdoc)\b', re.I)
+SCHOLARSHIP = re.compile(r'\bscholarship\b', re.I)
 FELLOWSHIP = re.compile(r'\bfellow(?:ship)?\b', re.I)
 DEGREES = {
     'MPH': r'\bMPH\b|master(?:’s|\'s|s)?\s+(?:in|of)\s+public health',
@@ -215,15 +218,16 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
     if not criteria or not EDUCATION.search(criteria):return reject('qualification section not readable')
     tags=degree_tags(criteria)
     if not tags and not INTERNSHIP.search(title):return reject('no supported degree in qualification section')
+    if DOCTORAL.search(title) and not POSTDOCTORAL.search(title) and not re.search(r'\b(?:requires?|must have|hold)\b.{0,35}\bPhD\b',criteria,re.I): tags=[t for t in tags if t!='PhD']
     if not tags:tags=['Other relevant qualifications']
     # Require an explicit application instruction or a JobPosting with direct application eligibility.
     if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (post and post.get('directApply') is True):return reject('application instructions not readable')
     if not origin_ok(url,source['url']):return reject('official host mismatch')
     category='internship' if INTERNSHIP.search(title) else 'fellowship' if FELLOWSHIP.search(title) else 'job'
     org='National Health Systems Resource Centre' if source['name']=='NHSRC' else source['name']
-    location='See official notice';state='Check notice';region='Worldwide' if source['name'] in ('UNFPA careers','UNICEF vacancies','WHO internship vacancies') else 'India'
+    location='See official notice';state='Check notice';region=source.get('region') or ('Worldwide' if source['name'] in ('UNFPA careers','UNICEF vacancies','WHO internship vacancies') else 'India');state=source.get('state','Worldwide / check notice' if region=='Worldwide' else 'Check notice')
     if re.search(r'\b(?:work location|place of posting|duty station|job location)\s*[:–-]?\s*new delhi\b',body,re.I): location='New Delhi';state='Delhi'
-    kind='Fellowship' if category=='fellowship' else 'Contractual' if re.search(r'\b(?:contractual basis|contract position|fixed[- ]term)\b',body,re.I) else 'Permanent' if re.search(r'\b(?:permanent post|regular basis)\b',body,re.I) else 'Project based' if re.search(r'\bproject\b',title,re.I) else 'Check notice'
+    kind='Postdoctoral' if POSTDOCTORAL.search(title) else 'PhD / Doctoral' if DOCTORAL.search(title) else 'Scholarship' if SCHOLARSHIP.search(title) else 'Fellowship' if category=='fellowship' else 'Contractual' if re.search(r'\b(?:contractual basis|contract position|fixed[- ]term)\b',body,re.I) else 'Permanent' if re.search(r'\b(?:permanent post|regular basis)\b',body,re.I) else 'Project based' if re.search(r'\bproject\b',title,re.I) else 'Check notice'
     description='The official qualification section mentions '+', '.join(tags)+'. Read the complete education, experience, age and combination requirements in the original notice; tags do not establish individual eligibility.'
     # Keep the official detail as the application instructions, never guess a portal URL.
     apply=source['url'] if source['name']=='NHSRC' else url
@@ -233,7 +237,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
         return category,dict(base,title=title,org=org,region=region,field='Public health / related discipline',eligibility=description,funding='See official notice',window='Applications close '+deadline,status='Automatically checked call',url=url,apply=apply)
     return category,dict(base,title=title,organization=org,sector=source.get('sector','International organisation' if region=='Worldwide' else 'Research'),type=kind,state=state,location=location,degree=tags,eligibility=description,experience='See full official criteria',salary='See official notice',deadline_note='Date checked from the official notice; verify exact time and current status before applying.',notification=url,apply=apply,apply_label='Official application instructions',status='active')
 
-def collect(fresh, sources, day, budget=100, max_details=16, reader=None):
+def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
     """Only current-run candidates; caps prevent free runner overruns. Never retry blocked hosts."""
     reader=reader or Reader(); started=time.monotonic(); jobs=[];interns=[]; checked=0; failures=0; seen=set(); accepted=set(); outcomes=[]
     mapping={s['name']:s for s in sources}
@@ -242,7 +246,15 @@ def collect(fresh, sources, day, budget=100, max_details=16, reader=None):
     for c in fresh:
         source=mapping.get(c['source']);hint,_=row_title(c)
         if source and (single_title(hint) or (hint and ROLE.search(hint) and RELEVANCE.search(hint))): candidates.append((c,source))
-    candidates.sort(key=lambda x: (0 if INTERNSHIP.search(row_title(x[0])[0]) or FELLOWSHIP.search(row_title(x[0])[0]) else 1,0 if x[0]['source']=='NHSRC' else 1))
+    # Interleave official sources to avoid exhausting the detail budget on one institution.
+    from collections import defaultdict, deque
+    buckets=defaultdict(deque)
+    for c,s in candidates: buckets[s['name']].append((c,s))
+    candidates=[]
+    while buckets:
+        for name in list(buckets):
+            candidates.append(buckets[name].popleft())
+            if not buckets[name]: del buckets[name]
     for c,source in candidates:
         if time.monotonic()-started>budget or checked>=max_details:break
         for url in c.get('official_links',[])[:1]:

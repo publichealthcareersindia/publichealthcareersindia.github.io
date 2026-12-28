@@ -45,6 +45,25 @@ class VerifyTests(unittest.TestCase):
         b,posts=verify.html_detail(h)
         kind,j=verify.verify(c,src,b,posts,DAY,url);self.assertEqual(kind,'internship');self.assertEqual(j['region'],'Worldwide');self.assertEqual(j['deadline'],'2027-01-15')
         self.assertIsNone(verify.verify(c,src,b,[post,post],DAY,url))
+    def test_doctoral_and_worldwide(self):
+        title='PhD – Infection Prevention and Control'
+        url='https://example.org/project/42'
+        src={'name':'Example University','url':'https://example.org/','region':'Worldwide','sector':'University'}
+        c={'source':src['name'],'title':title,'official_links':[url]}
+        body=title+' Eligibility: A relevant bachelor degree in biostatistics. Application deadline: 30 April 2027. How to apply: submit your application online.'
+        kind,j=verify.verify(c,src,body,[],DAY,url)
+        self.assertEqual(kind,'job')
+        self.assertEqual(j['type'],'PhD / Doctoral')
+        self.assertEqual(j['state'],'Worldwide / check notice')
+        self.assertNotIn('PhD',j['degree'])
+        scan.validate(j)
+        page='<a href="/project/42">'+title+'</a><a href="/project/43">PhD – Finance</a>'
+        self.assertEqual(len(scan.opportunity_links(page,src,DAY)),1)
+    def test_community_health_and_field_research(self):
+        self.assertTrue(verify.single_title('Community Health Officer'))
+        self.assertTrue(verify.single_title('Field Investigator – Maternal Health'))
+        self.assertTrue(verify.single_title('Project Technical Support III – Mental Health'))
+        self.assertFalse(verify.single_title('Administrative Officer – Finance'))
     def test_manual_preserved_and_no_duplicates(self):
         original={'notification':URL, 'id':'manual'}
         old={'notification':'https://recruitment.nhsrcindia.org/web/content/other', 'id':'auto-old','verification_method':verify.METHOD}
