@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-28T20:19:57.410817+05:30",
+  "last_run": "2026-12-29T04:05:37.142355+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -30,7 +30,7 @@
   "verification": {
     "detail_checks": 6,
     "detail_failures": 1,
-    "auto_jobs": 1,
+    "auto_jobs": 0,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 32,
@@ -58,7 +58,7 @@
       {
         "source": "NHSRC",
         "id": "c38d8a8c5a161eaac972",
-        "result": "checked"
+        "result": "deadline has passed or is today"
       },
       {
         "source": "NHSRC",
@@ -66,7 +66,7 @@
         "result": "title not matched in notice"
       }
     ],
-    "published_auto_jobs": 1,
+    "published_auto_jobs": 0,
     "published_auto_fellowships": 0,
     "published_auto_internships": 0
   }
