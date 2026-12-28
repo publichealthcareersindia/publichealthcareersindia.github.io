@@ -287,5 +287,33 @@
     "apply_label": "Official advertisement / application instructions (PDF)",
     "verified": "2026-12-27",
     "status": "active"
+  },
+  {
+    "verification_method": "automated-official-source",
+    "auto_source": "NHSRC",
+    "verified": "2026-12-28",
+    "id": "auto-69fa1c7941fcc6b2a26b",
+    "deadline": "2026-12-29",
+    "title": "Junior Consultant- Health Policy and Integrated Planning/ Human Resources for Health",
+    "organization": "National Health Systems Resource Centre",
+    "sector": "Government",
+    "type": "Contractual",
+    "state": "Delhi",
+    "location": "New Delhi",
+    "degree": [
+      "MPH",
+      "MBBS",
+      "BDS",
+      "AYUSH",
+      "Health Management"
+    ],
+    "eligibility": "The official qualification section mentions MPH, MBBS, BDS, AYUSH, Health Management. Read the complete education, experience, age and combination requirements in the original notice; tags do not establish individual eligibility.",
+    "experience": "See full official criteria",
+    "salary": "See official notice",
+    "deadline_note": "Date checked from the official notice; verify exact time and current status before applying.",
+    "notification": "https://recruitment.nhsrcindia.org/web/content/3006994?download=true",
+    "apply": "https://recruitment.nhsrcindia.org/",
+    "apply_label": "Official application instructions",
+    "status": "active"
   }
 ]

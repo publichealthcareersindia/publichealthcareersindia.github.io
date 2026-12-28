@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-28T13:55:17.702730+05:30",
+  "last_run": "2026-12-28T13:58:38.934806+05:30",
   "results": [
     {
       "source": "NHSRC",
@@ -82,15 +82,37 @@
       "candidates": 0
     }
   ],
-  "note": "6/16 configured sources scanned. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 4; published 0 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
+  "note": "6/16 configured sources scanned. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 4; published 1 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
   "verification": {
     "detail_checks": 4,
     "detail_failures": 0,
-    "auto_jobs": 0,
+    "auto_jobs": 1,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 16,
-    "published_auto_jobs": 0,
+    "outcomes": [
+      {
+        "source": "NHSRC",
+        "id": "6c43be0a6bbe97bfb73f",
+        "result": "missing or ambiguous closing date"
+      },
+      {
+        "source": "NHSRC",
+        "id": "c38d8a8c5a161eaac972",
+        "result": "checked"
+      },
+      {
+        "source": "NHSRC",
+        "id": "e418b49dac65fadb980c",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "ICMR",
+        "id": "cdf3b5127e37cd8bbe7e",
+        "result": "title not specific or relevant"
+      }
+    ],
+    "published_auto_jobs": 1,
     "published_auto_fellowships": 0,
     "published_auto_internships": 0
   }
