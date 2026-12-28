@@ -39,3 +39,5 @@ assert.ok(src.includes("What guidance are you looking for?"));
 assert.ok(src.includes("approvalGate_(r,explicitApproval)"));
 assert.ok(src.includes("conferenceDataVersion:1,sendUpdates:'all'"));
 console.log('Counselling quote, time zone, validation, required registration fields and approval-gate checks passed.');
+
+vm.runInContext('testRegistrationFirstGate()',ctx);
