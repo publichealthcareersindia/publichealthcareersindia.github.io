@@ -25,5 +25,53 @@
     "apply_label": "Application form specified in NIMHANS notification",
     "verified": "2026-12-28",
     "status": "archived"
+  },
+  {
+    "sector": "University",
+    "type": "PhD / Doctoral",
+    "state": "United Kingdom",
+    "degree": [
+      "MPH",
+      "Biostatistics / Epidemiology",
+      "Other relevant qualifications"
+    ],
+    "experience": "Doctoral admission; not a job requiring an existing PhD.",
+    "verified": "2026-12-29",
+    "status": "archived",
+    "organization": "University College London",
+    "location": "London",
+    "eligibility": "Upper-second-class bachelor's plus master's, or equivalent overseas qualifications/work experience in a relevant discipline.",
+    "salary": "£23,805/year starting stipend; UK Home-rate fees covered. Overseas fee difference, visa and health surcharge self-funded.",
+    "deadline": "2026-12-27",
+    "deadline_note": "This call closed on 27 December 2026; retained for reference. March 2027 start.",
+    "apply_label": "Archived notice",
+    "id": "ucl-hiv-digital-health-phd-202612",
+    "title": "PhD studentship – Data and digital health for people living with HIV",
+    "notification": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/scholarships-information/phd-studentships/phd-studentship-data-and-digital-health-optimise-healthcare-people-living-hiv",
+    "apply": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/scholarships-information/phd-studentships/phd-studentship-data-and-digital-health-optimise-healthcare-people-living-hiv"
+  },
+  {
+    "sector": "University",
+    "type": "PhD / Doctoral",
+    "state": "United Kingdom",
+    "degree": [
+      "MPH",
+      "Biostatistics / Epidemiology",
+      "Other relevant qualifications"
+    ],
+    "experience": "Doctoral admission; not a job requiring an existing PhD.",
+    "verified": "2026-12-29",
+    "status": "archived",
+    "organization": "University College London",
+    "location": "London",
+    "eligibility": "Upper-second-class bachelor's plus master's, or equivalent overseas qualifications/work experience in a relevant discipline.",
+    "salary": "£23,805/year starting stipend; UK Home-rate fees covered. Overseas fee difference, visa and health surcharge self-funded.",
+    "deadline": "2026-12-27",
+    "deadline_note": "This call closed on 27 December 2026; retained for reference. March 2027 start.",
+    "apply_label": "Archived notice",
+    "id": "ucl-migrant-hbv-phd-202612",
+    "title": "PhD studentship – Barriers to hepatitis B services for migrant populations",
+    "notification": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/scholarships-information/phd-studentships/phd-studentship-understanding-barriers-faced-migrant-populations-when-accessing-hbv-services",
+    "apply": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/postgraduate-research-degrees/scholarships-information/phd-studentships/phd-studentship-understanding-barriers-faced-migrant-populations-when-accessing-hbv-services"
   }
 ]

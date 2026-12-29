@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conservative six-hour official-source discovery, archival and validation."""
+"""Conservative hourly official-source discovery, archival and validation."""
 import json, re, hashlib, sys, urllib.request, urllib.parse, urllib.robotparser
 from datetime import datetime, date
 from zoneinfo import ZoneInfo

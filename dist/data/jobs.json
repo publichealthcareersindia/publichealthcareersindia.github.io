@@ -466,5 +466,99 @@
     "apply_label": "Walk-in instructions and application form (PDF)",
     "verified": "2026-12-29",
     "status": "active"
+  },
+  {
+    "organization": "Indian Council of Medical Research",
+    "sector": "Government",
+    "type": "Permanent",
+    "degree": [
+      "PhD",
+      "Other relevant qualifications"
+    ],
+    "eligibility": "Recognised master's degree in a biomedical sciences subject or UGC/PCI-recognised Pharm-D. Relevant biomedical PhD is desirable, not a blanket eligibility criterion. Indian citizens; upper age 40 (relaxations in notice).",
+    "experience": "4 years relevant R&D; qualifying PhD counts as 4 years, subject to the notice. MPH does not count towards experience.",
+    "salary": "₹67,700–₹2,08,700 (Level 11)",
+    "deadline": "2027-01-04",
+    "notification": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796207661_advertisement_sc-c_champ_idrone.pdf",
+    "apply": "https://recruitment.icmr.org.in",
+    "apply_label": "Official application portal",
+    "verified": "2026-12-29",
+    "status": "active",
+    "id": "icmr-champ-scientist-c-nonmedical-202612",
+    "title": "Scientist C (Non-Medical) – CHAMP, high-altitude medicine and public health research",
+    "state": "Himachal Pradesh",
+    "location": "Keylong",
+    "deadline_note": "Regular direct recruitment; 1 vacancy; applications close 5:30 PM IST. Relevant high-altitude medical R&D is desirable; all-India transfer liability."
+  },
+  {
+    "organization": "Indian Council of Medical Research",
+    "sector": "Government",
+    "type": "Permanent",
+    "degree": [
+      "PhD",
+      "Other relevant qualifications"
+    ],
+    "eligibility": "Recognised master's degree in a biomedical sciences subject or UGC/PCI-recognised Pharm-D. Relevant biomedical PhD is desirable, not a blanket eligibility criterion. Indian citizens; upper age 40 (relaxations in notice).",
+    "experience": "4 years relevant R&D; qualifying PhD counts as 4 years, subject to the notice. MPH does not count towards experience.",
+    "salary": "₹67,700–₹2,08,700 (Level 11)",
+    "deadline": "2027-01-04",
+    "notification": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796207661_advertisement_sc-c_champ_idrone.pdf",
+    "apply": "https://recruitment.icmr.org.in",
+    "apply_label": "Official application portal",
+    "verified": "2026-12-29",
+    "status": "active",
+    "id": "icmr-idrone-scientist-c-nonmedical-202612",
+    "title": "Scientist C (Non-Medical) – i-DRONE healthcare delivery",
+    "state": "Delhi",
+    "location": "New Delhi",
+    "deadline_note": "Regular direct recruitment; 1 vacancy; applications close 5:30 PM IST. Drone-enabled healthcare implementation/evaluation R&D is desirable; all-India transfer liability."
+  },
+  {
+    "sector": "University",
+    "type": "PhD / Doctoral",
+    "state": "United Kingdom",
+    "degree": [
+      "MPH",
+      "Biostatistics / Epidemiology",
+      "Other relevant qualifications"
+    ],
+    "experience": "Doctoral admission; not a job requiring an existing PhD.",
+    "verified": "2026-12-29",
+    "status": "active",
+    "id": "cambridge-sphr-cam-dtp-202701",
+    "title": "PhD studentship – Place-based interventions, diet and physical activity",
+    "organization": "University of Cambridge",
+    "location": "Cambridge",
+    "eligibility": "Applicants must meet University of Cambridge doctoral entry criteria. Submit CV, two references and a cover letter addressing fee status, funding and research interests; verify programme-specific requirements.",
+    "salary": "Joint NIHR SPHR / CAM-DTP funding; amount and overseas coverage not stated in notice",
+    "deadline": "2027-01-06",
+    "deadline_note": "Interview provisionally 28 Jan 2027. Confirm tuition-fee status and funding eligibility before applying.",
+    "notification": "https://www.epi.ims.cam.ac.uk/blog/2026/11/20/applications-now-open-for-nihr-sphr-and-cam-dtp-joint-phd-studentship/",
+    "apply": "https://www.postgraduate.study.cam.ac.uk/how-do-i-apply",
+    "apply_label": "Official admissions instructions"
+  },
+  {
+    "sector": "University",
+    "type": "PhD / Doctoral",
+    "state": "United Kingdom",
+    "degree": [
+      "MPH",
+      "Biostatistics / Epidemiology",
+      "Other relevant qualifications"
+    ],
+    "experience": "Doctoral admission; not a job requiring an existing PhD.",
+    "verified": "2026-12-29",
+    "status": "active",
+    "id": "ucl-epi-public-health-oct2027",
+    "title": "MPhil/PhD – Epidemiology and Public Health (October 2027 entry)",
+    "organization": "University College London",
+    "location": "London",
+    "eligibility": "Relevant UK upper-second-class bachelor's and/or master's (preferably merit/distinction), or equivalent overseas qualification; English level 2.",
+    "salary": "Admission; funding not guaranteed. International tuition £36,100/year full-time; check scholarships.",
+    "deadline": "2027-06-30",
+    "deadline_note": "October 2027 intake; closes 5 PM UK time. Other intakes have separate dates. Not employment.",
+    "notification": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/epidemiology-and-public-health-mphilphd",
+    "apply": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/epidemiology-and-public-health-mphilphd",
+    "apply_label": "Official programme / application links"
   }
 ]
