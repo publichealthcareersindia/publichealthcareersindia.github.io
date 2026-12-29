@@ -198,7 +198,7 @@ def opportunity_links(html, source, day, only_training=False):
         url=urllib.parse.urljoin(source['url'],href)
         up=urllib.parse.urlsplit(url)
         if up.scheme!='https' or up.hostname!=urllib.parse.urlsplit(source['url']).hostname: continue
-        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/',url,re.I): continue
+        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/|advertiseview\.jsp|/notices/|/recruitments/|/project[_-]positions|/career/|/careers/',url,re.I): continue
         result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True,title=title))
     return result
 
