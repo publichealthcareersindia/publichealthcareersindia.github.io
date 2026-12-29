@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 METHOD = 'automated-official-source'
 AGENT = 'TrilokPublicHealthCareersBot/1.0'
 MAX_BYTES = 8_000_000
-RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*(?:medicine|health)|family[\s-]*medicine|preventive[\s-]*(?:and social[\s-]*)?medicine|\bPSM\b|epidemiolog|biostatistic|health[\s-]*(?:policy|system|program|management|promotion|econom|research|equity|informatic|education|service|surveillance|protection)|human resources for health|adolescent health|maternal health|child health|newborn care|global health|population health|population science|demograph|disease surveillance|nutrition|immuni[sz]ation|vaccin|reproductive health|mental health|behavio[u]?ral health|oral health|occupational health|environmental health|one health|implementation science|infection (?:prevention|control)|outbreak|tuberculosis|malaria|\bHIV\b|communicable disease|\bNCD\b|monitoring and evaluation|healthy ageing', re.I)
+RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*(?:medicine|health)|family[\s-]*medicine|preventive[\s-]*(?:and social[\s-]*)?medicine|\bPSM\b|epidemiolog|biostatistic|medical[\s-]*statistics|clinical[\s-]*statistics|health[\s-]*data[\s-]*science|healthcare[\s-]*(?:analytics|data science|AI)|digital[\s-]*health|clinical[\s-]*research|health[\s-]*(?:policy|system|program|management|promotion|econom|research|equity|informatic|education|service|surveillance|protection)|human resources for health|adolescent health|maternal health|child health|newborn care|global health|population health|population science|demograph|disease surveillance|nutrition|immuni[sz]ation|vaccin|reproductive health|mental health|behavio[u]?ral health|oral health|occupational health|environmental health|one health|implementation science|infection (?:prevention|control)|outbreak|tuberculosis|malaria|\bHIV\b|communicable disease|\bNCD\b|monitoring and evaluation|healthy ageing', re.I)
 ROLE = re.compile(r'\b(?:consultant|scientist|manager|officer|coordinator|research assistant|research associate|project assistant|project technical support|technical assistant|field investigator|field worker|enumerator|data analyst|analyst|faculty|professor|lecturer|demonstrator|nurse|intern(?:ship)?|fellow(?:ship)?|dissertation|specialist|associate|advisor|researcher|epidemiologist|biostatistician|statistician|trainee|JRF|SRF|Ph\.?\s*D\.?|doctoral|postdoctoral|postdoc|studentship|scholarship)\b', re.I)
 INTERNSHIP = re.compile(r'\bintern(?:ship)?\b|\bdissertation\b', re.I)
 DOCTORAL = re.compile(r'\b(?:Ph\.?\s*D\.?|doctoral|doctorate|studentship)\b', re.I)
@@ -22,7 +22,7 @@ DEGREES = {
     'MSc Nursing': r'\bM\.?\s*Sc\.?\s*(?:\(nursing\)|nursing)\b',
     'AYUSH': r'\bAYUSH\b|\bBAMS\b|\bBHMS\b',
     'Health Management': r'health(?:care| and hospital)?\s+(?:management|administration)',
-    'Biostatistics / Epidemiology': r'\b(?:biostatistics|epidemiology)\b',
+    'Biostatistics / Epidemiology': r'\b(?:biostatistics|medical statistics|clinical statistics|epidemiology)\b',
 }
 EDUCATION = re.compile(r'\b(?:bachelor|master|undergraduate|postgraduate|graduate|degree|doctoral|enrolled|student|university|MBBS|BDS|MPH|PhD|AYUSH|nursing)\b', re.I)
 QUAL_LABEL = r'(?:(?:minimum|essential|required|educational|academic)\s+)?(?:qualifications?(?:,\s*skills\s+and\s+experience)?|eligibility(?:\s+criteria)?|education(?:\s+requirements?)?|who can apply)'
