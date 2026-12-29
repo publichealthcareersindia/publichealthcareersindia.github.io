@@ -58,7 +58,7 @@ class Rows(HTMLParser):
         if tag=='tr' and self.row is not None:
             self.rows.append((self.row,self.links));self.row=None;self.cell=None
 def is_aiims_jodhpur_source(source):
-    return urllib.parse.urlsplit(source['url']).hostname in ('aiimsjodhpur.edu.in','www.aiimsjodhpur.edu.in') and urllib.parse.urlsplit(source['url']).path.endswith('-rec.php')
+    return urllib.parse.urlsplit(source['url']).hostname in ('aiimsjodhpur.edu.in','www.aiimsjodhpur.edu.in') and (urllib.parse.urlsplit(source['url']).path.endswith('-rec.php') or urllib.parse.urlsplit(source['url']).path in ('/phd-course.php','/sph.php'))
 
 def parse_aiims_jodhpur(html,source,today):
     parser=Rows();parser.feed(html); candidates=[]; header=False
@@ -133,10 +133,13 @@ def main():
         reader=verify.Reader(); completed=[]
         for source in sources:
             try:
-                if not reader.allowed(source['url']): raise RuntimeError('robots.txt unavailable or disallows access')
+                reason=reader.access_reason(source['url'])
+                if reason: raise RuntimeError(reason)
                 raw,kind=reader.raw(source['url'],2_000_000)
                 page=raw.decode('utf-8',errors='replace')
-                rows=parse_rows(page,source,day)+opportunity_links(page,source,day)
+                rows=parse_rows(page,source,day)
+                # For an official status table, do not rediscover closed notices from generic anchors.
+                if not is_aiims_jodhpur_source(source): rows+=opportunity_links(page,source,day)
                 completed.append((source,rows,{'source':source['name'],'status':'scanned','candidates':len(rows)}))
             except Exception as e:
                 completed.append((source,[],{'source':source['name'],'status':'skipped','reason':str(e)[:220]}))
@@ -151,12 +154,14 @@ def main():
     write(pending,list(queue.values()))
     write(DATA/'discovered.json',list(queue.values()))
     ok=sum(r['status']=='scanned' for r in reports)
-    write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only.'})
+    write(DATA/'status.json',{'last_run':now().isoformat(),'results':reports,'note':f'{ok}/{len(reports)} configured sources scanned; {len(reports)-ok} unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only.'})
     return fresh
+NON_VACANCY = re.compile(r'\b(?:selection list|merit list|shortlisted candidates?|list of shortlisted|eligibility list|list of eligible|interview schedule|interview results?|selection results?|result notice|final result|postponement of (?:the )?interview|cancellation of (?:the )?(?:recruitment|interview)|admit cards?|document verification notice)\b',re.I)
 def clean_discovered(rows, day):
     unique = {}
     for j in rows:
         raw = j['summary']
+        if NON_VACANCY.search(raw) and not j.get('aiims_live_notice'): continue
         if j.get('aiims_live_notice'):
             if not j.get('deadline_candidate') or j['deadline_candidate']>=day:
                 unique[(j['source'],j['id'])]=j
@@ -209,7 +214,8 @@ if __name__=='__main__':
         reports=[]
         for source in read(DATA/'internship-sources.json'):
             try:
-                if not permitted(source['url']): raise RuntimeError('robots.txt unavailable or disallows access')
+                reason=READER.access_reason(source['url'])
+                if reason: raise RuntimeError(reason)
                 page=get(source['url'])
                 found=opportunity_links(page,source,day,only_training=True)
                 interns.extend(j for j in found if verify.INTERNSHIP.search(j['summary']))
@@ -223,7 +229,7 @@ if __name__=='__main__':
         # Human-reviewed existing listings are preserved. Stale/unreadable automatic
         # notices disappear rather than masquerade as currently verified.
         sources=read(DATA/'sources.json')+read(DATA/'internship-sources.json')
-        aut_jobs,aut_interns,accepted,stats=verify.collect(fresh,sources,day,reader=READER)
+        aut_jobs,aut_interns,accepted,stats=verify.collect(clean_discovered(fresh,day),sources,day,reader=READER)
         merged_jobs=verify.merge_manual(read(DATA/'jobs.json'),aut_jobs,'notification')
         merged_interns=verify.merge_manual(read(DATA/'internships.json'),aut_interns,'url')
         for j in merged_jobs: validate(j)

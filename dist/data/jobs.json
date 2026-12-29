@@ -444,5 +444,27 @@
     "apply_label": "Official PhD project / apply",
     "verified": "2026-12-28",
     "status": "active"
+  },
+  {
+    "id": "aiims-jdh-neo-202612-897-pn2",
+    "title": "Project Nurse-II – ICMR neonatal cohort study",
+    "organization": "AIIMS Jodhpur · Department of Neonatology",
+    "sector": "Government",
+    "type": "Project based",
+    "state": "Rajasthan",
+    "location": "Jodhpur",
+    "degree": [
+      "BSc Nursing"
+    ],
+    "eligibility": "Four-year BSc Nursing from a recognized university/board and State/Indian Nursing Council registration. Upper age limit 30 years.",
+    "experience": "Six months of neonatal and paediatric experience desirable.",
+    "salary": "₹24,000/month (including HRA)",
+    "deadline": "2027-01-12",
+    "deadline_note": "Walk-in 12 Jan 2027, report 9–10 AM at MEIC, second floor, OPD building, with completed form and documents. Initially six months, extendable based on performance.",
+    "notification": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1798436726_DOC-20261227-WA0011.docx_20261227_203422_0000.pdf",
+    "apply": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1798436726_DOC-20261227-WA0011.docx_20261227_203422_0000.pdf",
+    "apply_label": "Walk-in instructions and application form (PDF)",
+    "verified": "2026-12-29",
+    "status": "active"
   }
 ]

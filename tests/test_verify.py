@@ -81,8 +81,16 @@ class VerifyTests(unittest.TestCase):
             def raw(url,lim): raise urllib.error.HTTPError(url,code,'fixture',{},None)
             reader.raw=raw
             self.assertEqual(reader.allowed(URL),allowed)
+            self.assertEqual(reader.access_reason(URL),None if allowed else f'robots.txt HTTP {code}; access not attempted')
         reader=verify.Reader();reader.raw=lambda url,lim:(b'User-agent: *\nDisallow: /web/', 'text/plain')
         self.assertFalse(reader.allowed(URL))
+        self.assertIn('explicitly disallows',reader.access_reason(URL))
+        reader=verify.Reader();reader.raw=lambda url,lim:(b'<html>error</html>', 'text/html')
+        self.assertIn('invalid or redirected',reader.access_reason(URL))
+        reader=verify.Reader()
+        def timeout(url,lim): raise TimeoutError('fixture')
+        reader.raw=timeout
+        self.assertIn('TimeoutError',reader.access_reason(URL))
     def test_discovery_fellowship_and_internship(self):
         source={'name':'Example','url':'https://example.org/jobs'}
         page='<a href="/jobs/public-health-fellow">Public Health Fellowship</a><a href="/jobs/health-intern">Public Health Internship</a><a href="/jobs/random">Finance Internship</a>'

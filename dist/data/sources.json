@@ -120,49 +120,57 @@
     "name": "AIIMS Jodhpur – Official homepage",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/",
-    "scan": false
+    "scan": false,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Research recruitment",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/research-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Faculty – Direct",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fac-d-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Faculty – Contract",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fac-c-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Faculty – Deputation",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fac-dep-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Fellowship",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fellowship-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Non-faculty recruitment",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/non-fac-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "AIIMS Jodhpur – Deputation",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/deputation-rec.php",
-    "scan": true
+    "scan": true,
+    "state": "Rajasthan"
   },
   {
     "name": "NCDC Vacancies",
@@ -777,5 +785,26 @@
     "scan": true,
     "region": "India",
     "sector": "Government"
+  },
+  {
+    "name": "AIIMS Jodhpur – PhD course notices",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/phd-course.php",
+    "scan": true,
+    "state": "Rajasthan"
+  },
+  {
+    "name": "AIIMS Jodhpur – School of Public Health notices",
+    "sector": "Government",
+    "url": "https://aiimsjodhpur.edu.in/sph.php",
+    "scan": true,
+    "state": "Rajasthan"
+  },
+  {
+    "name": "PGIMER Chandigarh – Community Medicine and School of Public Health",
+    "sector": "Government",
+    "url": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/Page_Data.jsp?dep_id=5543",
+    "scan": false,
+    "state": "Chandigarh"
   }
 ]

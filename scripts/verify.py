@@ -109,7 +109,7 @@ def extract_payload(payload,content_type):
     return html_detail(payload.decode('utf-8','replace'))
 
 class Reader:
-    def __init__(self): self.opener=urllib.request.build_opener(SameHostRedirect());self.robots={};self.count=0
+    def __init__(self): self.opener=urllib.request.build_opener(SameHostRedirect());self.robots={};self.robots_diagnostics={};self.count=0
     def raw(self,url,limit):
         req=urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,application/pdf,text/plain'})
         with self.opener.open(req,timeout=10) as r:
@@ -129,10 +129,19 @@ class Reader:
                 # Explicit missing robots file is not an access denial. 401/403/429,
                 # 5xx and transport errors all remain fail-closed.
                 self.robots[base]=True if e.code in (404,410) else None
-            except Exception: self.robots[base]=None
+                if self.robots[base] is None: self.robots_diagnostics[base]=f'robots.txt HTTP {e.code}; access not attempted'
+            except ValueError as e:
+                self.robots[base]=None;self.robots_diagnostics[base]=f'robots.txt invalid or redirected ({str(e)[:100]}); access not attempted'
+            except Exception as e:
+                self.robots[base]=None;self.robots_diagnostics[base]=f'robots.txt unavailable ({type(e).__name__}); access not attempted'
         rp=self.robots[base];return rp is True or bool(rp and rp.can_fetch(AGENT,url))
+    def access_reason(self,url):
+        if self.allowed(url): return None
+        p=urllib.parse.urlsplit(url);base=f'{p.scheme}://{p.netloc}'
+        return self.robots_diagnostics.get(base,'robots.txt explicitly disallows this path; access not attempted')
     def detail(self,url):
-        if not self.allowed(url): raise ValueError('Official document access not permitted')
+        reason=self.access_reason(url)
+        if reason: raise ValueError(reason)
         self.count+=1
         return extract_payload(*self.raw(url,MAX_BYTES))
 

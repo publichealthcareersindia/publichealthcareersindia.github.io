@@ -95,5 +95,31 @@
     "status": "Recurring programme",
     "url": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers",
     "apply": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers"
+  },
+  {
+    "title": "PGIMER Chandigarh – Community Medicine / School of Public Health internship notice",
+    "org": "PGIMER Chandigarh",
+    "region": "India",
+    "field": "Community medicine and public health; official indexed internship notice",
+    "eligibility": "Full notice and current deadline could not be accessed; verify the original requirements directly.",
+    "funding": "Not verified",
+    "window": "Deadline unavailable; do not assume applications are open",
+    "status": "Official indexed lead — not verified open",
+    "url": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/Vacancies/JSP/ViewAll.jsp?record=16055",
+    "apply": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/Vacancies/JSP/VIEW_CALL.jsp",
+    "verified": "2026-12-29"
+  },
+  {
+    "title": "AIIMS Jodhpur – Research internship / project opportunity notices",
+    "org": "AIIMS Jodhpur",
+    "region": "India",
+    "field": "Research recruitment, internship and project advertisements",
+    "eligibility": "Notice-specific qualifications; no currently verified open public health internship found at the time of review.",
+    "funding": "Depends on individual notice",
+    "window": "Check official research recruitment page for new calls",
+    "status": "Official directory — not an open call",
+    "url": "https://aiimsjodhpur.edu.in/research-rec.php",
+    "apply": "https://aiimsjodhpur.edu.in/research-rec.php",
+    "verified": "2026-12-29"
   }
 ]
