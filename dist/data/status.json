@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-30T00:08:43.817794+05:30",
+  "last_run": "2026-12-30T00:12:05.108654+05:30",
   "results": [
     {
       "source": "NHSRC",
@@ -349,7 +349,7 @@
     {
       "source": "IIT Hyderabad – Careers",
       "status": "scanned",
-      "candidates": 2
+      "candidates": 3
     },
     {
       "source": "IIT Bhilai – R&D staff recruitment",
@@ -364,12 +364,12 @@
     {
       "source": "IIT BHU Varanasi – Positions available",
       "status": "scanned",
-      "candidates": 423
+      "candidates": 3
     },
     {
       "source": "IIT Dharwad – Other recruitments",
       "status": "scanned",
-      "candidates": 1
+      "candidates": 0
     },
     {
       "source": "IIT Gandhinagar – Staff openings",
