@@ -393,9 +393,9 @@
     "title": "Advertisement for the post of HEALTH SYSTEMS FELLOW & NURSING CONSULTANT under SHSRC Meghalaya (456kb)"
   },
   {
-    "id": "ee22b0c9550c251655be",
+    "id": "9cc9e192f084363ccf4b",
     "source": "AIIMS Nagpur – Recruitment",
-    "summary": "3 | Advertisement for the posts of Project Research Scientist-I (Medical and Non-Medical), Project Nurse-I and Project Technical Support-I under the ICMR-funded M-LATTICE trial, Department of Radiation Oncology, AIIMS Nagpur | Project | AIIMS/NGP/RO/2026/78 Google Form Links: Apply: M-LATTICE trial (all four posts) Application Files: Advertisement and Application Form (Annexure 1) | 2026-12-21 | 2027-01-02 | Not available | Not available",
+    "summary": "4 | Advertisement for the posts of Project Research Scientist-I (Medical and Non-Medical), Project Nurse-I and Project Technical Support-I under the ICMR-funded M-LATTICE trial, Department of Radiation Oncology, AIIMS Nagpur | Project | AIIMS/NGP/RO/2026/78 Google Form Links: Apply: M-LATTICE trial (all four posts) Application Files: Advertisement and Application Form (Annexure 1) | 2026-12-21 | 2027-01-02 | Not available | Not available",
     "deadline_candidate": "2027-01-02",
     "official_links": [
       "https://aiimsnagpur.edu.in/upload/recruitment/Advt_M_LATTICE_Trial_Radiation_Oncology_21122026.pdf"
@@ -403,7 +403,7 @@
     "discovered": "2026-12-29",
     "review_required": true,
     "cells": [
-      "3",
+      "4",
       "Advertisement for the posts of Project Research Scientist-I (Medical and Non-Medical), Project Nurse-I and Project Technical Support-I under the ICMR-funded M-LATTICE trial, Department of Radiation Oncology, AIIMS Nagpur",
       "Project",
       "AIIMS/NGP/RO/2026/78 Google Form Links: Apply: M-LATTICE trial (all four posts) Application Files: Advertisement and Application Form (Annexure 1)",
@@ -415,9 +415,9 @@
     "explicit_table_deadline": false
   },
   {
-    "id": "d759ee097fe18dbc7d5c",
+    "id": "0a0d9b513012565a3821",
     "source": "AIIMS Nagpur – Recruitment",
-    "summary": "4 | Recruitment for the post of Project Research Nurse-II under the ICMR-funded CAR-HDP study, Department of Obstetrics and Gynaecology, AIIMS Nagpur | Project | AIIMS-NGP/OBGYN /CAR IN HDP/2026/004 Google Form Links: Apply: Project Research Nurse-II (CAR-HDP study) Application Files: Not available | 2026-12-21 | 2026-12-31 | Not available | Not available",
+    "summary": "5 | Recruitment for the post of Project Research Nurse-II under the ICMR-funded CAR-HDP study, Department of Obstetrics and Gynaecology, AIIMS Nagpur | Project | AIIMS-NGP/OBGYN /CAR IN HDP/2026/004 Google Form Links: Apply: Project Research Nurse-II (CAR-HDP study) Application Files: Not available | 2026-12-21 | 2026-12-31 | Not available | Not available",
     "deadline_candidate": "2026-12-31",
     "official_links": [
       "https://aiimsnagpur.edu.in/upload/recruitment/Advt_Research_Nurse_II_CAR_HDP_OBGYN_21122026.pdf"
@@ -425,7 +425,7 @@
     "discovered": "2026-12-29",
     "review_required": true,
     "cells": [
-      "4",
+      "5",
       "Recruitment for the post of Project Research Nurse-II under the ICMR-funded CAR-HDP study, Department of Obstetrics and Gynaecology, AIIMS Nagpur",
       "Project",
       "AIIMS-NGP/OBGYN /CAR IN HDP/2026/004 Google Form Links: Apply: Project Research Nurse-II (CAR-HDP study) Application Files: Not available",
@@ -766,5 +766,27 @@
       "Login/Sign up"
     ],
     "explicit_table_deadline": true
+  },
+  {
+    "id": "517e69f2aebcc890b160",
+    "source": "AIIMS Nagpur – Recruitment",
+    "summary": "1 | Re-advertisement for recruitment to one post of Project Nurse-II and one post of Project Technical Support-II under the ICMR-funded SMRITI Multicentric Trial, Department of Anaesthesiology, AIIMS Nagpur | Project | AIIMS/NGP/ANAES/ICMR/SMRITI/26/04 Google Form Links: Apply: Project Nurse-II Apply: Project Technical Support-II Application Files: Advertisement and Application Forms (Annexure I and Annexure II) | 2026-12-29 | 2027-01-06 | Not available | Not available",
+    "deadline_candidate": "2027-01-06",
+    "official_links": [
+      "https://aiimsnagpur.edu.in/upload/recruitment/Advt_Project_Nurse_II_and_PTS_II_SMRITI_Anaesthesiology_29122026.pdf"
+    ],
+    "discovered": "2026-12-29",
+    "review_required": true,
+    "cells": [
+      "1",
+      "Re-advertisement for recruitment to one post of Project Nurse-II and one post of Project Technical Support-II under the ICMR-funded SMRITI Multicentric Trial, Department of Anaesthesiology, AIIMS Nagpur",
+      "Project",
+      "AIIMS/NGP/ANAES/ICMR/SMRITI/26/04 Google Form Links: Apply: Project Nurse-II Apply: Project Technical Support-II Application Files: Advertisement and Application Forms (Annexure I and Annexure II)",
+      "2026-12-29",
+      "2027-01-06",
+      "Not available",
+      "Not available"
+    ],
+    "explicit_table_deadline": false
   }
 ]
