@@ -85,12 +85,26 @@ def parse_aiims_jodhpur(html,source,today):
     if not header and not candidates: raise RuntimeError('AIIMS recruitment table not recognized; official page requires manual review')
     return candidates
 
+IIT_HEALTH = re.compile(r'\b(?:ICMR|mHealth|eHealth|healthcare|health care|medical statistics|clinical statistics|digital health|health data science|health technology|health systems|medical device|clinical research|population health)\b',re.I)
+def iit_relevant(source_name, text):
+    return not source_name.startswith('IIT ') or bool(verify.RELEVANCE.search(text) or IIT_HEALTH.search(text))
+
+def iit_list_deadline(source_name,cells):
+    # BHU's recruitment table has a separate final deadline cell; never infer
+    # a year or closing date from a posting date or a relative deadline alone.
+    if source_name.startswith('IIT BHU') and cells:
+        dates={verify.parse_date(m.group()) for m in verify.DATE_RE.finditer(cells[-1])}
+        dates.discard(None)
+        if len(dates)==1:return next(iter(dates))
+    return None
+
 def parse_rows(html,source,today):
     if is_aiims_jodhpur_source(source): return parse_aiims_jodhpur(html,source,today)
     parser=Rows();parser.feed(html); candidates=[]
     nhsrc_header=source['name']=='NHSRC' and any(len(row)>=4 and 'job application title' in row[1].lower() and 'last date' in row[3].lower() for row,_ in parser.rows)
     for cells,links in parser.rows:
         raw=' | '.join(cells)
+        if not iit_relevant(source['name'],raw):continue
         if not (verify.RELEVANCE.search(raw) or re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position|project.technical.support|field.investigator|doctoral|studentship|scholarship|\bPhD\b',raw,re.I)): continue
         if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b',raw,re.I): continue
         dates=[]
@@ -98,7 +112,7 @@ def parse_rows(html,source,today):
             for fmt in ('%d/%m/%Y','%d-%m-%Y','%b. %d, %Y','%b %d, %Y','%B %d, %Y','%Y-%m-%d','%d %b %Y','%d %B %Y','%d.%m.%Y'):
                 try: dates.append(datetime.strptime(cell,fmt).date().isoformat());break
                 except ValueError: pass
-        deadline=max(dates,default='')
+        deadline=iit_list_deadline(source['name'],cells) or max(dates,default='')
         if deadline and deadline<today: continue
         official=[]
         for link in links:
@@ -161,6 +175,7 @@ def clean_discovered(rows, day):
     unique = {}
     for j in rows:
         raw = j['summary']
+        if not iit_relevant(j['source'],raw):continue
         if NON_VACANCY.search(raw) and not j.get('aiims_live_notice'): continue
         if j.get('aiims_live_notice'):
             if not j.get('deadline_candidate') or j['deadline_candidate']>=day:
@@ -172,7 +187,7 @@ def clean_discovered(rows, day):
         for m in re.finditer(r'(?<!\d)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(20\d{2})(?!\d)',raw):
             try: dates.append(date(int(m[3]),int(m[2]),int(m[1])).isoformat())
             except ValueError: pass
-        deadline=j.get('deadline_candidate') or max(dates,default=None)
+        deadline=iit_list_deadline(j['source'],j.get('cells',[])) or j.get('deadline_candidate') or max(dates,default=None)
         if deadline and deadline<day: continue
         links=j.get('official_links',[])
         if not links: continue
@@ -193,7 +208,7 @@ def opportunity_links(html, source, day, only_training=False):
     p=Anchors();p.feed(html);result=[]
     for href,title in p.items:
         if only_training and not (verify.INTERNSHIP.search(title) or verify.FELLOWSHIP.search(title)): continue
-        if not verify.ROLE.search(title) or not verify.RELEVANCE.search(title): continue
+        if not verify.ROLE.search(title) or not (verify.RELEVANCE.search(title) or (source['name'].startswith('IIT ') and IIT_HEALTH.search(title))): continue
         if len(title)<18 or len(title)>350: continue
         url=urllib.parse.urljoin(source['url'],href)
         up=urllib.parse.urlsplit(url)
