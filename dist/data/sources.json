@@ -806,5 +806,237 @@
     "url": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/Page_Data.jsp?dep_id=5543",
     "scan": false,
     "state": "Chandigarh"
+  },
+  {
+    "name": "IIT Jodhpur – Project recruitment",
+    "sector": "Research",
+    "url": "https://erponline.iitj.ac.in/RnDOutside/projectTemporaryAppointment.htm",
+    "scan": true,
+    "state": "Rajasthan",
+    "region": "India"
+  },
+  {
+    "name": "IIT Bombay – Research jobs",
+    "sector": "Research",
+    "url": "https://rnd.iitb.ac.in/index.php/jobs",
+    "scan": true,
+    "state": "Maharashtra",
+    "region": "India"
+  },
+  {
+    "name": "IIT Delhi – IRD project openings",
+    "sector": "Research",
+    "url": "https://ird.iitd.ac.in/current-openings",
+    "scan": true,
+    "state": "Delhi",
+    "region": "India"
+  },
+  {
+    "name": "IIT Kanpur – Staff vacancies",
+    "sector": "Research",
+    "url": "https://www.iitk.ac.in/staff-vacancies",
+    "scan": true,
+    "state": "Uttar Pradesh",
+    "region": "India"
+  },
+  {
+    "name": "IIT Kharagpur – Project positions",
+    "sector": "Research",
+    "url": "https://erp.iitkgp.ac.in/SricWeb/temporaryJobs.htm",
+    "scan": true,
+    "state": "West Bengal",
+    "region": "India"
+  },
+  {
+    "name": "IIT Madras – IC&SR careers",
+    "sector": "Research",
+    "url": "https://icandsr.iitm.ac.in/careers/current-openings",
+    "scan": true,
+    "state": "Tamil Nadu",
+    "region": "India"
+  },
+  {
+    "name": "IIT Roorkee – Project jobs",
+    "sector": "Research",
+    "url": "https://www.iitr.ac.in/Careers/Project%20Jobs.html",
+    "scan": true,
+    "state": "Uttarakhand",
+    "region": "India"
+  },
+  {
+    "name": "IIT Guwahati – R&D recruitment",
+    "sector": "Research",
+    "url": "https://iitg.ac.in/rndproj/recruitment/",
+    "scan": true,
+    "state": "Assam",
+    "region": "India"
+  },
+  {
+    "name": "IIT Hyderabad – Careers",
+    "sector": "Research",
+    "url": "https://iith.ac.in/careers/",
+    "scan": true,
+    "state": "Telangana",
+    "region": "India"
+  },
+  {
+    "name": "IIT Bhilai – R&D staff recruitment",
+    "sector": "Research",
+    "url": "https://iitbhilai.ac.in/index.php?pid=rnd_staff_rec",
+    "scan": true,
+    "state": "Chhattisgarh",
+    "region": "India"
+  },
+  {
+    "name": "IIT Bhubaneswar – Project jobs",
+    "sector": "Research",
+    "url": "https://eims.iitbbs.ac.in/SricWeb/temporaryJobs.htm",
+    "scan": true,
+    "state": "Odisha",
+    "region": "India"
+  },
+  {
+    "name": "IIT BHU Varanasi – Positions available",
+    "sector": "Research",
+    "url": "https://www.iitbhu.ac.in/hi/node/472",
+    "scan": true,
+    "state": "Uttar Pradesh",
+    "region": "India"
+  },
+  {
+    "name": "IIT Dharwad – Other recruitments",
+    "sector": "Research",
+    "url": "https://www.iitdh.ac.in/other-recruitments",
+    "scan": true,
+    "state": "Karnataka",
+    "region": "India"
+  },
+  {
+    "name": "IIT Gandhinagar – Staff openings",
+    "sector": "Research",
+    "url": "https://iitgn.ac.in/careers/staff",
+    "scan": true,
+    "state": "Gujarat",
+    "region": "India"
+  },
+  {
+    "name": "IIT Goa – Project positions",
+    "sector": "Research",
+    "url": "https://iitgoa.ac.in/project-position/",
+    "scan": true,
+    "state": "Goa",
+    "region": "India"
+  },
+  {
+    "name": "IIT Indore – Project positions",
+    "sector": "Research",
+    "url": "https://www.iiti.ac.in/careers/project_positions?page=1",
+    "scan": true,
+    "state": "Madhya Pradesh",
+    "region": "India"
+  },
+  {
+    "name": "IIT ISM Dhanbad – Project openings",
+    "sector": "Research",
+    "url": "https://people.iitism.ac.in/~research/Projectopening.php",
+    "scan": true,
+    "state": "Jharkhand",
+    "region": "India"
+  },
+  {
+    "name": "IIT Mandi – Project recruitment",
+    "sector": "Research",
+    "url": "https://iitmandi.ac.in/recruitments/project",
+    "scan": true,
+    "state": "Himachal Pradesh",
+    "region": "India"
+  },
+  {
+    "name": "IIT Patna – Official notices",
+    "sector": "Research",
+    "url": "https://iitp.ac.in/notices",
+    "scan": true,
+    "state": "Bihar",
+    "region": "India"
+  },
+  {
+    "name": "IIT Ropar – Project positions",
+    "sector": "Research",
+    "url": "https://www.iitrpr.ac.in/project-positions",
+    "scan": true,
+    "state": "Punjab",
+    "region": "India"
+  },
+  {
+    "name": "IIT Tirupati – Project positions",
+    "sector": "Research",
+    "url": "https://iittp.ac.in/Project_Positions",
+    "scan": true,
+    "state": "Andhra Pradesh",
+    "region": "India"
+  },
+  {
+    "name": "IIT Palakkad – Careers and research portal",
+    "sector": "Research",
+    "url": "https://iitpkd.ac.in/join-us",
+    "scan": false,
+    "state": "Kerala",
+    "region": "India"
+  },
+  {
+    "name": "IIT Jammu – Contract and project jobs",
+    "sector": "Research",
+    "url": "https://www.iitjammu.ac.in/contract-project",
+    "scan": true,
+    "state": "Jammu and Kashmir",
+    "region": "India"
+  },
+  {
+    "name": "IIT Jodhpur – General recruitment",
+    "sector": "Research",
+    "url": "https://www.iitj.ac.in/Main/en/Recruitment",
+    "scan": true,
+    "state": "Rajasthan",
+    "region": "India"
+  },
+  {
+    "name": "IIT Jodhpur – Faculty recruitment",
+    "sector": "Research",
+    "url": "https://iitj.ac.in/Faculty-Positions/en/Faculty-Positions",
+    "scan": true,
+    "state": "Rajasthan",
+    "region": "India"
+  },
+  {
+    "name": "IIT Jodhpur – PhD admissions",
+    "sector": "Research",
+    "url": "https://www.iitj.ac.in/office-of-academics/en/ph.d.",
+    "scan": true,
+    "state": "Rajasthan",
+    "region": "India"
+  },
+  {
+    "name": "IIT Bombay – Doctoral admissions",
+    "sector": "Research",
+    "url": "https://acad.iitb.ac.in/admissions/research",
+    "scan": true,
+    "state": "Maharashtra",
+    "region": "India"
+  },
+  {
+    "name": "IIT Delhi – PG and PhD admissions",
+    "sector": "Research",
+    "url": "https://home.iitd.ac.in/pg-admissions.php",
+    "scan": true,
+    "state": "Delhi",
+    "region": "India"
+  },
+  {
+    "name": "Indian Statistical Institute – Jobs",
+    "sector": "Research",
+    "url": "https://www.isical.ac.in/public/jobs",
+    "scan": true,
+    "state": "West Bengal",
+    "region": "India"
   }
 ]
