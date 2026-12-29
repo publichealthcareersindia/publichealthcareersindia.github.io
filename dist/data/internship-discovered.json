@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "94ea99190aa957329dc6",
+    "source": "IIT BHU Varanasi – Positions available",
+    "summary": "Recruitment of Internship Students in Electronics Engineering | Real Time Classification of Aerial Targets such as Drone, Bird etc. on FPGA Boards | Jul, 18 Friday | apply on or before 04 Aug, 2025",
+    "deadline_candidate": null,
+    "official_links": [
+      "https://www.iitbhu.ac.in/contents/institute/2025/project/project_jrf_ece_aerial.pdf"
+    ],
+    "discovered": "2026-12-30",
+    "review_required": true,
+    "cells": [
+      "Recruitment of Internship Students in Electronics Engineering",
+      "Real Time Classification of Aerial Targets such as Drone, Bird etc. on FPGA Boards",
+      "Jul, 18 Friday",
+      "apply on or before 04 Aug, 2025"
+    ],
+    "explicit_table_deadline": false
+  },
+  {
+    "id": "942d11187293a966662c",
+    "source": "IIT BHU Varanasi – Positions available",
+    "summary": "Advertisement for candidates for the Training and Skill Internship Event under the program of Accelerate Vigyan-Vritika scheme | \"Advanced Composite Materials: Mechanics and Applications\" | Nov, 07 Monday | apply on or before 14 Nov 2022",
+    "deadline_candidate": null,
+    "official_links": [
+      "https://www.iitbhu.ac.in/contents/institute/2022/project/advertisemen_civ_skill_intership.pdf"
+    ],
+    "discovered": "2026-12-30",
+    "review_required": true,
+    "cells": [
+      "Advertisement for candidates for the Training and Skill Internship Event under the program of Accelerate Vigyan-Vritika scheme",
+      "\"Advanced Composite Materials: Mechanics and Applications\"",
+      "Nov, 07 Monday",
+      "apply on or before 14 Nov 2022"
+    ],
+    "explicit_table_deadline": false
+  }
+]
