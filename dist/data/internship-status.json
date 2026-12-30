@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-30T03:22:38.545165+05:30",
+  "last_run": "2026-12-30T08:15:21.969007+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -23,8 +23,8 @@
     },
     {
       "source": "PHFI careers",
-      "status": "scanned",
-      "candidates": 0
+      "status": "skipped",
+      "reason": "robots.txt HTTP 500; access not attempted"
     }
   ],
   "verification": {
