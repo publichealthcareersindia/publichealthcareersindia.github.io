@@ -118,12 +118,14 @@
     "experience": "2 years post-qualification research experience for the MBBS/BDS and BPT routes; check notice.",
     "salary": "₹67,000 + 20% HRA/month",
     "deadline": "2026-12-30",
-    "deadline_note": "Walk-in 30 Dec 2026, reporting 9–10 AM, CMFM second floor, Medical College Building. Initial six months; extendable.",
+    "deadline_note": "Walk-in 30 Dec 2026; reporting closed at 10:00 AM IST according to the official advertisement. Prescribed offline form and original documents were required.",
     "notification": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20%281%29.pdf",
     "apply": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20%281%29.pdf",
     "apply_label": "Official advertisement / application instructions (PDF)",
-    "verified": "2026-12-27",
-    "status": "active"
+    "verified": "2026-12-30",
+    "status": "archived",
+    "application_mode": "Walk-in / offline form",
+    "deadline_time": "10:00"
   },
   {
     "id": "aiims-jdh-rare-technical-coord-1161-202612",
