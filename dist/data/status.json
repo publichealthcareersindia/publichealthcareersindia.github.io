@@ -1,10 +1,10 @@
 {
-  "last_run": "2026-12-30T16:21:25.363793+05:30",
+  "last_run": "2026-12-31T00:01:15.060500+05:30",
   "results": [
     {
       "source": "NHSRC",
       "status": "scanned",
-      "candidates": 3
+      "candidates": 2
     },
     {
       "source": "ICMR",
@@ -49,7 +49,7 @@
     {
       "source": "AIIMS Rishikesh – Recruitment",
       "status": "scanned",
-      "candidates": 1
+      "candidates": 0
     },
     {
       "source": "SCTIMST Thiruvananthapuram – Active notifications",
@@ -369,7 +369,7 @@
     {
       "source": "IIT Dharwad – Other recruitments",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 1
     },
     {
       "source": "IIT Gandhinagar – Staff openings",
@@ -447,20 +447,15 @@
       "reason": "robots.txt unavailable (URLError); access not attempted"
     }
   ],
-  "note": "51/89 configured sources scanned; 38 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 6; published 0 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
+  "note": "51/89 configured sources scanned; 38 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 5; published 0 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
   "verification": {
-    "detail_checks": 6,
+    "detail_checks": 5,
     "detail_failures": 2,
     "auto_jobs": 0,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 32,
     "outcomes": [
-      {
-        "source": "NHSRC",
-        "id": "6c43be0a6bbe97bfb73f",
-        "result": "missing or ambiguous closing date"
-      },
       {
         "source": "ICMR",
         "id": "3545e0e3a60c319897f6",
@@ -483,8 +478,8 @@
       },
       {
         "source": "UNICEF – Global vacancies",
-        "id": "d03200d9ab0a3a4b2a68",
-        "result": "application instructions not readable"
+        "id": "745dccd10d72ccbcd7b8",
+        "result": "no supported degree in qualification section"
       }
     ],
     "published_auto_jobs": 0,
