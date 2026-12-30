@@ -98,5 +98,34 @@
     "apply_label": "Official application portal",
     "verified": "2026-12-27",
     "status": "archived"
+  },
+  {
+    "id": "aiims-jdh-sari-prs-med-008-202612",
+    "title": "Project Research Scientist-I (Medical) – Influenza/SARS-CoV-2 SARI study",
+    "organization": "AIIMS Jodhpur · Community Medicine & Family Medicine",
+    "sector": "Government",
+    "type": "Project based",
+    "state": "Rajasthan",
+    "location": "Jodhpur",
+    "degree": [
+      "MBBS",
+      "BDS",
+      "MPH",
+      "BSc Nursing",
+      "PhD",
+      "Other relevant qualifications"
+    ],
+    "eligibility": "MBBS/BDS with MPH plus 2 years research project experience; or BPT with MPH/MPT plus 2 years research project experience; or BSc Nursing with PhD. Age limit 30 years; see official notice.",
+    "experience": "2 years post-qualification research experience for the MBBS/BDS and BPT routes; check notice.",
+    "salary": "₹67,000 + 20% HRA/month",
+    "deadline": "2026-12-30",
+    "deadline_note": "Walk-in 30 Dec 2026; reporting closed at 10:00 AM IST according to the official advertisement. Prescribed offline form and original documents were required.",
+    "notification": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20%281%29.pdf",
+    "apply": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20%281%29.pdf",
+    "apply_label": "Official advertisement / application instructions (PDF)",
+    "verified": "2026-12-30",
+    "status": "archived",
+    "application_mode": "Walk-in / offline form",
+    "deadline_time": "10:00"
   }
 ]
