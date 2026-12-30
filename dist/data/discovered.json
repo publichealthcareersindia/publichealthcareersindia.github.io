@@ -760,16 +760,21 @@
     "title": "Advertisement for Clinical Research Coordinator, OOPE project, NEIGRIHMS"
   },
   {
-    "id": "17715adfcc1adcc02d0e",
+    "id": "2a8de6e70685d7b54417",
     "source": "IIT Hyderabad – Careers",
-    "summary": "Advertisement for the post of Project Research Scientist-I (Non-Medical) (No. of Posts: One) in an ICMR funded project, IIT Hyderabad.",
-    "deadline_candidate": null,
+    "summary": "01-12-2026 | Advertisement for the post of Project Research Scientist-I (Non-Medical) (No. of Posts: One) in an ICMR funded project, IIT Hyderabad. | 31-12-2026",
+    "deadline_candidate": "2026-12-31",
     "official_links": [
       "https://iith.ac.in/assets/files/careers/staff/Project_Research_Scientist-I_NonMedical_ICMR-Dec2026.pdf"
     ],
     "discovered": "2026-12-30",
     "review_required": true,
-    "title": "Advertisement for the post of Project Research Scientist-I (Non-Medical) (No. of Posts: One) in an ICMR funded project, IIT Hyderabad."
+    "cells": [
+      "01-12-2026",
+      "Advertisement for the post of Project Research Scientist-I (Non-Medical) (No. of Posts: One) in an ICMR funded project, IIT Hyderabad.",
+      "31-12-2026"
+    ],
+    "explicit_table_deadline": false
   },
   {
     "id": "dcbcc512ab71f64ec33f",
@@ -861,5 +866,17 @@
       "31-12-2026"
     ],
     "explicit_table_deadline": false
+  },
+  {
+    "id": "d03200d9ab0a3a4b2a68",
+    "source": "UNICEF – Global vacancies",
+    "summary": "Nutrition Specialist (Nutrition Governance and System Strengthening) (NO-3), FT, #00137827, Kathmandu - Nepal, APR",
+    "deadline_candidate": null,
+    "official_links": [
+      "https://jobs.unicef.org/jobs/nutrition-specialist-nutrition-governance-and-system-strengthening-no-3-ft-00137827-kathmandu-nepal-apr-nepal"
+    ],
+    "discovered": "2026-12-30",
+    "review_required": true,
+    "title": "Nutrition Specialist (Nutrition Governance and System Strengthening) (NO-3), FT, #00137827, Kathmandu - Nepal, APR"
   }
 ]
