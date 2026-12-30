@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-30T08:15:21.969007+05:30",
+  "last_run": "2026-12-30T10:44:33.956856+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -23,12 +23,12 @@
     },
     {
       "source": "PHFI careers",
-      "status": "skipped",
-      "reason": "robots.txt HTTP 500; access not attempted"
+      "status": "scanned",
+      "candidates": 0
     }
   ],
   "verification": {
-    "detail_checks": 5,
+    "detail_checks": 6,
     "detail_failures": 2,
     "auto_jobs": 0,
     "auto_fellowships": 0,
@@ -59,6 +59,11 @@
         "source": "NEIGRIHMS Shillong – Recruitment notices",
         "id": "f03eee2a49c98cef5041",
         "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "UNICEF – Global vacancies",
+        "id": "3e6d932af96bf1cf4d3f",
+        "result": "application instructions not readable"
       }
     ],
     "published_auto_jobs": 0,
