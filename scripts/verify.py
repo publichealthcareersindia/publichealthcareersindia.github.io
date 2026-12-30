@@ -66,6 +66,29 @@ def explicit_deadlines(text):
         if d: found.add(d)
     return found
 
+
+WALK_IN = re.compile(r'\bwalk[\s-]*in\b', re.I)
+OFFLINE = re.compile(r'\b(?:offline application|apply offline|(?:send|submit|forward|deliver|receive)[^.]{0,90}(?:speed post|registered post|by post|courier|by hand|in person|hard cop(?:y|ies))|(?:hard cop(?:y|ies)|physical application)[^.]{0,60}(?:submit|send|reach|deliver)|postal application|hand delivery)\b',re.I)
+
+def interview_dates(text):
+    if not WALK_IN.search(text):return set()
+    labels=r'\b(?:date of (?:the )?(?:walk[\s-]*in )?interview|(?:walk[\s-]*in )?interview date|walk[\s-]*in interview(?:\s+(?:will be held|is scheduled|scheduled))?(?:\s+on)?)\b'
+    found=set()
+    for label in re.finditer(labels,text,re.I):
+        prefix=text[label.end():label.end()+100]
+        m=DATE_RE.search(prefix)
+        if not m or m.start()>65:continue
+        between=prefix[:m.start()]
+        if re.search(r'[.;]|\b(?:last date|deadline|application|advertisement|published|result|cancelled|postponed)\b',between,re.I):continue
+        d=parse_date(m.group())
+        if d:found.add(d)
+    return found
+
+def walk_reporting(text):
+    m=re.search(r'\b(?:reporting time|time of reporting|interview time|time of interview)\s*[:–-]?\s*((?:\d{1,2}(?:[:.]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?))|(?:[01]?\d|2[0-3]):[0-5]\d(?:\s*hrs?)?)',text,re.I)
+    return clean(m.group(1)) if m else ''
+
+
 class SameHostRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         if not origin_ok(newurl,req.full_url): raise ValueError('Cross-origin redirect refused')
@@ -194,6 +217,10 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
         return None
     hint, listed_deadline=row_title(candidate)
     if CLOSED.search(body):return reject('closed notice')
+    events=interview_dates(body)
+    if WALK_IN.search(body) and (re.search(r'\b(?:walk[\s-]*in interview|interview)\s+(?:has been |is )?(?:cancelled|postponed|rescheduled)\b',body,re.I) or len(events)>1):return reject('cancelled or ambiguous walk-in schedule')
+    event=next(iter(events)) if events else None
+    offline=bool(OFFLINE.search(body))
     post=choose_post(structured,hint)
     if post:
         title=clean(post['title']); raw_date=post.get('validThrough','')
@@ -201,7 +228,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
         deadline=parse_date(raw_date[:10]); q=post.get('qualifications','');e=post.get('educationRequirements','')
         if isinstance(e,dict):e=e.get('credentialCategory','')
         criteria=clean(' '.join(x for x in (q,e) if isinstance(x,str))) or qualification_block(body)
-        if listed_deadline and listed_deadline!=deadline:return reject('deadline disagreement')
+        if listed_deadline and listed_deadline not in (deadline,event):return reject('deadline disagreement')
         # If the body shows a date too, it must not contradict structured expiry.
         dates=explicit_deadlines(body)
         if dates and dates!={deadline}:return reject('deadline disagreement')
@@ -216,35 +243,50 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
             if len(core.split())<3 or core not in norm_body:return reject('title not matched in notice')
         dates=explicit_deadlines(body)
         if len(dates)==1:deadline=next(iter(dates))
+        elif not dates and event:deadline=event
         elif not dates and listed_deadline and candidate.get('explicit_table_deadline') is True and source['name']=='NHSRC' and listed_deadline in {parse_date(m.group()) for m in DATE_RE.finditer(body)}:
             # The official table explicitly labels Last Date; the document must
             # contain the same date, even if PDF line layout obscures its label.
             deadline=listed_deadline
         else:return reject('missing or ambiguous closing date')
-        if listed_deadline and listed_deadline!=deadline:return reject('deadline disagreement')
+        if listed_deadline and listed_deadline not in (deadline,event):return reject('deadline disagreement')
         criteria=qualification_block(body)
-    if not deadline or deadline<=day:return reject('deadline has passed or is today')
+    if event and deadline:deadline=min(deadline,event)
+    if not deadline or deadline<day or (deadline==day and not (event or offline)):return reject('deadline has passed or is today')
+    if WALK_IN.search(body) and not event:return reject('walk-in date missing or unreadable')
     if not criteria or not EDUCATION.search(criteria):return reject('qualification section not readable')
     tags=degree_tags(criteria)
     if not tags and not INTERNSHIP.search(title):return reject('no supported degree in qualification section')
     if DOCTORAL.search(title) and not POSTDOCTORAL.search(title) and not re.search(r'\b(?:requires?|must have|hold)\b.{0,35}\bPhD\b',criteria,re.I): tags=[t for t in tags if t!='PhD']
     if not tags:tags=['Other relevant qualifications']
     # Require an explicit application instruction or a JobPosting with direct application eligibility.
-    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (post and post.get('directApply') is True):return reject('application instructions not readable')
+    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (event or offline or (post and post.get('directApply') is True)):return reject('application instructions not readable')
     if not origin_ok(url,source['url']):return reject('official host mismatch')
     category='internship' if INTERNSHIP.search(title) else 'fellowship' if FELLOWSHIP.search(title) else 'job'
     org='National Health Systems Resource Centre' if source['name']=='NHSRC' else source['name']
     location='See official notice';state='Check notice';region=source.get('region') or ('Worldwide' if source['name'] in ('UNFPA careers','UNICEF vacancies','WHO internship vacancies') else 'India');state=source.get('state','Worldwide / check notice' if region=='Worldwide' else 'Check notice')
     if re.search(r'\b(?:work location|place of posting|duty station|job location)\s*[:–-]?\s*new delhi\b',body,re.I): location='New Delhi';state='Delhi'
-    kind='Postdoctoral' if POSTDOCTORAL.search(title) else 'PhD / Doctoral' if DOCTORAL.search(title) else 'Scholarship' if SCHOLARSHIP.search(title) else 'Fellowship' if category=='fellowship' else 'Contractual' if re.search(r'\b(?:contractual basis|contract position|fixed[- ]term)\b',body,re.I) else 'Permanent' if re.search(r'\b(?:permanent post|regular basis)\b',body,re.I) else 'Project based' if re.search(r'\bproject\b',title,re.I) else 'Check notice'
+    kind='Postdoctoral' if POSTDOCTORAL.search(title) else 'PhD / Doctoral' if DOCTORAL.search(title) else 'Scholarship' if SCHOLARSHIP.search(title) else 'Fellowship' if category=='fellowship' else 'Walk-in' if event else 'Contractual' if re.search(r'\b(?:contractual basis|contract position|fixed[- ]term)\b',body,re.I) else 'Permanent' if re.search(r'\b(?:permanent post|regular basis)\b',body,re.I) else 'Project based' if re.search(r'\bproject\b',title,re.I) else 'Check notice'
     description='The official qualification section mentions '+', '.join(tags)+'. Read the complete education, experience, age and combination requirements in the original notice; tags do not establish individual eligibility.'
     # Keep the official detail as the application instructions, never guess a portal URL.
     apply=source['url'] if source['name']=='NHSRC' else url
     ident='auto-'+hashlib.sha256((canonical(url)+'|'+normalized(title)).encode()).hexdigest()[:20]
-    base={'verification_method':METHOD,'auto_source':source['name'],'verified':day,'id':ident,'deadline':deadline}
+    mode='Walk-in / direct interview' if event else 'Offline application' if offline else 'See official application instructions'
+    note='Date checked from the official notice; verify exact time and current status before applying.'
+    label='Official application instructions'
+    if event:
+        reporting=walk_reporting(body)
+        note='Walk-in interview: '+event+('. Reporting/interview time: '+reporting if reporting else '')+'. '+('Advance application closes '+deadline+'. ' if deadline<event else '')+'Confirm exact reporting cutoff, venue, required documents and current status in the official notice before travel.'
+        label='Official walk-in notice / form'
+    elif offline:
+        note='Offline application: check the original form, submission address, required documents and receipt cutoff in the official notice.'
+        label='Official offline notice / form'
+    base={'application_mode':mode,'verification_method':METHOD,'auto_source':source['name'],'verified':day,'id':ident,'deadline':deadline}
+    if event:base['interview_date']=event
+    if event and reporting:base['reporting_time']=reporting
     if category=='internship':
-        return category,dict(base,title=title,org=org,region=region,field='Public health / related discipline',eligibility=description,funding='See official notice',window='Applications close '+deadline,status='Automatically checked call',url=url,apply=apply)
-    return category,dict(base,title=title,organization=org,sector=source.get('sector','International organisation' if region=='Worldwide' else 'Research'),type=kind,state=state,location=location,degree=tags,eligibility=description,experience='See full official criteria',salary='See official notice',deadline_note='Date checked from the official notice; verify exact time and current status before applying.',notification=url,apply=apply,apply_label='Official application instructions',status='active')
+        return category,dict(base,title=title,org=org,region=region,field='Public health / related discipline',eligibility=description,funding='See official notice',window=note if event or offline else 'Applications close '+deadline,status='Automatically checked call',url=url,apply=apply)
+    return category,dict(base,title=title,organization=org,sector=source.get('sector','International organisation' if region=='Worldwide' else 'Research'),type=kind,state=state,location=location,degree=tags,eligibility=description,experience='See full official criteria',salary='See official notice',deadline_note=note,notification=url,apply=apply,apply_label=label,status='active')
 
 def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
     """Only current-run candidates; caps prevent free runner overruns. Never retry blocked hosts."""
@@ -264,6 +306,7 @@ def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
         for name in list(buckets):
             candidates.append(buckets[name].popleft())
             if not buckets[name]: del buckets[name]
+    candidates.sort(key=lambda pair: 0 if WALK_IN.search(pair[0].get('summary','')+' '+row_title(pair[0])[0]) else 1)
     for c,source in candidates:
         if time.monotonic()-started>budget or checked>=max_details:break
         for url in c.get('official_links',[])[:1]:
