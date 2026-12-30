@@ -95,4 +95,26 @@ class VerifyTests(unittest.TestCase):
         source={'name':'Example','url':'https://example.org/jobs'}
         page='<a href="/jobs/public-health-fellow">Public Health Fellowship</a><a href="/jobs/health-intern">Public Health Internship</a><a href="/jobs/random">Finance Internship</a>'
         self.assertEqual(len(scan.opportunity_links(page,source,DAY,only_training=True)),2)
+    def test_walk_in_and_offline(self):
+        title='Research Assistant – Public Health'
+        url='https://example.org/notice/42'
+        src={'name':'Example','url':'https://example.org/','sector':'Research'}
+        c={'source':'Example','title':title,'official_links':[url]}
+        body=title+' Eligibility: Master of Public Health (MPH). Walk-in interview on 28 December 2026. Reporting time: 10:00 AM. Bring original documents.'
+        kind,j=verify.verify(c,src,body,[],DAY,url)
+        self.assertEqual(j['type'],'Walk-in')
+        self.assertEqual(j['deadline'],DAY)
+        self.assertEqual(j['interview_date'],DAY)
+        self.assertIn('10:00 AM',j['deadline_note'])
+        scan.validate(j)
+        self.assertIsNone(verify.verify(c,src,body,[],'2026-12-29',url))
+        self.assertIsNone(verify.verify(c,src,body+' Walk-in interview on 29 December 2026.',[],DAY,url))
+        self.assertIsNone(verify.verify(c,src,body+' Interview is cancelled.',[],DAY,url))
+        self.assertIsNone(verify.verify(c,src,body.replace('28 December 2026','soon'),[],DAY,url))
+        off=title+' Eligibility: Master of Public Health (MPH). Submit the application by speed post. Last date: 28 December 2026.'
+        _,j=verify.verify(c,src,off,[],DAY,url)
+        self.assertEqual(j['application_mode'],'Offline application')
+        self.assertIn('offline',j['apply_label'])
+        advance=body.replace('28 December 2026','30 December 2026')+' Last date for submission of applications: 27 December 2026.'
+        self.assertIsNone(verify.verify(c,src,advance,[],DAY,url))
 if __name__=='__main__': unittest.main()
