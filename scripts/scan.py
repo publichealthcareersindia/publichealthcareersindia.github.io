@@ -29,14 +29,18 @@ def archive(active,old,today):
     keep=[]; expired=list(old)
     for j in dedupe(active):
         if j.get('status')=='archived' or j['deadline']<today:
-            expired.append(dict(j,status='archived'))
+            expired.append(dict(j,status='archived',archive_reason='expired' if j['deadline']<today else j.get('archive_reason','archived')))
         else: keep.append(j)
-    ids={j['id'] for j in keep}; return keep,[j for j in dedupe(expired) if j['id'] not in ids]
+    ids={j['id'] for j in keep}; keys={key(j) for j in keep}
+    return keep,[j for j in dedupe(expired) if j['id'] not in ids and key(j) not in keys]
 def validate(j):
     required=['id','title','organization','sector','type','state','location','degree','eligibility','experience','deadline','notification','apply','verified','status']
     for field in required:
         if not j.get(field): raise ValueError('Missing '+field)
     for field in ['deadline','verified']: date.fromisoformat(j[field])
+    if j.get('deadline_at'):
+        cutoff=datetime.fromisoformat(j['deadline_at'])
+        if cutoff.tzinfo is None or cutoff.date().isoformat()!=j['deadline']: raise ValueError('Invalid exact deadline')
     if not set(j['degree'])<= {'Biostatistics / Epidemiology', 'MD Community Medicine', 'Health Management', 'MPH', 'MBBS', 'PhD', 'BDS', 'AYUSH', 'Other relevant qualifications', 'BSc Nursing', 'MSc Nursing'}: raise ValueError('Unsupported qualification')
     for field in ['notification','apply']:
         p=urllib.parse.urlsplit(j[field])
@@ -106,7 +110,8 @@ def parse_rows(html,source,today):
         raw=' | '.join(cells)
         if not iit_relevant(source['name'],raw):continue
         if not (verify.RELEVANCE.search(raw) or re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position|project.technical.support|field.investigator|doctoral|studentship|scholarship|\bPhD\b',raw,re.I)): continue
-        if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b',raw,re.I): continue
+        if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b|\bwithdrawn\b',raw,re.I): continue
+        if source['name']=='ICMR' and (len(cells)<6 or cells[3].strip().lower()!='open'): continue
         dates=[]
         for cell in cells:
             for fmt in ('%d/%m/%Y','%d-%m-%Y','%b. %d, %Y','%b %d, %Y','%B %d, %Y','%Y-%m-%d','%d %b %Y','%d %B %Y','%d.%m.%Y'):
@@ -192,7 +197,12 @@ def clean_discovered(rows, day):
         links=j.get('official_links',[])
         if not links: continue
         key=(j['source'],canonical(links[0]))
-        unique[key]=dict(j,deadline_candidate=deadline)
+        # Prefer an explicit source-table row over an anchor-only discovery.
+        # A generic title link must not erase the table's status, date or PDF links.
+        record=dict(j,deadline_candidate=deadline)
+        prev=unique.get(key)
+        if prev is None or (bool(record.get('explicit_table_deadline')),bool(record.get('cells')),len(record.get('official_links',[]))) > (bool(prev.get('explicit_table_deadline')),bool(prev.get('cells')),len(prev.get('official_links',[]))):
+            unique[key]=record
     return list(unique.values())
 
 def opportunity_links(html, source, day, only_training=False):
@@ -241,17 +251,25 @@ if __name__=='__main__':
         interns=clean_discovered(interns,day)
         jobs=clean_discovered(jobs,day)
         # Verify only fresh notices from this run, then refresh machine-published records.
-        # Human-reviewed existing listings are preserved. Stale/unreadable automatic
-        # notices disappear rather than masquerade as currently verified.
+        # Human-reviewed existing listings are preserved. Automatic listings that
+        # cannot be reconfirmed leave the active feed but stay in searchable history.
         sources=read(DATA/'sources.json')+read(DATA/'internship-sources.json')
         aut_jobs,aut_interns,accepted,stats=verify.collect(clean_discovered(fresh,day),sources,day,reader=READER)
-        merged_jobs=verify.merge_manual(read(DATA/'jobs.json'),aut_jobs,'notification')
-        merged_interns=verify.merge_manual(read(DATA/'internships.json'),aut_interns,'url')
+        previous_jobs=read(DATA/'jobs.json')
+        merged_jobs=verify.merge_manual(previous_jobs,aut_jobs,'notification')
+        active_ids={j['id'] for j in merged_jobs}
+        historical=read(DATA/'archive.json')+[dict(j,status='archived',archive_reason='not-reconfirmed') for j in previous_jobs if j.get('verification_method')==verify.METHOD and j['id'] not in active_ids]
+        historical=[dict(j,archive_reason='expired') if j['deadline']<day else j for j in historical]
+        merged_jobs,historical=archive(merged_jobs,historical,day)
+        write(DATA/'archive.json',historical)
+        merged_interns=verify.merge_internship_history(read(DATA/'internships.json'),aut_interns,day)
         for j in merged_jobs: validate(j)
         write(DATA/'jobs.json',dedupe(merged_jobs))
         write(DATA/'internships.json',merged_interns)
+        approved_links={verify.canonical(j['notification']) for j in merged_jobs}|{verify.canonical(j['url']) for j in merged_interns if j.get('deadline') and j['deadline']>=day and not j.get('archive_reason')}
+        outcomes={o['id']:o['result'] for o in stats['outcomes']}
         def outstanding(items):
-            return [j for j in items if not any(verify.canonical(u) in accepted for u in j.get('official_links',[]))]
+            return [dict(j,remark=outcomes.get(j['id'],'Not confirmed by an official detail check; consult the employer notice.')) for j in items if not any(verify.canonical(u) in accepted|approved_links for u in j.get('official_links',[]))]
         # Never relabel an incomplete candidate as a checked opportunity.
         write(q,outstanding(all_rows))
         write(DATA/'discovered.json',outstanding(jobs))
@@ -259,8 +277,9 @@ if __name__=='__main__':
         status=read(DATA/'status.json')
         stats['published_auto_jobs']=sum(j.get('verification_method')==verify.METHOD and j['type']!='Fellowship' for j in merged_jobs)
         stats['published_auto_fellowships']=sum(j.get('verification_method')==verify.METHOD and j['type']=='Fellowship' for j in merged_jobs)
-        stats['published_auto_internships']=sum(j.get('verification_method')==verify.METHOD for j in merged_interns)
+        stats['published_auto_internships']=sum(j.get('verification_method')==verify.METHOD and not j.get('archive_reason') and j.get('deadline','')>=day for j in merged_interns)
         status['verification']=stats
+        status['last_run']=now().isoformat()
         status['note'] += f" Automatic source checks this run: {stats['detail_checks']}; published {stats['published_auto_jobs']} jobs, {stats['published_auto_fellowships']} fellowships and {stats['published_auto_internships']} internships. Full applicant eligibility must still be checked against the notice."
         write(DATA/'status.json',status)
         write(DATA/'internship-status.json',dict(last_run=now().isoformat(),results=reports,verification=stats))

@@ -1,27 +1,5 @@
 [
   {
-    "id": "4241eeacffea2a91c887",
-    "source": "ICMR",
-    "summary": "2 | Advertisement (Advt. No. 07/2026-27) for Engagement of various project positions at ICMR-NITHR, Jabalpur | ICMR-NITHR, Jabalpur | Open | Temporary Posts | Jan. 9, 2027 | Advertisement (English) ( 283.28 KB) View Download Advertisement (Hindi) ( 288.67 KB) View Download",
-    "deadline_candidate": "2027-01-09",
-    "official_links": [
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798087745_advt07english.PDF",
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798087745_advt07hindi.PDF"
-    ],
-    "discovered": "2026-12-31",
-    "review_required": true,
-    "cells": [
-      "2",
-      "Advertisement (Advt. No. 07/2026-27) for Engagement of various project positions at ICMR-NITHR, Jabalpur",
-      "ICMR-NITHR, Jabalpur",
-      "Open",
-      "Temporary Posts",
-      "Jan. 9, 2027",
-      "Advertisement (English) ( 283.28 KB) View Download Advertisement (Hindi) ( 288.67 KB) View Download"
-    ],
-    "explicit_table_deadline": false
-  },
-  {
     "id": "9bff7bdc3a2b8b19e003",
     "source": "ICMR",
     "summary": "4 | Advertisement (F.No. 19/12/2025-Estt./281354/3305) for the position of Consultant (Scientific-medical) at ICMR-NIRDH, New Delhi | ICMR-NIRDH, New Delhi | Open | Temporary Posts | Jan. 11, 2027 | Advertisement (English) ( 2.02 MB) View Download",
@@ -61,27 +39,6 @@
       "Temporary Posts",
       "Jan. 6, 2027",
       "Advertisement (English) ( 965.60 KB) View Download Application Form (English) ( 445.35 KB) View Download"
-    ],
-    "explicit_table_deadline": false
-  },
-  {
-    "id": "8d186e244fddd497607b",
-    "source": "ICMR",
-    "summary": "6 | Advertisement No NIRDH/15(01)/2026 (eoffice no 286635) for the positions of Consultant (Scientific-Non Medical) and Consultant (Scientific Non Medical) - IT at ICMR-NIRDH, New Delhi | ICMR-NIRDH, New Delhi | Open | Temporary Posts | Jan. 5, 2027 | Advertisement (English) ( 418.50 KB) View Download",
-    "deadline_candidate": "2027-01-05",
-    "official_links": [
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1797941519_nirdh_posts1.pdf"
-    ],
-    "discovered": "2026-12-31",
-    "review_required": true,
-    "cells": [
-      "6",
-      "Advertisement No NIRDH/15(01)/2026 (eoffice no 286635) for the positions of Consultant (Scientific-Non Medical) and Consultant (Scientific Non Medical) - IT at ICMR-NIRDH, New Delhi",
-      "ICMR-NIRDH, New Delhi",
-      "Open",
-      "Temporary Posts",
-      "Jan. 5, 2027",
-      "Advertisement (English) ( 418.50 KB) View Download"
     ],
     "explicit_table_deadline": false
   },
@@ -240,29 +197,6 @@
       "Applications are invited for temporary post under research project at Centre for Community Medicine, AIIMS.",
       "24-12-2026",
       "10-01-2027"
-    ],
-    "explicit_table_deadline": false
-  },
-  {
-    "id": "58796da11922866d6e51",
-    "source": "ICMR",
-    "summary": "1 | Advertisement (Advt. No. Recuritment/Staff-Hiring/01/DeliveryResearch/2024-25) for Engagement of Project Research Scientist -III (Medical) at ICMR Hqrs, New Delhi | ICMR-Hqrs New Delhi | Open | Temporary Posts | Jan. 12, 2027 | Advertisement (English) ( 334.20 KB) View Download Advertisement (Hindi) ( 370.05 KB) View Download Application Form (English & Hindi) ( 28.50 KB) View Download",
-    "deadline_candidate": "2027-01-12",
-    "official_links": [
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798455165_advertisementprs_iiimedical-english.pdf",
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798455165_advertisementprs_iiimedical-hindi.pdf",
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798455178_icmr_bio-data_application_formenglishhindi.docx"
-    ],
-    "discovered": "2026-12-31",
-    "review_required": true,
-    "cells": [
-      "1",
-      "Advertisement (Advt. No. Recuritment/Staff-Hiring/01/DeliveryResearch/2024-25) for Engagement of Project Research Scientist -III (Medical) at ICMR Hqrs, New Delhi",
-      "ICMR-Hqrs New Delhi",
-      "Open",
-      "Temporary Posts",
-      "Jan. 12, 2027",
-      "Advertisement (English) ( 334.20 KB) View Download Advertisement (Hindi) ( 370.05 KB) View Download Application Form (English & Hindi) ( 28.50 KB) View Download"
     ],
     "explicit_table_deadline": false
   },

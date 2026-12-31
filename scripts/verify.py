@@ -221,6 +221,10 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
     if WALK_IN.search(body) and (re.search(r'\b(?:walk[\s-]*in interview|interview)\s+(?:has been |is )?(?:cancelled|postponed|rescheduled)\b',body,re.I) or len(events)>1):return reject('cancelled or ambiguous walk-in schedule')
     event=next(iter(events)) if events else None
     offline=bool(OFFLINE.search(body))
+    # Multiple structured postings or clearly multi-post advertisements need
+    # role-specific qualification/date matching, never whole-document inference.
+    if len(structured)>1:return reject('multiple roles in official notice')
+    if re.search(r'\b(?:various|multiple|several)\s+(?:posts?|positions?|vacancies)\b|\b(?:following (?:two|three|four|five|[2-9]) (?:posts?|positions?|vacancies))\b',body,re.I):return reject('multiple roles in official notice')
     post=choose_post(structured,hint)
     if post:
         title=clean(post['title']); raw_date=post.get('validThrough','')
@@ -260,7 +264,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
     if DOCTORAL.search(title) and not POSTDOCTORAL.search(title) and not re.search(r'\b(?:requires?|must have|hold)\b.{0,35}\bPhD\b',criteria,re.I): tags=[t for t in tags if t!='PhD']
     if not tags:tags=['Other relevant qualifications']
     # Require an explicit application instruction or a JobPosting with direct application eligibility.
-    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form)\b',body,re.I) and not (event or offline or (post and post.get('directApply') is True)):return reject('application instructions not readable')
+    if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form|send (?:your |the )?application)\b',body,re.I) and not (event or offline or (post and post.get('directApply') is True)):return reject('application instructions not readable')
     if not origin_ok(url,source['url']):return reject('official host mismatch')
     category='internship' if INTERNSHIP.search(title) else 'fellowship' if FELLOWSHIP.search(title) else 'job'
     org='National Health Systems Resource Centre' if source['name']=='NHSRC' else source['name']
@@ -273,6 +277,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
     ident='auto-'+hashlib.sha256((canonical(url)+'|'+normalized(title)).encode()).hexdigest()[:20]
     mode='Walk-in / direct interview' if event else 'Offline application' if offline else 'See official application instructions'
     note='Date checked from the official notice; verify exact time and current status before applying.'
+    if deadline==day:note+=' Closing today; check the official cutoff before applying.'
     label='Official application instructions'
     if event:
         reporting=walk_reporting(body)
@@ -309,7 +314,12 @@ def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
     candidates.sort(key=lambda pair: 0 if WALK_IN.search(pair[0].get('summary','')+' '+row_title(pair[0])[0]) else 1)
     for c,source in candidates:
         if time.monotonic()-started>budget or checked>=max_details:break
-        for url in c.get('official_links',[])[:1]:
+        urls=c.get('official_links',[])
+        # Prefer an actual notice PDF to general listings, but try another official
+        # detail link if the first cannot be read. Budget applies to every attempt.
+        urls=sorted(urls,key=lambda u:0 if re.search(r'\.pdf(?:$|[?#])|/web/content/',u,re.I) else 1)
+        for url in urls[:3]:
+            if checked>=max_details or time.monotonic()-started>budget:break
             if not origin_ok(url,source['url']) or canonical(url)==canonical(source['url']) or canonical(url) in seen:continue
             seen.add(canonical(url));checked+=1
             try:
@@ -317,6 +327,7 @@ def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
                 outcomes.append({'source':source['name'],'id':c.get('id',''), 'result':'checked' if result else diagnostic[0] if diagnostic else 'incomplete'})
                 if result:
                     category,record=result;accepted.add(canonical(url));(interns if category=='internship' else jobs).append(record)
+                    break
             except Exception:failures+=1;outcomes.append({'source':source['name'],'id':c.get('id',''),'result':'official detail inaccessible or unreadable'})
     return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details,'outcomes':outcomes}
 
@@ -328,3 +339,16 @@ def merge_manual(existing,new,link_key):
         k=canonical(x[link_key]);
         if k not in used:result.append(x);used.add(k)
     return result
+
+def merge_internship_history(existing,new,day):
+    """Retain expired and temporarily unconfirmed dated calls outside Open."""
+    active=merge_manual(existing,new,'url')
+    ids={x.get('id') for x in active if x.get('id')}
+    urls={canonical(x['url']) for x in active}
+    for x in existing:
+        if x.get('verification_method')!=METHOD or x.get('id') in ids or canonical(x['url']) in urls:
+            continue
+        reason='expired' if x.get('deadline','')<day else 'not-reconfirmed'
+        active.append(dict(x,archive_reason=reason,status='Expired call' if reason=='expired' else 'Previously checked — not reconfirmed'))
+        urls.add(canonical(x['url']))
+    return active

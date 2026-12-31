@@ -23,6 +23,17 @@ class Tests(unittest.TestCase):
         base={'source':'Fixture','official_links':['https://example.org/notice']}
         self.assertEqual(scan.clean_discovered([dict(base,id='a',summary='Eligibility list for Project Nurse')],'2026-12-29'),[])
         self.assertEqual(len(scan.clean_discovered([dict(base,id='b',summary='Advertisement for walk-in recruitment of Public Health Consultant')],'2026-12-29')),1)
+    def test_history_reactivation_and_expiration(self):
+        prior={'id':'old','title':'Research role','organization':'Org','notification':'https://example.org/notice','deadline':'2027-01-05','status':'archived','archive_reason':'not-reconfirmed'}
+        reopened=dict(prior,id='new',status='active')
+        a,b=scan.archive([reopened],[prior],'2027-01-01')
+        self.assertEqual(a,[reopened]);self.assertEqual(b,[])
+        _,b=scan.archive([dict(prior,status='active')],[],'2027-01-06')
+        self.assertEqual(b[0]['archive_reason'],'expired')
+    def test_table_row_takes_precedence_over_anchor(self):
+        base={'id':'row','source':'NHSRC','summary':'Public Health Consultant','official_links':['https://example.org/notice'],'deadline_candidate':'2027-01-05','cells':['Public Health Consultant'],'explicit_table_deadline':True}
+        anchor=dict(base,id='anchor',cells=[],explicit_table_deadline=False,deadline_candidate=None)
+        self.assertEqual(scan.clean_discovered([base,anchor],'2026-12-31')[0]['id'],'row')
     def test_schema(self):
         for j in scan.read(scan.DATA/'jobs.json'): scan.validate(j)
 if __name__=='__main__':unittest.main()

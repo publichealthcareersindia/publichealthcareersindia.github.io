@@ -70,6 +70,15 @@ class VerifyTests(unittest.TestCase):
         replacement={'notification':URL,'id':'auto-duplicate','verification_method':verify.METHOD}
         self.assertEqual(verify.merge_manual([original,old],[replacement],'notification'),[original])
         self.assertEqual(verify.merge_manual([original,old],[],'notification'),[original])
+    def test_internship_history_preserves_older_calls(self):
+        x={'id':'x','url':'https://example.org/job/x','deadline':'2027-01-05','verification_method':verify.METHOD,'status':'Automatically checked call'}
+        history=verify.merge_internship_history([x],[],DAY)
+        self.assertEqual(history[0]['archive_reason'],'not-reconfirmed')
+        expired=verify.merge_internship_history(history,[],'2027-01-06')
+        self.assertEqual(expired[0]['archive_reason'],'expired')
+        self.assertEqual(verify.merge_internship_history(history,[x],DAY),[x])
+    def test_multiple_roles_not_inferred(self):
+        self.assertIsNone(verify.verify(CAND,SRC,BODY+' Multiple posts are advertised.',[],DAY,URL))
     def test_blocked_documents_are_not_promoted(self):
         class Blocked:
             def detail(self,url):raise ValueError('Blocked')
