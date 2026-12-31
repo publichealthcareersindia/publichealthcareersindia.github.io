@@ -25,11 +25,19 @@ def dedupe(rows):
         if j['id'] in ids: continue
         ids.add(j['id']); found.setdefault(key(j),j)
     return list(found.values())
-def archive(active,old,today):
+def expired_by(j,today,instant=None):
+    if j.get('deadline_at'):
+        cutoff=datetime.fromisoformat(j['deadline_at'])
+        if instant is not None:return instant>=cutoff
+        return cutoff.astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat()<today
+    return j['deadline']<today
+
+def archive(active,old,today,instant=None):
     keep=[]; expired=list(old)
     for j in dedupe(active):
-        if j.get('status')=='archived' or j['deadline']<today:
-            expired.append(dict(j,status='archived',archive_reason='expired' if j['deadline']<today else j.get('archive_reason','archived')))
+        past=expired_by(j,today,instant)
+        if j.get('status')=='archived' or past:
+            expired.append(dict(j,status='archived',archive_reason='expired' if past else j.get('archive_reason','archived')))
         else: keep.append(j)
     ids={j['id'] for j in keep}; keys={key(j) for j in keep}
     return keep,[j for j in dedupe(expired) if j['id'] not in ids and key(j) not in keys]
@@ -137,7 +145,7 @@ def main():
     day=now().date().isoformat()
     active=read(DATA/'jobs.json'); old=read(DATA/'archive.json')
     for j in active+old: validate(j)
-    active,old=archive(active,old,day)
+    active,old=archive(active,old,day,now())
     write(DATA/'jobs.json',active);write(DATA/'archive.json',old)
     if '--validate-only' in sys.argv: return
     pending=ROOT/'review_queue.json'
@@ -259,8 +267,8 @@ if __name__=='__main__':
         merged_jobs=verify.merge_manual(previous_jobs,aut_jobs,'notification')
         active_ids={j['id'] for j in merged_jobs}
         historical=read(DATA/'archive.json')+[dict(j,status='archived',archive_reason='not-reconfirmed') for j in previous_jobs if j.get('verification_method')==verify.METHOD and j['id'] not in active_ids]
-        historical=[dict(j,archive_reason='expired') if j['deadline']<day else j for j in historical]
-        merged_jobs,historical=archive(merged_jobs,historical,day)
+        historical=[dict(j,archive_reason='expired') if expired_by(j,day,now()) else j for j in historical]
+        merged_jobs,historical=archive(merged_jobs,historical,day,now())
         write(DATA/'archive.json',historical)
         merged_interns=verify.merge_internship_history(read(DATA/'internships.json'),aut_interns,day)
         for j in merged_jobs: validate(j)

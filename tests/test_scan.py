@@ -34,6 +34,11 @@ class Tests(unittest.TestCase):
         base={'id':'row','source':'NHSRC','summary':'Public Health Consultant','official_links':['https://example.org/notice'],'deadline_candidate':'2027-01-05','cells':['Public Health Consultant'],'explicit_table_deadline':True}
         anchor=dict(base,id='anchor',cells=[],explicit_table_deadline=False,deadline_candidate=None)
         self.assertEqual(scan.clean_discovered([base,anchor],'2026-12-31')[0]['id'],'row')
+    def test_explicit_international_cutoff(self):
+        from datetime import datetime
+        j={"deadline":"2027-01-31","deadline_at":"2027-01-31T23:59:00+00:00"}
+        self.assertFalse(scan.expired_by(j,"2027-02-01",datetime.fromisoformat("2027-02-01T05:00:00+05:30")))
+        self.assertTrue(scan.expired_by(j,"2027-02-01",datetime.fromisoformat("2027-02-01T05:30:00+05:30")))
     def test_schema(self):
         for j in scan.read(scan.DATA/'jobs.json'): scan.validate(j)
 if __name__=='__main__':unittest.main()

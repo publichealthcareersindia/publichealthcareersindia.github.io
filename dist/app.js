@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), safeUrl=v=>{try{const u=new URL(v);return u.protocol==="https:"?u.href:null}catch{return null}}, today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()), elem=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}, load=async path=>{const res=await fetch(path,{cache:"no-store"});if(!res.ok)throw Error(path);return res.json()};
-function isExpired(j){return Boolean(j.deadline_at&&Number.isFinite(Date.parse(j.deadline_at))&&Date.now()>=Date.parse(j.deadline_at))||Boolean(j.deadline&&j.deadline<today())}
+function isExpired(j){return j.deadline_at&&Number.isFinite(Date.parse(j.deadline_at))?Date.now()>=Date.parse(j.deadline_at):Boolean(j.deadline&&j.deadline<today())}
 function isArchived(j){return j.status==="archived"||isExpired(j)}
 function archiveLabel(j){return isExpired(j)?"Expired":j.archive_reason==="not-reconfirmed"?"Not reconfirmed":"Archived"}
 let jobs=[],savedOnly=false,saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem("ph-saved")||"[]"))}catch{}
