@@ -213,7 +213,7 @@
   {
     "name": "IIPH Shillong",
     "sector": "University",
-    "url": "https://iiphs.ac.in/career/careers-at-iiph/",
+    "url": "https://iiphs.ac.in/career/job-offers-current-openings/",
     "scan": true,
     "state": "Meghalaya",
     "region": "India"
@@ -463,7 +463,7 @@
   {
     "name": "AIIMS Patna – Advertisements",
     "sector": "Government",
-    "url": "https://aiimspatna.edu.in/advertisement",
+    "url": "https://www.aiimspatna.edu.in/advertisement",
     "scan": true,
     "region": "India",
     "state": "Bihar"
@@ -994,7 +994,7 @@
   {
     "name": "IIT Jodhpur – General recruitment",
     "sector": "Research",
-    "url": "https://www.iitj.ac.in/Main/en/Recruitment",
+    "url": "https://www.iitj.ac.in/main/en/recruitment",
     "scan": true,
     "state": "Rajasthan",
     "region": "India"
@@ -1002,7 +1002,7 @@
   {
     "name": "IIT Jodhpur – Faculty recruitment",
     "sector": "Research",
-    "url": "https://iitj.ac.in/Faculty-Positions/en/Faculty-Positions",
+    "url": "https://www.iitj.ac.in/faculty-positions/en/faculty-positions",
     "scan": true,
     "state": "Rajasthan",
     "region": "India"
