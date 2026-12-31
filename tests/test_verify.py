@@ -100,6 +100,29 @@ class VerifyTests(unittest.TestCase):
         def timeout(url,lim): raise TimeoutError('fixture')
         reader.raw=timeout
         self.assertIn('TimeoutError',reader.access_reason(URL))
+    def test_transient_retry_only(self):
+        from unittest.mock import patch
+        for code,expected in [(503,2),(500,2),(403,1),(429,1),(404,1)]:
+            reader=verify.Reader()
+            calls=[]
+            def raw(url,lim):
+                calls.append(url)
+                if len(calls)==1:raise urllib.error.HTTPError(url,code,'fixture',{},None)
+                return b'User-agent: *\nDisallow:', 'text/plain'
+            reader._raw_once=raw
+            with patch('verify.time.sleep'):
+                reader.allowed(URL)
+            self.assertEqual(len(calls),expected)
+        reader=verify.Reader()
+        calls=[]
+        def raw(url,lim):
+            calls.append(url)
+            if len(calls)==1:raise urllib.error.URLError('temporary DNS error')
+            return b'User-agent: *\nDisallow:', 'text/plain'
+        reader._raw_once=raw
+        with patch('verify.time.sleep'):
+            self.assertTrue(reader.allowed(URL))
+        self.assertEqual(len(calls),2)
     def test_discovery_fellowship_and_internship(self):
         source={'name':'Example','url':'https://example.org/jobs'}
         page='<a href="/jobs/public-health-fellow">Public Health Fellowship</a><a href="/jobs/health-intern">Public Health Internship</a><a href="/jobs/random">Finance Internship</a>'
