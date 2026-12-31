@@ -134,6 +134,20 @@ def extract_payload(payload,content_type):
 class Reader:
     def __init__(self): self.opener=urllib.request.build_opener(SameHostRedirect());self.robots={};self.robots_diagnostics={};self.count=0
     def raw(self,url,limit):
+        # One bounded retry for transient failures only. Never retry an access denial,
+        # rate limit, invalid response, redirect refusal or certificate verification failure.
+        try:
+            return self._raw_once(url,limit)
+        except urllib.error.HTTPError as e:
+            if e.code not in (500,502,503,504) or (e.headers and e.headers.get('Retry-After')):raise
+        except urllib.error.URLError as e:
+            import ssl
+            if isinstance(e.reason,ssl.SSLCertVerificationError):raise
+        except (TimeoutError, ConnectionResetError):
+            pass
+        time.sleep(1)
+        return self._raw_once(url,limit)
+    def _raw_once(self,url,limit):
         req=urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,application/pdf,text/plain'})
         with self.opener.open(req,timeout=10) as r:
             if not origin_ok(r.url,url): raise ValueError('Redirect refused')
