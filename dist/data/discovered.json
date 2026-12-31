@@ -818,5 +818,41 @@
     ],
     "explicit_table_deadline": false,
     "remark": "Not confirmed by an official detail check; consult the employer notice."
+  },
+  {
+    "id": "481d6442990902463f2c",
+    "source": "AIIMS Rishikesh – Project jobs",
+    "summary": "1 | Recruitment Of Project Position For Infectious Disease Research And Diagnostic Laboratories (IRDL), All India Institute Of Medical Sciences, Rishikesh | 31-12-2026 | 15-01-2027 | Application form |  | ",
+    "deadline_candidate": "2027-01-15",
+    "official_links": [
+      "https://aiimsrishikesh.edu.in/images/upload_documents/IRDL_AD%2031%2012%202026.pdf",
+      "https://aiimsrishikesh.edu.in/images/upload_documents/Application%20form_VRDL.pdf"
+    ],
+    "discovered": "2026-12-31",
+    "review_required": true,
+    "cells": [
+      "1",
+      "Recruitment Of Project Position For Infectious Disease Research And Diagnostic Laboratories (IRDL), All India Institute Of Medical Sciences, Rishikesh",
+      "31-12-2026",
+      "15-01-2027",
+      "Application form",
+      "",
+      ""
+    ],
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
+  },
+  {
+    "id": "600c506685db8b897a87",
+    "source": "UNICEF – Global vacancies",
+    "summary": "National only - National Child and Adolescent Mental Health Consultant, Health Section, Dhaka, Kishoreganj, Sherpur, Kurigram, Bangladesh, 12 months (Office based with trip)",
+    "deadline_candidate": null,
+    "official_links": [
+      "https://jobs.unicef.org/jobs/national-only-national-child-and-adolescent-mental-health-consultant-health-section-dhaka-kishoreganj-sherpur-kurigram-bangladesh-12-months-office-based-with-trip-bangladesh"
+    ],
+    "discovered": "2026-12-31",
+    "review_required": true,
+    "title": "National only - National Child and Adolescent Mental Health Consultant, Health Section, Dhaka, Kishoreganj, Sherpur, Kurigram, Bangladesh, 12 months (Office based with trip)",
+    "remark": "application instructions not readable"
   }
 ]
