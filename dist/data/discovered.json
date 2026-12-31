@@ -18,7 +18,8 @@
       "Jan. 11, 2027",
       "Advertisement (English) ( 2.02 MB) View Download"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "3759d93b77fa52e427ad",
@@ -40,29 +41,8 @@
       "Jan. 6, 2027",
       "Advertisement (English) ( 965.60 KB) View Download Application Form (English) ( 445.35 KB) View Download"
     ],
-    "explicit_table_deadline": false
-  },
-  {
-    "id": "3545e0e3a60c319897f6",
-    "source": "ICMR",
-    "summary": "9 | Advertisement (Adv. No. ICMR/Rectt/CHAMP/01/2026-RPCell) for the recruitment of 03 (three) posts of Scientist-C (01 Medical and 02 Non-Medical) for the ICMR Centre for High Altitude Medicine and Public Health Research (ICMR-CHAMP) Last Date: Jan 4, 2027 | ICMR-CHAMP, Keylong | Open | Permanent Posts | Jan. 4, 2027 | Advertisement (English) ( 537.80 KB) View Download Advertisement (Hindi) ( 940.01 KB) View Download",
-    "deadline_candidate": "2027-01-04",
-    "official_links": [
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796207661_advertisement_sc-c_champ_idrone.pdf",
-      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796623930_icmr-champkeylongadvertisementpdf.pdf"
-    ],
-    "discovered": "2026-12-31",
-    "review_required": true,
-    "cells": [
-      "9",
-      "Advertisement (Adv. No. ICMR/Rectt/CHAMP/01/2026-RPCell) for the recruitment of 03 (three) posts of Scientist-C (01 Medical and 02 Non-Medical) for the ICMR Centre for High Altitude Medicine and Public Health Research (ICMR-CHAMP) Last Date: Jan 4, 2027",
-      "ICMR-CHAMP, Keylong",
-      "Open",
-      "Permanent Posts",
-      "Jan. 4, 2027",
-      "Advertisement (English) ( 537.80 KB) View Download Advertisement (Hindi) ( 940.01 KB) View Download"
-    ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "745b6a8435417a45632b",
@@ -84,7 +64,8 @@
       "Dec. 31, 2026",
       "Advertisement (English) ( 526.44 KB) View Download Advertisement (Hindi) ( 378.68 KB) View Download"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "8f83e8d3159ddc4696e5",
@@ -103,7 +84,8 @@
       "17-12-2026",
       "01-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "e4f8f061984e63d3aa7a",
@@ -122,7 +104,8 @@
       "23-12-2026",
       "06-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "c8cfe2a548e4e3fc76bb",
@@ -141,7 +124,8 @@
       "23-12-2026",
       "06-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "833c9affc7e11fd406dd",
@@ -160,7 +144,8 @@
       "24-12-2026",
       "09-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "da6ac9fd9616778a9743",
@@ -179,7 +164,8 @@
       "24-12-2026",
       "10-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "5e64aef813a4d508f2a9",
@@ -198,7 +184,8 @@
       "24-12-2026",
       "10-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "c3aeb368db5602c04894",
@@ -210,7 +197,8 @@
     ],
     "discovered": "2026-12-31",
     "review_required": true,
-    "title": "Advertisement for Post of Programme Support Associate (I-FETP) on a purely contractual basis under the Intermediate Field Epidemiology Training Programme (I-FETP), implemented under PM-ABHIM at AIIMS Rishikesh."
+    "title": "Advertisement for Post of Programme Support Associate (I-FETP) on a purely contractual basis under the Intermediate Field Epidemiology Training Programme (I-FETP), implemented under PM-ABHIM at AIIMS Rishikesh.",
+    "remark": "title not matched in notice"
   },
   {
     "id": "a04b093454ace7a19b99",
@@ -229,7 +217,8 @@
       "22-12-2026",
       "03-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "1a32f2a88fed99696669",
@@ -248,7 +237,8 @@
       "23-12-2026",
       "04-01-2027"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "5454189e2f4f91a50419",
@@ -260,7 +250,8 @@
     ],
     "discovered": "2026-12-31",
     "review_required": true,
-    "title": "Advertisement for the post of HEALTH SYSTEMS FELLOW & NURSING CONSULTANT under SHSRC Meghalaya (456kb)"
+    "title": "Advertisement for the post of HEALTH SYSTEMS FELLOW & NURSING CONSULTANT under SHSRC Meghalaya (456kb)",
+    "remark": "official detail inaccessible or unreadable"
   },
   {
     "id": "9cc9e192f084363ccf4b",
@@ -282,7 +273,8 @@
       "Not available",
       "Not available"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "0a0d9b513012565a3821",
@@ -304,7 +296,8 @@
       "Not available",
       "Not available"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "1832c88215c276d5f551",
@@ -325,7 +318,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "2b5fafee0d18e24df9bb",
@@ -347,7 +341,8 @@
       "",
       "Apply Now"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "fa851a6871d2ba7a974a",
@@ -368,7 +363,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "dc79141061a4e5079734",
@@ -389,7 +385,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "c8c31ae6f214a5f709c3",
@@ -410,7 +407,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "1fafa9ecd2db5a858e9a",
@@ -431,7 +429,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "55dec261a900f25adea4",
@@ -452,7 +451,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "d9504c31b4e41628d5ca",
@@ -474,7 +474,8 @@
       "",
       "Apply Now"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "a727969733d9d3bf7c09",
@@ -495,7 +496,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "13f8f60f1606ce112185",
@@ -517,7 +519,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "fd4be3c6c822c2346f2c",
@@ -538,7 +541,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "4e683bf646b5b639a3e9",
@@ -561,7 +565,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "9561d6d7eacda07c4599",
@@ -582,7 +587,8 @@
       "",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "2990dfb35464b9f82625",
@@ -598,7 +604,8 @@
       "Advertisement for recruitment of Project Scientist I (Non-Medical) under ICMR project - Dept. of Cardiology",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "cf57c5a9730f06e6f004",
@@ -614,7 +621,8 @@
       "Advertisement for Walk-in Interview for ICMR project ( Nursing & Research Scientist)",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "517e69f2aebcc890b160",
@@ -636,7 +644,8 @@
       "Not available",
       "Not available"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "f03eee2a49c98cef5041",
@@ -648,7 +657,8 @@
     ],
     "discovered": "2026-12-31",
     "review_required": true,
-    "title": "Advertisement for Clinical Research Coordinator, OOPE project, NEIGRIHMS"
+    "title": "Advertisement for Clinical Research Coordinator, OOPE project, NEIGRIHMS",
+    "remark": "official detail inaccessible or unreadable"
   },
   {
     "id": "2a8de6e70685d7b54417",
@@ -665,7 +675,8 @@
       "Advertisement for the post of Project Research Scientist-I (Non-Medical) (No. of Posts: One) in an ICMR funded project, IIT Hyderabad.",
       "31-12-2026"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "dcbcc512ab71f64ec33f",
@@ -683,7 +694,8 @@
       "Oct, 27 Tuesday",
       "Apply within 21 days of the advertisement"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "08889d0b0a360df678c5",
@@ -701,7 +713,8 @@
       "Sep, 11 Friday",
       "apply within 15 days of the advertisement"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "7ed8d26e921ebaee9529",
@@ -713,7 +726,8 @@
     ],
     "discovered": "2026-12-31",
     "review_required": true,
-    "title": "Advertisement for the post of Project Research Scientist-II (Non-Medical) (No. of Posts: One) in an ICMR funded project, Department of Biotechnology, IIT Hyderabad."
+    "title": "Advertisement for the post of Project Research Scientist-II (Non-Medical) (No. of Posts: One) in an ICMR funded project, Department of Biotechnology, IIT Hyderabad.",
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "460dd1bc1377566c7bb5",
@@ -725,7 +739,8 @@
     ],
     "discovered": "2026-12-31",
     "review_required": true,
-    "title": "Research Associate in ICMR in the School of Biochemical Engineering."
+    "title": "Research Associate in ICMR in the School of Biochemical Engineering.",
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "3e6d932af96bf1cf4d3f",
@@ -737,7 +752,8 @@
     ],
     "discovered": "2026-12-30",
     "review_required": true,
-    "title": "Nutrition Specialist (NO-3), Fixed Term Position, Kabul, Afghanistan, #00090314 (Afghan Nationals Only)"
+    "title": "Nutrition Specialist (NO-3), Fixed Term Position, Kabul, Afghanistan, #00090314 (Afghan Nationals Only)",
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "647c9d953bb3a908bea7",
@@ -756,7 +772,8 @@
       "29-12-2026",
       "31-12-2026"
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "d03200d9ab0a3a4b2a68",
@@ -768,7 +785,8 @@
     ],
     "discovered": "2026-12-30",
     "review_required": true,
-    "title": "Nutrition Specialist (Nutrition Governance and System Strengthening) (NO-3), FT, #00137827, Kathmandu - Nepal, APR"
+    "title": "Nutrition Specialist (Nutrition Governance and System Strengthening) (NO-3), FT, #00137827, Kathmandu - Nepal, APR",
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "745dccd10d72ccbcd7b8",
@@ -780,7 +798,8 @@
     ],
     "discovered": "2026-12-31",
     "review_required": true,
-    "title": "Health & Nutrition Officer (NO-1), TA (364 days), #00139935, Bogota, Colombia– LACR"
+    "title": "Health & Nutrition Officer (NO-1), TA (364 days), #00139935, Bogota, Colombia– LACR",
+    "remark": "no supported degree in qualification section"
   },
   {
     "id": "4f0bdb56b955a86f3675",
@@ -797,6 +816,7 @@
       "Click here to view advertisement",
       ""
     ],
-    "explicit_table_deadline": false
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   }
 ]

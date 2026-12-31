@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-31T06:01:11.996156+05:30",
+  "last_run": "2026-12-31T12:26:03.948487+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -28,18 +28,13 @@
     }
   ],
   "verification": {
-    "detail_checks": 5,
+    "detail_checks": 4,
     "detail_failures": 2,
     "auto_jobs": 0,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 32,
     "outcomes": [
-      {
-        "source": "ICMR",
-        "id": "3545e0e3a60c319897f6",
-        "result": "title not specific or relevant"
-      },
       {
         "source": "AIIMS Rishikesh – Project jobs",
         "id": "c3aeb368db5602c04894",
