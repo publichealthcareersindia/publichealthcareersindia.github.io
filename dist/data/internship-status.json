@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-01T16:23:31.907794+05:30",
+  "last_run": "2027-01-01T18:25:13.479654+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -37,12 +37,17 @@
     "outcomes": [
       {
         "source": "ICMR",
-        "id": "23b0be6862c9482ca4d9",
+        "id": "0b74c5cd90b17f2fecbd",
         "result": "title not specific or relevant"
       },
       {
         "source": "ICMR",
-        "id": "23b0be6862c9482ca4d9",
+        "id": "0b74c5cd90b17f2fecbd",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "ICMR",
+        "id": "0b74c5cd90b17f2fecbd",
         "result": "title not specific or relevant"
       },
       {
@@ -59,11 +64,6 @@
         "source": "NEIGRIHMS Shillong – Recruitment notices",
         "id": "f03eee2a49c98cef5041",
         "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "UNICEF – Global vacancies",
-        "id": "600c506685db8b897a87",
-        "result": "application instructions not readable"
       },
       {
         "source": "UNFPA – Global jobs",
