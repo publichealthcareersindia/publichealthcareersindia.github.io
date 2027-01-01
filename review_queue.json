@@ -921,5 +921,41 @@
       "Walk-in"
     ],
     "remark": "Not confirmed by an official detail check; consult the employer notice."
+  },
+  {
+    "id": "98c3ab027513f9f2f6ae",
+    "source": "ICMR",
+    "summary": "1 | Advertisement (Advt. No. ICMR-NIVCR/Estt./Consultant(Scientific/Non-Medical )/2026-27/681) for Engagement of one (01) Consultant (Scientific/Non-Medical) on contractual basis at ICMR-NIVCR, Puducherry | ICMR-NIVCR, Puducherry | Open | Temporary Posts | Jan. 18, 2027 | Advertisement (English) ( 774.37 KB) View Download Application Form (English) ( 813.98 KB) View Download",
+    "deadline_candidate": "2027-01-18",
+    "official_links": [
+      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798796084_detailednotification.pdf",
+      "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1798796205_application.pdf"
+    ],
+    "discovered": "2027-01-01",
+    "review_required": true,
+    "cells": [
+      "1",
+      "Advertisement (Advt. No. ICMR-NIVCR/Estt./Consultant(Scientific/Non-Medical )/2026-27/681) for Engagement of one (01) Consultant (Scientific/Non-Medical) on contractual basis at ICMR-NIVCR, Puducherry",
+      "ICMR-NIVCR, Puducherry",
+      "Open",
+      "Temporary Posts",
+      "Jan. 18, 2027",
+      "Advertisement (English) ( 774.37 KB) View Download Application Form (English) ( 813.98 KB) View Download"
+    ],
+    "explicit_table_deadline": false,
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
+  },
+  {
+    "id": "1b5ea8d0cdb7349e32a6",
+    "source": "UNFPA – Global jobs",
+    "summary": "Health Systems and Digital Innovation Analyst, National Individual Consultancy, Manila, Philippines",
+    "deadline_candidate": null,
+    "official_links": [
+      "https://www.unfpa.org/jobs/health-systems-and-digital-innovation-analyst-national-individual-consultancy-manila"
+    ],
+    "discovered": "2027-01-01",
+    "review_required": true,
+    "title": "Health Systems and Digital Innovation Analyst, National Individual Consultancy, Manila, Philippines",
+    "remark": "qualification section not readable"
   }
 ]
