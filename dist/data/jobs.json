@@ -697,5 +697,37 @@
     "application_mode": "Email CV / interview",
     "interview_date": "2027-01-05",
     "reporting_time": "Interview 2 PM; reporting cutoff not stated"
+  },
+  {
+    "id": "ppgf-mookerjee-fellowship-2027-28",
+    "title": "Mookerjee Fellowship 2027–28 – Public Policy, Politics & Governance",
+    "organization": "Policy, Politics and Governance Foundation (PPGF)",
+    "sector": "Private",
+    "type": "Fellowship",
+    "state": "All India",
+    "location": "India (specific training and placement locations to be confirmed)",
+    "degree": [
+      "MPH",
+      "BDS",
+      "BSc Nursing",
+      "MBBS",
+      "MD Community Medicine",
+      "PhD",
+      "AYUSH",
+      "MSc Nursing",
+      "Health Management",
+      "Biostatistics / Epidemiology",
+      "Other relevant qualifications"
+    ],
+    "eligibility": "Indian citizens born on or after 1 January 2002. Graduates of any discipline or final-year students who will complete graduation before 1 August 2027. Must commit full-time for 12 months with no simultaneous employment or academic studies.",
+    "experience": "No minimum work experience stated; interest in policy, governance and politics, analytical and communication skills.",
+    "salary": "₹50,000/month stipend",
+    "deadline": "2027-02-15",
+    "deadline_note": "Registration opened 1 January 2027; application fee nil. Apply online through the official PPGF registration page (Unstop). Finish Round 1 within 7 calendar days of registration; shortlisted applicants complete a second assessment and video, then attend an in-person panel interview. Starts 1 August 2027; 12 months; planned intake 60. This is a general policy and governance fellowship, not a dedicated public health post. Remark: Exact closing time and placement location not specified; confirm on official site.",
+    "notification": "https://ppgf.in/pdf/mookerjee-fellowship-2027-28-detailed-instructions.pdf",
+    "apply": "https://ppgf.in/mookerjee-fellowship/apply",
+    "apply_label": "Official fellowship application / Register Now",
+    "verified": "2027-01-01",
+    "status": "active"
   }
 ]
