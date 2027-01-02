@@ -1,0 +1,1555 @@
+{
+  "checked_at": "2027-01-02T10:48:11.902466+00:00",
+  "fingerprint": "106439a8491b1a994a48235badf3e58de47ca5e2ea5c64c4b01fbc94276fe76c",
+  "counts": {
+    "unverified": 38,
+    "reachable": 107,
+    "unavailable": 53,
+    "registration": 62,
+    "signin": 4
+  },
+  "results": {
+    "https://www.open.edu/openlearn/science-maths-technology/medical-statistics": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.open.edu/openlearn/health-sports-psychology/exploring-health-your-lifestyle-really-blame": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.open.edu/openlearn/science-maths-technology/public-health-approaches-infectious-disease?active-tab=content-tab": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.open.edu/openlearn/health-sports-psychology/introducing-public-health/content-section-overview": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://digitalmedic.stanford.edu/advocacy-training-community-health-workers": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://digitalmedic.stanford.edu/advocacy-training-community-health-workers"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=115": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=72": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=79": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=2": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=105": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=84": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=117": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=46": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=103": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=102": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=89": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=30": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=111": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=38": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=96": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=42": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=58": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=108": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=65": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=69": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=123": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=66": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=29": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=122": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=109": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=112": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=116": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=126": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=100": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=52": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=51": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=49": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=120": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=63": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=31": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=64": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=55": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=54": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=121": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=85": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=125": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=110": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=106": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=107": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=113": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=34": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=70": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=83": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=33": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=75": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=41": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=67": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://globalhealthlearning.frank-foundation.org/course/view.php?id=71": {
+      "status": "unavailable",
+      "reason": "Reported provider database outage; course and/or registration could not be confirmed. Use the official catalogue/help for updates.",
+      "fallback_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://tdr.who.int/home/mooc-flyer": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://tdr.who.int/home/mooc-flyer"
+    },
+    "https://whoacademy.org/learning/course-v1:WHOA+0137_PHC_EN+2026": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://whoacademy.org/learning/course-v1:WHOA+0137_PHC_EN+2026"
+    },
+    "https://globalhealthlearning.org/category/programs/monitoring-and-evaluation/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthlearning.org/category/programs/monitoring-and-evaluation/"
+    },
+    "https://globalhealthlearning.org/category/courses/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthlearning.org/category/courses/"
+    },
+    "https://oli.cmu.edu/courses/systematic-reviews-and-meta-analysis-o-f/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://oli.cmu.edu/courses/systematic-reviews-and-meta-analysis-o-f/"
+    },
+    "https://nptel.ac.in/courses/102101056": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://nptel.ac.in/courses/127105232": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://nptel.ac.in/courses/127106003": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://nptel.ac.in/courses/127106233?tab=lessons": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://nptel.ac.in/courses/127101002": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://www.nptel.ac.in/courses/109106095": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://nptel.ac.in/courses/127105237?tab=lessons": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://nptel.ac.in/courses?discipline=101%2C127": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://unccelearn.org/course/view.php?id=20&page=overview": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://unccelearn.org/course/view.php?id=127&lang=en&page=overview": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.edx.org/learn/healthcare/harvard-university-strengthening-community-health-worker-programs": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.edx.org/learn/healthcare/harvard-university-strengthening-community-health-worker-programs"
+    },
+    "https://www.edx.org/learn/healthcare/harvard-university-improving-global-health-focusing-on-quality-and-safety": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.edx.org/learn/healthcare/harvard-university-improving-global-health-focusing-on-quality-and-safety"
+    },
+    "https://www.edx.org/learn/public-health/sdg-academy-global-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.edx.org/learn/public-health/sdg-academy-global-public-health"
+    },
+    "https://www.edx.org/learn/public-health/george-washington-university-pathways-to-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.edx.org/learn/public-health/george-washington-university-pathways-to-public-health"
+    },
+    "https://ocreco.od.nih.gov/courses/ippcr.html": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://ocreco.od.nih.gov/courses/ippcr.html",
+      "registration_url": "https://ocreco.od.nih.gov/courses/Registration.html"
+    },
+    "https://ocreco.od.nih.gov/courses/eracr.html": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://ocreco.od.nih.gov/courses/eracr.html",
+      "registration_url": "https://ocreco.od.nih.gov/courses/Registration.html"
+    },
+    "https://ocreco.od.nih.gov/courses/principles-clinical-pharmacology": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://ocreco.od.nih.gov/courses/principles-clinical-pharmacology",
+      "registration_url": "https://ocreco.od.nih.gov/courses/Registration.html"
+    },
+    "https://www.futurelearn.com/courses/strengthening-global-health-systems-policy-and-practice": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.futurelearn.com/courses/post-traumatic-stress-disorder-ptsd-in-the-global-context": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.futurelearn.com/subjects/healthcare-medicine-courses/public-health-courses": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://www.cdc.gov/training-publichealth101/php/training/introduction-to-epidemiology.html": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.cdc.gov/training-publichealth101/php/training/introduction-to-epidemiology.html"
+    },
+    "https://www.cdc.gov/training-publichealth101/php/training/introduction-to-public-health-laboratories.html": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.cdc.gov/training-publichealth101/php/training/introduction-to-public-health-laboratories.html"
+    },
+    "https://www.cdc.gov/training-publichealth101/php/training/introduction-to-public-health-surveillance.html": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.cdc.gov/training-publichealth101/php/training/introduction-to-public-health-surveillance.html"
+    },
+    "https://www.cdc.gov/cdc-train/": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://www.cdc.gov/cdc-train/",
+      "fallback_url": "https://www.cdc.gov/training-publichealth101/php/training/index.html"
+    },
+    "https://www.cdc.gov/training-publichealth101/php/training/index.html": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.cdc.gov/training-publichealth101/php/training/index.html"
+    },
+    "https://sdgacademy.org/course/sustainable-healthcare/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://sdgacademy.org/course/sustainable-healthcare/"
+    },
+    "https://elearningforpublichealth.com/course/pgdphcm-cho": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearningforpublichealth.com/course/pgdphcm-cho"
+    },
+    "https://elearningforpublichealth.com/course/basic-course-on-tobacco-control": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearningforpublichealth.com/course/basic-course-on-tobacco-control"
+    },
+    "https://elearningforpublichealth.com/course/advanced-course-on-tobacco-control": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearningforpublichealth.com/course/advanced-course-on-tobacco-control"
+    },
+    "https://elearningforpublichealth.com/courses": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearningforpublichealth.com/courses"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/imb27_mg119": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/imb27_mg119"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic22_ge22": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic22_ge22"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic25_ge13": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic25_ge13"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic22_ge25": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic22_ge25"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/imb26_mg284": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/imb26_mg284"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic24_ge39": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/aic24_ge39"
+    },
+    "https://onlinecourses.swayam2.ac.in/e-learning/preview/ini26_ma11": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://onlinecourses.swayam2.ac.in/e-learning/preview/ini26_ma11"
+    },
+    "https://www.lshtm.ac.uk/study/courses/short-courses/epidemiology-statistics": {
+      "status": "unverified",
+      "reason": "HTTP 403; automated check could not confirm access",
+      "http": 403
+    },
+    "https://www.lshtm.ac.uk/research/centres/global-health-economics-centre/short-and-open-access-courses": {
+      "status": "unverified",
+      "reason": "HTTP 403; automated check could not confirm access",
+      "http": 403
+    },
+    "https://www.lshtm.ac.uk/study/courses/short-courses": {
+      "status": "unverified",
+      "reason": "HTTP 403; automated check could not confirm access",
+      "http": 403
+    },
+    "https://agora.unicef.org/course/info.php?id=6730": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://agora.unicef.org/course/info.php?id=6730",
+      "registration_url": "https://agora.unicef.org/login/signup.php"
+    },
+    "https://agora.unicef.org/course/info.php?id=28665": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://agora.unicef.org/course/info.php?id=28665",
+      "registration_url": "https://agora.unicef.org/login/signup.php"
+    },
+    "https://agora.unicef.org/course/info.php?id=28671": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://agora.unicef.org/course/info.php?id=28671",
+      "registration_url": "https://agora.unicef.org/login/signup.php"
+    },
+    "https://agora.unicef.org/course/info.php?id=12536": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://agora.unicef.org/course/info.php?id=12536",
+      "registration_url": "https://agora.unicef.org/login/signup.php"
+    },
+    "https://agora.unicef.org/course/info.php?id=23947": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://agora.unicef.org/course/info.php?id=23947",
+      "registration_url": "https://agora.unicef.org/login/signup.php"
+    },
+    "https://agora.unicef.org/course/info.php?id=7": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://agora.unicef.org/course/info.php?id=7",
+      "registration_url": "https://agora.unicef.org/login/signup.php"
+    },
+    "https://www.cochrane.org/products-and-services/cochrane-interactive-learning": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.cochrane.org/products-and-services/cochrane-interactive-learning"
+    },
+    "https://forms.edgh.washington.edu/courses/economic-evaluation-global-health": {
+      "status": "unverified",
+      "reason": "Connection failed or timed out; availability not confirmed"
+    },
+    "https://forms.edgh.washington.edu/courses/leadership-management-health": {
+      "status": "unverified",
+      "reason": "Connection failed or timed out; availability not confirmed"
+    },
+    "https://forms.edgh.washington.edu/courses/monitoring-evaluation-global-health": {
+      "status": "unverified",
+      "reason": "Connection failed or timed out; availability not confirmed"
+    },
+    "https://forms.edgh.washington.edu/courses/fundamentals-global-health-research": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://forms.edgh.washington.edu/courses/fundamentals-implementation-science": {
+      "status": "unverified",
+      "reason": "Repeated provider access failures; course check deferred"
+    },
+    "https://www.ifrc.org/health-and-care-training-platform": {
+      "status": "unverified",
+      "reason": "HTTP 403; automated check could not confirm access",
+      "http": 403
+    },
+    "https://www.disasterready.org/humanitarian-health-training": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.disasterready.org/humanitarian-health-training"
+    },
+    "https://clf.publichealth.jhu.edu/education/free-online-courses": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://clf.publichealth.jhu.edu/education/free-online-courses"
+    },
+    "https://www.ignou.ac.in/schools/programme/CFNOL": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.ignou.ac.in/schools/programme/CFNOL"
+    },
+    "https://www.ignou.ac.in/schools/programme/DNHEOL": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.ignou.ac.in/schools/programme/DNHEOL"
+    },
+    "https://nextgenu.org/free-masters-of-public-health-mph-curriculum/": {
+      "status": "unverified",
+      "reason": "Automated verification not permitted or robots rules unavailable"
+    },
+    "https://get.disasterready.org/wash/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://get.disasterready.org/wash/"
+    },
+    "https://www.who.int/data/inequality-monitor/training": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.who.int/data/inequality-monitor/training"
+    },
+    "https://www.who.int/initiatives/the-global-vaccine-safety-initiative/technical-support-and-trainings": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.who.int/initiatives/the-global-vaccine-safety-initiative/technical-support-and-trainings"
+    },
+    "https://www.who.int/about/who-academy": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.who.int/about/who-academy"
+    },
+    "https://healtheconomics.pgisph.in/Advance_course_HTA": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://healtheconomics.pgisph.in/Advance_course_HTA",
+      "registration_url": "https://healtheconomics.pgisph.in/Registration"
+    },
+    "https://healtheconomics.pgisph.in/AppliedHealth-Economics-and-Health-Systems": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://healtheconomics.pgisph.in/AppliedHealth-Economics-and-Health-Systems",
+      "registration_url": "https://healtheconomics.pgisph.in/Registration"
+    },
+    "https://healtheconomics.pgisph.in/Basic_health_economics": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://healtheconomics.pgisph.in/Basic_health_economics",
+      "registration_url": "https://healtheconomics.pgisph.in/Registration"
+    },
+    "https://healtheconomics.pgisph.in/Course": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://healtheconomics.pgisph.in/Course"
+    },
+    "https://kayaconnect.org/enrol/index.php?id=4280": {
+      "status": "signin",
+      "reason": "Provider sign-in page reachable; course availability after login not checked",
+      "http": 200,
+      "final_url": "https://kayaconnect.org/login/index.php"
+    },
+    "https://kayaconnect.org/enrol/index.php?id=3387": {
+      "status": "signin",
+      "reason": "Provider sign-in page reachable; course availability after login not checked",
+      "http": 200,
+      "final_url": "https://kayaconnect.org/login/index.php"
+    },
+    "https://kayaconnect.org/course/info.php?id=3679": {
+      "status": "signin",
+      "reason": "Provider sign-in page reachable; course availability after login not checked",
+      "http": 200,
+      "final_url": "https://kayaconnect.org/login/index.php"
+    },
+    "https://kayaconnect.org/course/info.php?id=2152&lang=en": {
+      "status": "signin",
+      "reason": "Provider sign-in page reachable; course availability after login not checked",
+      "http": 200,
+      "final_url": "https://kayaconnect.org/login/index.php"
+    },
+    "https://www.nie.gov.in/pages/basic-course-in-biomedical-research": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.nie.gov.in/pages/basic-course-in-biomedical-research"
+    },
+    "https://nie.gov.in/pages/online-course": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://nie.gov.in/pages/online-course"
+    },
+    "https://publichealth.jhu.edu/international-injury-research-unit/education/online-courses": {
+      "status": "unverified",
+      "reason": "HTTP 403; automated check could not confirm access",
+      "http": 403
+    },
+    "https://www.paho.org/en/topics/immunization/immunization-toolkit/immunization-toolkit-training": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.paho.org/en/topics/immunization/immunization-toolkit/immunization-toolkit-training"
+    },
+    "https://researcheracademy.elsevier.com/publication-process/fundamentals-publishing": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://researcheracademy.elsevier.com/publication-process/fundamentals-publishing"
+    },
+    "https://researcheracademy.elsevier.com/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://researcheracademy.elsevier.com/"
+    },
+    "https://swayam.gov.in/?lang=en": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://swayam.gov.in/?lang=en"
+    },
+    "https://www.publichealthontario.ca/en/Education-and-Events/Online-Learning/IPAC-Courses": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.publichealthontario.ca/en/Education-and-Events/Online-Learning/IPAC-Courses"
+    },
+    "https://www.ocw.mit.edu/courses/hst-936x-global-health-informatics-to-improve-quality-of-care-spring-2020/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.ocw.mit.edu/courses/hst-936x-global-health-informatics-to-improve-quality-of-care-spring-2020/"
+    },
+    "https://ocw.mit.edu/courses/11-s941-healthy-cities-assessing-health-impacts-of-policies-and-plans-spring-2016/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://ocw.mit.edu/courses/11-s941-healthy-cities-assessing-health-impacts-of-policies-and-plans-spring-2016/"
+    },
+    "https://www.openwho.org/": {
+      "status": "unverified",
+      "reason": "Page content was empty or requires browser rendering",
+      "http": 200,
+      "final_url": "https://www.openwho.org/"
+    },
+    "https://www.ecdc.europa.eu/en/resources/training-activities/trainings-open-all-learning-portal": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.ecdc.europa.eu/en/resources/training-activities/trainings-open-all-learning-portal"
+    },
+    "https://www.ecdc.europa.eu/en/publications-data/online-tutorial-epidemic-intelligence": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.ecdc.europa.eu/en/publications-data/online-tutorial-epidemic-intelligence"
+    },
+    "https://training.nimhans.ac.in/Training/index.jsp": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://training.nimhans.ac.in/Training/index.jsp"
+    },
+    "https://www.icmr.gov.in/courses-trainings": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.icmr.gov.in/courses-trainings"
+    },
+    "https://moodle.emro.who.int/course/index.php": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://moodle.emro.who.int/course/index.php"
+    },
+    "https://elearning.fao.org/course/view.php?id=307&lang=en": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearning.fao.org/course/view.php?id=307&lang=en"
+    },
+    "https://elearning.fao.org/course/view.php?id=194&lang=en": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearning.fao.org/course/view.php?id=194&lang=en"
+    },
+    "https://elearning.fao.org/course/view.php?id=1295&lang=en": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://elearning.fao.org/course/view.php?id=1295&lang=en"
+    },
+    "https://cdl.phfi.org/portal/node/111": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/node/111"
+    },
+    "https://cdl.phfi.org/portal/epost-graduate-program-health-economics-health-care-financing-and-policy": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/epost-graduate-program-health-economics-health-care-financing-and-policy"
+    },
+    "https://cdl.phfi.org/portal/node/107": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/node/107"
+    },
+    "https://cdl.phfi.org/portal/epost-graduate-program-health-promotion": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/epost-graduate-program-health-promotion"
+    },
+    "https://cdl.phfi.org/portal/ecourse-monitoring-and-evaluation-health-programs": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/ecourse-monitoring-and-evaluation-health-programs"
+    },
+    "https://cdl.phfi.org/portal/ecourse-one-health-approach-pandemic-preparedness-ohapp": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/ecourse-one-health-approach-pandemic-preparedness-ohapp"
+    },
+    "https://cdl.phfi.org/portal/node/357": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/node/357"
+    },
+    "https://cdl.phfi.org/portal/node/112": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/node/112"
+    },
+    "https://cdl.phfi.org/portal/node/102": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://cdl.phfi.org/portal/node/102"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/introduction-data-management-clinical-research-studies/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/introduction-data-management-clinical-research-studies/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/data-sharing-v2/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/data-sharing-v2/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/children-clinical-research/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/children-clinical-research/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/data-safety-and-monitoring-boards-clinical-trials/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/data-safety-and-monitoring-boards-clinical-trials/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/ethics-and-best-practices-sharing-individual-level-data-clinical-and-public-health-research/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/ethics-and-best-practices-sharing-individual-level-data-clinical-and-public-health-research/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/research-ethics-epidemics-pandemics-and-disaster-situations/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/research-ethics-epidemics-pandemics-and-disaster-situations/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/ethics-review-social-research-health-related-topics/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/ethics-review-social-research-health-related-topics/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/good-clinical-laboratory-practice-course/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/good-clinical-laboratory-practice-course/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/how-conduct-gcp-inspections-audits-clinical-investigator-site/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/how-conduct-gcp-inspections-audits-clinical-investigator-site/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/ich-gcp-r3/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/ich-gcp-r3/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/introduction-collecting-and-reporting-adverse-events/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/introduction-collecting-and-reporting-adverse-events/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/introduction-informed-consent/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/introduction-informed-consent/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/introduction-reviewing-genomic-research/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/introduction-reviewing-genomic-research/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/research-ethics-online-training-v2/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/research-ethics-online-training-v2/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/research-global-health-emergencies-ethical-issues/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/research-global-health-emergencies-ethical-issues/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/geographical-access-healthcare-short-course/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/geographical-access-healthcare-short-course/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/data-sample-governance/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/data-sample-governance/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/introduction-clinical-research/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/introduction-clinical-research/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/study-protocol/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/study-protocol/"
+    },
+    "https://globalhealthtrainingcentre.tghn.org/elearning/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://globalhealthtrainingcentre.tghn.org/elearning/"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=241": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=241",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=368": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=368",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=351": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=351",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=413": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=413",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=474": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=474",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=307": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=307",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=272": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=272",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=234": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=234",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=248": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=248",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=292": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=292",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=213": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=213",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=290": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=290",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=452": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=452",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=291": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=291",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=451": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=451",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=370": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=370",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=359": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=359",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=456": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=456",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=264": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=264",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=410": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=410",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=411": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=411",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=126": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=126",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=308": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=308",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://courses.nextgenu.org/course/view.php?id=275": {
+      "status": "registration",
+      "reason": "Course and official provider registration/account form responded; intake and eligibility still need confirmation",
+      "http": 200,
+      "final_url": "https://courses.nextgenu.org/course/view.php?id=275",
+      "registration_url": "https://courses.nextgenu.org/login/signup.php"
+    },
+    "https://www.coursera.org/learn/clinical-data-management": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/clinical-data-management"
+    },
+    "https://www.coursera.org/learn/hypothesis-testing-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/hypothesis-testing-public-health"
+    },
+    "https://www.coursera.org/learn/introduction-statistics-data-analysis-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/introduction-statistics-data-analysis-public-health"
+    },
+    "https://www.coursera.org/learn/logistic-regression-r-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/logistic-regression-r-public-health"
+    },
+    "https://www.coursera.org/learn/survival-analysis-r-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/survival-analysis-r-public-health"
+    },
+    "https://www.coursera.org/learn/clinical-trials": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/clinical-trials"
+    },
+    "https://www.coursera.org/learn/health-for-all": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/health-for-all"
+    },
+    "https://www.coursera.org/learn/evaluation-of-digital-health-interventions": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/evaluation-of-digital-health-interventions"
+    },
+    "https://www.coursera.org/learn/geoinformatics-public-health-innovation": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/geoinformatics-public-health-innovation"
+    },
+    "https://www.coursera.org/learn/introduction-to-digital-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/introduction-to-digital-health"
+    },
+    "https://www.coursera.org/learn/climate-change-sustainability-and-global-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/climate-change-sustainability-and-global-public-health"
+    },
+    "https://www.coursera.org/learn/environmental-health-the-foundation-of-global-public-health/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/environmental-health-the-foundation-of-global-public-health/"
+    },
+    "https://www.coursera.org/learn/epidemiology/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/epidemiology/"
+    },
+    "https://www.coursera.org/learn/data-public-health": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/data-public-health"
+    },
+    "https://www.coursera.org/learn/study-designs-epidemiology": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/study-designs-epidemiology"
+    },
+    "https://www.coursera.org/learn/validity-bias-epidemiology": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/validity-bias-epidemiology"
+    },
+    "https://www.coursera.org/learn/systematic-review/": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/systematic-review/"
+    },
+    "https://www.coursera.org/learn/sciwrite": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/sciwrite"
+    },
+    "https://www.coursera.org/learn/global-health-policy": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/global-health-policy"
+    },
+    "https://www.coursera.org/learn/what-to-finance-in-health-and-at-what-price": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/what-to-finance-in-health-and-at-what-price"
+    },
+    "https://www.coursera.org/learn/womens-health-human-rights": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/womens-health-human-rights"
+    },
+    "https://www.coursera.org/learn/qualitative-methods": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://www.coursera.org/learn/qualitative-methods"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=52": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=52",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=267": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=267",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=885": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=885",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=68": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=68",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=206": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=206",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=502": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=502",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=77": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=77",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=197": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=197",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=208": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=208",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=201": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=201",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=880": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=880",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=38": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=38",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=236": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=236",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=939": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=939",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=867": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=867",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=47": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=47",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=42": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=42",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=194": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=194",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=234": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=234",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=238": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=238",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=235": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=235",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=232": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=232",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=231": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=231",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=878": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=878",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=61": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=61",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=64": {
+      "status": "registration",
+      "reason": "Course page and provider registration/entry page responded; intake and eligibility still require confirmation",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=64",
+      "registration_url": "https://lmis.nihfw.ac.in/local/nihfwlogin/signup.php"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?categoryid=52&class=nmcn": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=52&class=nmcn"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?categoryid=9&class=public": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=9&class=public"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?categoryid=22&class=public": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=22&class=public"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?categoryid=110&class=public": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=110&class=public"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?categoryid=17&class=public": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=17&class=public"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?categoryid=11&class=public": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=11&class=public"
+    },
+    "https://lmis.nihfw.ac.in/course/index.php?class=public&restrict=0": {
+      "status": "unverified",
+      "reason": "Connection failed or timed out; availability not confirmed",
+      "fallback_url": "https://lmis.nihfw.ac.in/course/index.php?categoryid=52&class=nmcn"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=1088": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=1088"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=934": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=934"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=936": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=936"
+    },
+    "https://lmis.nihfw.ac.in/local/course/view.php?id=972": {
+      "status": "reachable",
+      "reason": "Public page loaded; registration and eligibility are not guaranteed",
+      "http": 200,
+      "final_url": "https://lmis.nihfw.ac.in/local/course/view.php?id=972"
+    }
+  }
+}
