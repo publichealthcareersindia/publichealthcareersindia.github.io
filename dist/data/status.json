@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-02T18:38:17.339537+05:30",
+  "last_run": "2027-01-02T21:57:56.976139+05:30",
   "results": [
     {
       "source": "NHSRC",
@@ -1819,8 +1819,10 @@
     },
     {
       "source": "IIT Goa – Project positions",
-      "status": "skipped",
-      "reason": "<urlopen error timed out>"
+      "status": "scanned",
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected",
+      "expired_table_links": []
     },
     {
       "source": "IIT Indore – Project positions",
@@ -2273,16 +2275,16 @@
       "reason": "robots.txt unavailable (URLError); access not attempted"
     }
   ],
-  "note": "57/100 configured sources scanned; 43 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 80; published 4 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
+  "note": "58/100 configured sources scanned; 42 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 80; published 4 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
   "verification": {
     "detail_checks": 80,
-    "detail_failures": 2,
+    "detail_failures": 0,
     "auto_jobs": 3,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 80,
     "eligible_candidates": 464,
-    "deferred_candidates": 401,
+    "deferred_candidates": 391,
     "outcomes": [
       {
         "source": "ICMR",
@@ -2412,357 +2414,357 @@
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "2172757ab38d5d58e9c9",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/09/Recruitment-Advertisement-INHIBIT-Study-and-Application-Form-1st-September-2026.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "2697aa2bad0d5e679536",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/advertisement_for_recruitment_in_the_post_of_project_trchnical_support_ii_27022025053506437.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "2697aa2bad0d5e679536",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/project_interview_03042025051046549.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "30769b0810558f04e8f7",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-technical-staff-i-isthmus",
+        "id": "4cb068fa9a004ebd1369",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/Advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-in-the-department-of-Dentistry-at-AIIMS-Mangalagiri-June-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "9e149fa939831daf9271",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Closing-date-notice_Faculty-Advt-2026-1.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "c406466220cf055d8ae2",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/revised_advertisement_for_manpower_dr_archana_malick_07052025053048793.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "c406466220cf055d8ae2",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/publication_of_eligible_and_ineligible_candidates_list__17072025124836533.pdf",
+        "id": "4cb068fa9a004ebd1369",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/Senior-Residents-Senior-Demonstrators-Annexure-II-II.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "c1a8bbddc4fa7774c56d",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-supervisor-project-nurse-iii-isthmus",
+        "id": "8c5b75090aa2b9196f41",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteer-rrh",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "a1f76af9e679525c1062",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Postponement-notice_Dentistry.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "eb55835ae66cf997f327",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/deputation_phase_xiii_advt_30062025015426295.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "eb55835ae66cf997f327",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/notice_of_extension_of_non_faculty_rect_on_deputation_phasexiii_02092025051102559.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "eb55835ae66cf997f327",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/eligible_ineligible_list_of_deputation_posts_01012026073636942.pdf",
+        "id": "3b90571f412cdaa83cd1",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/Addendum-to-Advertisement-for-recruitment-ofTutors.-Demonstrators-on-contractual-basis-April-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "164b4a38210b97f3c64a",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-nurse-ii-isthmus",
+        "id": "6c010832f713d1250590",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteer-icssr-assam",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "43433555d358f4350f67",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Advertisement-for-Research-Scientist-B-Medical-Multitasking-Staff-recruitment-Reg.pdf",
+        "id": "92e20a491e2e46fdac3c",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/05/Addendum-to-Advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-at-AIIMS-Mangalagiri-April-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "11f4b96237616f2b6103",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/re_advertisement_project_technician_13082025060720955.pdf",
+        "source": "IIPH Shillong",
+        "id": "d48374e7067d43c4fd1d",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteer-icssr-nagaland",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "f1406d0c75d154b83003",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/05/DV-Notice-2-for-various-Group-B-C-posts-CRE-4.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "ef2df30c34ff3117d3f5",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-data-security-admin-cmam",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "6ce2abec9ca354cd06b8",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/04/AIIMS-MG-Advt.-Tutors.-Demonstrators-on-contractual-basis-April-2026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "11c3a74675fdc3353421",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteers-rrh",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "7f681ac10d545c7439df",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/04/Advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-at-AIIMS-Mangalagiri-April-2026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "ab6827df4d4057da9ffa",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-admin-assistant",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "41b1cc9c09c3884613af",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/04/Withdrawal-Notice-1.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "70893b17b67eac3afbc1",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-staff-pharmacist-gdp",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "c8c31ae6f214a5f709c3",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/04/Interview-Schedule-for-Law-Officer-Sanitary-Inspector-on-contractual-basis.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "6f1695774ed880d5abbc",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-project-coordinator-cmam",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "1fafa9ecd2db5a858e9a",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/03/DV-Notice-Contractual-Consultant-and-Deputation.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "018d7e53eca343853b4b",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-data-manager",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "d89302bf680fb705adbe",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/03/DV-Notice-for-various-Group-B-C-posts-CRE-4.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "9ebfa23d992be3ba5a26",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-associatecmam-2",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "54773fbfe6759fa4df93",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/03/Advt-for-BHISHM-Cube-Aarogya-Maitri-Project-Staff-Recruitment.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "3f2b59f77048cb826fe6",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-associatecmam",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "06e5067265ea3632bdfd",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/03/CV-format-2.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "06e5067265ea3632bdfd",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/03/ICMR-Tobacco-Recruitment-of-Project-Technical-Support-I.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "d6be1a99b498e0dffd7c",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-coordinator-cmam",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "8e30d24b773446925948",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/02/Advertisement-for-Project-staff-Pahle-India.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "f35842fb643e7fc02ea7",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-project-coordinator-faculty-project",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "c0a321fde70111224a75",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/02/Interview-Feb-21st-CSR_compressed.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "6126e6e01cddca0dc864",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-assistant-faculty-project",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "6bf10a1e7a26b6173235",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/02/Notice-Closing-Date-for-Recruitment-of-Senior-Accounts-Officer-Non-faculty-Group-A-post-on-Deputation-Basis-at-AIIMS-Mangalagiri.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "dac268b3eb5961bf4ce6",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-assistant-zvbd",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "08cf9bed46259f027bb5",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/01/CRE-2025-DV-NOTICE-2.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "72fdbcd359290f5b96a3",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-learning-design-consultant",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "213e71a19117e9c726e4",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/01/Advertisement-for-Recruitment-of-Non-Faculty-Group-A-Post-on-Deputation-basis-at-AIIMS-Mangalagiri_SAO.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "213e71a19117e9c726e4",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/02/Notice-Closing-Date-for-Recruitment-of-Senior-Accounts-Officer-Non-faculty-Group-A-post-on-Deputation-Basis-at-AIIMS-Mangalagiri-1.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "b25f6db485be0264c5c6",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-assistant-zvbd-05-05-2025-last-date-for-applications-extended-to-11-05-2025",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "f06153c188418b69f691",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/01/RECRUITMENT-Notification-AHA-1.docx-4.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "06835c846c414df8820f",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-training-coordinator",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "879ec275f5eab6cb7793",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/01/Syllabus_Medical-Officer-AYUSH_AIIMS-MG.pdf",
         "result": "title not matched in notice"
       },
       {
         "source": "IIPH Shillong",
-        "id": "38b3a0f723b1d915122f",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-site-data-manager-project-research-scientist-ii-non-medical-isthmus",
+        "id": "36ae608140c32f8d713d",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-academics-coordinator",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "592ec51706c042a64781",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Schedule-for-Screening-Written-Test-and-Interview-for-recruitment-of-Faculty-Posts-Group-‘A-in-the-Department-of-Dentistry-AIIMS-Mangalagiri-1.pdf",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "f51ceb41d74040aff6a5",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/advt_bhishm_updated_1_24032026124608061.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "f51ceb41d74040aff6a5",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/notification_bhism_cube_screening_24032026125304889.pdf",
+        "id": "42226b5a9548a37e3882",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/01/Recruitment-Notification-2.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "0845bceb943cff0585fb",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-site-supervisor-project-research-scientist-i-medical-non-medical-isthmus",
+        "id": "9ef7e0c2206c027a0aa3",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-assistant-zvbd-2",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "da7151f194e26e967fe5",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/ADVERTISEMENT-FOR-RECRUITMENT-TO-THE-POSTS-OF-FACULTY-GROUP-A-ON-DIRECT-RECRUITMENT-DEPUTATION-BASIS-IN-VARIOUS-DEPARTMENTS-OF-AIIMS-MANGALAGIRI-1.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "da7151f194e26e967fe5",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Closing-date-notice_Faculty-Advt-2026.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "6b59a72a99e7d3020237",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/advertisements_3_06112026105608372.pdf",
-        "result": "title not matched in notice"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "6b59a72a99e7d3020237",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/eligibility_list_7122026_07122026055554621.pdf",
-        "result": "title not matched in notice"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "56904891bc95266e8bd8",
-        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-associate-cmam",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "2b5fafee0d18e24df9bb",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Advertisement-for-Engagement-of-Non-Faculty-Posts-on-Contractual-Basis-at-AIIMS-Mangalagiri-2026.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "2b5fafee0d18e24df9bb",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Closing-date-notice_Contractual-posts.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "6aa80424180a652bc538",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/deputation_phase_15_final_advt_18112026031653423.pdf",
+        "id": "ebb937d78cfe5e591c10",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/12/CRE-2025-DV-NOTICE.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "b0e4744f724447209751",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-human-resources-executive",
+        "id": "9e95489c9b7e7a43c654",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-research-associate-cmam-wgh",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "ee2218b8a58704eaffd0",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Advertisement-for-recruitment-of-Various-Non-Faculty-Group-A-Posts-at-AIIMS-Mangalagiri.pdf",
-        "result": "multiple roles in official notice"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "ee2218b8a58704eaffd0",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Closing-date-notice_Non-Faculty-Group-A-Posts.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "bc06ec222b6fb9182003",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/guard_recruitment_02122026102933975.pdf",
+        "id": "897c8c0b9667e5997ca5",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/12/AIIMS-MG-Advt.-Tutors.-Demonstrators-on-contractual-basis-Jan-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "0f55d81a295c96e99849",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-finance-assistant",
+        "id": "28e47639ea38eb4bf322",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-coordinator-cmam-wgh",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "097329d0cba4c1f3bb8c",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Addendum-to-advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-at-AIIMS-Mangalagiri-Jul-2026.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "1caa85b75c308d0cd59c",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/office_order165_13_04122026094428045.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "1caa85b75c308d0cd59c",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/notice_15122026010050808.pdf",
+        "id": "98a951b8354c261f1cac",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/12/Advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-at-AIIMS-Mangalagiri-December-2025-1.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "01248271fbb6bfa193b5",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteer",
+        "id": "94d3a524533426864fe3",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-investigator-ieg-wgh",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "51902da54555f53e86d6",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Advertisement-for-recruitment-of-Non-Faculty-Group-C-Posts-at-AIIMS-Mangalagiri-1.pdf",
-        "result": "multiple roles in official notice"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "51902da54555f53e86d6",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/08/Closing-date-notice_Nuclear-Medicine-Technologist.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "e1ff55924f7a8597f0e4",
-        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/jr_updated_notice_18122026022742740.pdf",
+        "id": "8e450cbb497ffa5c8a69",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/12/Web-Notice-02.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "045da9b8d07924e14956",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-project-research-scientist-iii-medical",
+        "id": "5431e74ae9d87d33da36",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-investigator-ieg",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "8f050badcc68c2720da1",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/07/Advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-at-AIIMS-Mangalagiri-July-2026.pdf",
+        "id": "660efe47e4146e14200e",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/11/Closing-date-notice_Dental-CON.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "596de19f77ff3e6468b9",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-officer-rrh",
+        "id": "59772ad5d56487d64caf",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-project-technical-support-ii-vbd-cere",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "fa851a6871d2ba7a974a",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/07/Recruitment-Notification-for-ICMR-funded-PRaCTISe-HR-Clinical-Trial-Project-on-Tuberculosis.pdf",
+        "id": "55dec261a900f25adea4",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/11/Closing-Notice-for-Contractual-Posts.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "f6b9b89dc8b4227b2137",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-admin-assistant-2",
+        "id": "540737ec863d57c9b7fd",
+        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-senior-health-economist",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "3ac371bcfdac8fa6d4d6",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/07/Advertisement-for-walk-in-recruitment-of-project-staff-July-2026-.pdf",
+        "id": "539e0177583bf6dac94f",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/11/CONTRACUAL-NOTIFICATION-CORRIGENDUM.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "a1523b5ac2eb390778e1",
-        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-laboratory-assistant-project-technical-support-gdp-finer",
-        "result": "title not specific or relevant"
+        "id": "f336b0be234a3c0054b4",
+        "url": "https://iiphs.ac.in/recruitment-for-field-research-associate-community-based-management-of-acute-malnutrition",
+        "result": "missing or ambiguous closing date"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "fa8c5d582fa4778c559a",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/Advertisement-for-Recruitment-of-Various-Non-Faculty-Group-A-B-Posts-on-Deputation-basis-at-AIIMS-Mangalagiri-2.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "fa8c5d582fa4778c559a",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/07/Closing-Date-Notice-for-Recruitment-of-Non-faculty-Group-A-B-posts-on-Deputation-Basis-at-AIIMS-Mangalagiri.pdf",
+        "id": "6b50d2ee563787fa26f9",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2025/10/Extension-Notice-3-Closing-Date-for-Recruitment-of-various-Non-faculty-Group-A-B-posts-on-Deputation-Basis-at-AIIMS-Mangalagiri.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "a99ed8a569980fc9475a",
-        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-laboratory-associate-project-scientist-b-non-medical-gdp-finer",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "58f2f52ecba60d3295fd",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/CSR-Palliative-Interview-Adv.-25.6.26.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "80dd3618f5320f4d5497",
-        "url": "https://iiphs.ac.in/recruitment-for-the-position-of-field-investigator-icssr",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "78fc2025a331c24a7e77",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/1781360803517-426450330.pdf",
-        "result": "multiple roles in official notice"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "b48de1ef8feff4c4c9b7",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-zvbd-2",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "2d8658782efe90412596",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/Advertisement-draft-for-Research-Scientist-Medical-and-Laboratory-Technician-recruitment.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "2d8658782efe90412596",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/Annexure-I-CV.docx",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "23fe7e17111f6ceeab36",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteer-icssr",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "cb906889fc4994e04efc",
-        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/06/EWS-notice-1.pdf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "5543f051c37e5d97d95d",
-        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-volunteer-cmam",
-        "result": "title not specific or relevant"
+        "id": "f20b1e90c34b5eb182df",
+        "url": "https://iiphs.ac.in/recruitment-for-field-coordinator-community-based-management-of-acute-malnutrition",
+        "result": "missing or ambiguous closing date"
       }
     ],
     "published_auto_jobs": 4,
