@@ -84,13 +84,17 @@
     "name": "AIIMS Rishikesh – Project jobs",
     "sector": "Government",
     "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=6279",
-    "scan": true
+    "scan": true,
+    "notice_wide": true,
+    "state": "Uttarakhand"
   },
   {
     "name": "AIIMS Rishikesh – Recruitment",
     "sector": "Government",
     "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=2809",
-    "scan": true
+    "scan": true,
+    "notice_wide": true,
+    "state": "Uttarakhand"
   },
   {
     "name": "SCTIMST Thiruvananthapuram – Active notifications",
@@ -114,7 +118,8 @@
     "name": "AIIMS New Delhi – Recruitment",
     "sector": "Government",
     "url": "https://aiims.edu/index.php?Itemid=2775&id=2034&lang=hi&option=com_content&view=article",
-    "scan": true
+    "scan": true,
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Official homepage",
@@ -128,49 +133,56 @@
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/research-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Faculty – Direct",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fac-d-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Faculty – Contract",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fac-c-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Faculty – Deputation",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fac-dep-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Fellowship",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/fellowship-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Non-faculty recruitment",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/non-fac-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – Deputation",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/deputation-rec.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "NCDC Vacancies",
@@ -458,7 +470,8 @@
     "url": "https://aiimsbhubaneswar.nic.in/category_recrutimentnotice/research-project-recruitment/",
     "scan": true,
     "region": "India",
-    "state": "Odisha"
+    "state": "Odisha",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Patna – Advertisements",
@@ -466,7 +479,8 @@
     "url": "https://www.aiimspatna.edu.in/advertisement",
     "scan": true,
     "region": "India",
-    "state": "Bihar"
+    "state": "Bihar",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Nagpur – Recruitment",
@@ -474,7 +488,8 @@
     "url": "https://aiimsnagpur.edu.in/recruitment",
     "scan": true,
     "region": "India",
-    "state": "Maharashtra"
+    "state": "Maharashtra",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Bathinda – Recruitment",
@@ -482,7 +497,8 @@
     "url": "https://www.aiimsbathinda.edu.in/Recruitment_Types.aspx",
     "scan": true,
     "region": "India",
-    "state": "Punjab"
+    "state": "Punjab",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Kalyani – Recruitment",
@@ -490,15 +506,17 @@
     "url": "https://www.aiimskalyani.edu.in/recruitment/",
     "scan": true,
     "region": "India",
-    "state": "West Bengal"
+    "state": "West Bengal",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Gorakhpur – Current notices",
     "sector": "Government",
     "url": "https://aiimsgorakhpur.edu.in/current-notices/",
-    "scan": false,
+    "scan": true,
     "region": "India",
-    "state": "Uttar Pradesh"
+    "state": "Uttar Pradesh",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Mangalagiri – Vacancies",
@@ -506,15 +524,17 @@
     "url": "https://www.aiimsmangalagiri.edu.in/vacancies/",
     "scan": true,
     "region": "India",
-    "state": "Andhra Pradesh"
+    "state": "Andhra Pradesh",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jammu – Open positions",
     "sector": "Government",
     "url": "https://www.aiimsjammu.edu.in/open-positions/",
-    "scan": false,
+    "scan": true,
     "region": "India",
-    "state": "Jammu and Kashmir"
+    "state": "Jammu and Kashmir",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Guwahati – Recruitment",
@@ -522,7 +542,8 @@
     "url": "https://aiimsguwahati.ac.in/page/recruitment",
     "scan": true,
     "region": "India",
-    "state": "Assam"
+    "state": "Assam",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Bilaspur – Recruitment",
@@ -530,23 +551,26 @@
     "url": "https://www.aiimsbilaspur.edu.in/recruitment",
     "scan": true,
     "region": "India",
-    "state": "Himachal Pradesh"
+    "state": "Himachal Pradesh",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Rajkot – Recruitment",
     "sector": "Government",
     "url": "https://recruite.aiimsrajkot.edu.in/jobs",
-    "scan": false,
+    "scan": true,
     "region": "India",
-    "state": "Gujarat"
+    "state": "Gujarat",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Bibinagar",
     "sector": "Government",
     "url": "https://aiimsbibinagar.edu.in/",
-    "scan": false,
+    "scan": true,
     "region": "India",
-    "state": "Telangana"
+    "state": "Telangana",
+    "notice_wide": true
   },
   {
     "name": "NEIGRIHMS Shillong – Recruitment notices",
@@ -791,14 +815,16 @@
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/phd-course.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "AIIMS Jodhpur – School of Public Health notices",
     "sector": "Government",
     "url": "https://aiimsjodhpur.edu.in/sph.php",
     "scan": true,
-    "state": "Rajasthan"
+    "state": "Rajasthan",
+    "notice_wide": true
   },
   {
     "name": "PGIMER Chandigarh – Community Medicine and School of Public Health",
@@ -1038,5 +1064,68 @@
     "scan": true,
     "state": "West Bengal",
     "region": "India"
+  },
+  {
+    "name": "AIIMS Raipur – Intramural and extramural project vacancies",
+    "sector": "Government",
+    "url": "https://new.aiimsraipur.edu.in/user/vacancies-faculty.php?pst=intraextra",
+    "scan": true,
+    "state": "Chhattisgarh",
+    "region": "India",
+    "notice_wide": true
+  },
+  {
+    "name": "AIIMS Raipur – Non-faculty recruitment",
+    "sector": "Government",
+    "url": "https://www.aiimsraipur.edu.in/user/vacancies-faculty.php?pst=nonfaculty",
+    "scan": true,
+    "state": "Chhattisgarh",
+    "region": "India",
+    "notice_wide": true
+  },
+  {
+    "name": "AIIMS Bhopal – Careers",
+    "sector": "Government",
+    "url": "https://aiimsbhopal.edu.in/index_controller/career",
+    "scan": true,
+    "state": "Madhya Pradesh",
+    "region": "India",
+    "notice_wide": true
+  },
+  {
+    "name": "AIIMS Deoghar – Recruitment",
+    "sector": "Government",
+    "url": "https://www.aiimsdeoghar.edu.in/recruitments/list",
+    "scan": true,
+    "state": "Jharkhand",
+    "region": "India",
+    "notice_wide": true
+  },
+  {
+    "name": "AIIMS Raebareli – Job portal",
+    "sector": "Government",
+    "url": "https://www.recruitment.aiimsrbl.edu.in/",
+    "scan": true,
+    "state": "Uttar Pradesh",
+    "region": "India",
+    "notice_wide": true
+  },
+  {
+    "name": "CCRAS – Vacancies",
+    "sector": "Government",
+    "url": "https://ccras.nic.in/Vacancies/",
+    "scan": true,
+    "state": "All India",
+    "region": "India",
+    "notice_wide": true
+  },
+  {
+    "name": "CCRAS – Institute vacancies",
+    "sector": "Government",
+    "url": "https://ccras.nic.in/document-category/vacancies-institutes/",
+    "scan": true,
+    "state": "All India",
+    "region": "India",
+    "notice_wide": true
   }
 ]

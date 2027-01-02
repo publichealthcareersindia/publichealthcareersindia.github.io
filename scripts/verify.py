@@ -7,8 +7,8 @@ from html.parser import HTMLParser
 METHOD = 'automated-official-source'
 AGENT = 'TrilokPublicHealthCareersBot/1.0'
 MAX_BYTES = 8_000_000
-RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*(?:medicine|health)|family[\s-]*medicine|preventive[\s-]*(?:and social[\s-]*)?medicine|\bPSM\b|epidemiolog|biostatistic|medical[\s-]*statistics|clinical[\s-]*statistics|health[\s-]*data[\s-]*science|healthcare[\s-]*(?:analytics|data science|AI)|digital[\s-]*health|clinical[\s-]*research|health[\s-]*(?:policy|system|program|management|promotion|econom|research|equity|informatic|education|service|surveillance|protection)|human resources for health|adolescent health|maternal health|child health|newborn care|global health|population health|population science|demograph|disease surveillance|nutrition|immuni[sz]ation|vaccin|reproductive health|mental health|behavio[u]?ral health|oral health|occupational health|environmental health|one health|implementation science|infection (?:prevention|control)|outbreak|tuberculosis|malaria|\bHIV\b|communicable disease|\bNCD\b|monitoring and evaluation|healthy ageing', re.I)
-ROLE = re.compile(r'\b(?:consultant|scientist|manager|officer|coordinator|research assistant|research associate|project assistant|project technical support|technical assistant|field investigator|field worker|enumerator|data analyst|analyst|faculty|professor|lecturer|demonstrator|nurse|intern(?:ship)?|fellow(?:ship)?|dissertation|specialist|associate|advisor|researcher|epidemiologist|biostatistician|statistician|trainee|JRF|SRF|Ph\.?\s*D\.?|doctoral|postdoctoral|postdoc|studentship|scholarship)\b', re.I)
+RELEVANCE = re.compile(r'public[\s-]*health|community[\s-]*(?:medicine|health)|family[\s-]*medicine|preventive[\s-]*(?:and social[\s-]*)?medicine|\bPSM\b|epidemiolog|biostatistic|medical[\s-]*statistics|clinical[\s-]*statistics|health[\s-]*data[\s-]*science|healthcare[\s-]*(?:analytics|data science|AI)|digital[\s-]*health|clinical[\s-]*research|health[\s-]*(?:policy|system|program|management|promotion|econom|research|equity|informatic|education|service|surveillance|protection)|human resources for health|adolescent health|maternal health|child health|newborn care|global health|population health|population science|demograph|disease surveillance|nutrition|immuni[sz]ation|vaccin|reproductive health|mental health|behavio[u]?ral health|oral health|occupational health|environmental health|one health|implementation science|infection (?:prevention|control)|outbreak|tuberculosis|malaria|\bHIV\b|communicable disease|\bNCD\b|monitoring and evaluation|healthy ageing|\bAYUSH\b|ayurved|\bBAMS\b|yoga therapy|sarcopenia|clinical trials?|randomi[sz]ed controlled trial|health educator|geriatric|pharmacovigilance|\bICMR\b', re.I)
+ROLE = re.compile(r'\b(?:consultant|scientist|manager|officer|coordinator|research assistant|research associate|project assistant|project technical support|technical assistant|technical support|health educator|field investigator|field worker|enumerator|data analyst|analyst|faculty|professor|lecturer|demonstrator|nurse|intern(?:ship)?|fellow(?:ship)?|dissertation|specialist|associate|advisor|researcher|epidemiologist|biostatistician|statistician|trainee|JRF|SRF|Ph\.?\s*D\.?|doctoral|postdoctoral|postdoc|studentship|scholarship)\b', re.I)
 INTERNSHIP = re.compile(r'\bintern(?:ship)?\b|\bdissertation\b', re.I)
 DOCTORAL = re.compile(r'\b(?:Ph\.?\s*D\.?|doctoral|doctorate|studentship)\b', re.I)
 POSTDOCTORAL = re.compile(r'\b(?:post[- ]?doctoral|postdoc)\b', re.I)
@@ -24,7 +24,7 @@ DEGREES = {
     'Health Management': r'health(?:care| and hospital)?\s+(?:management|administration)',
     'Biostatistics / Epidemiology': r'\b(?:biostatistics|medical statistics|clinical statistics|epidemiology)\b',
 }
-EDUCATION = re.compile(r'\b(?:bachelor|master|undergraduate|postgraduate|graduate|degree|doctoral|enrolled|student|university|MBBS|BDS|MPH|PhD|AYUSH|nursing)\b', re.I)
+EDUCATION = re.compile(r'\b(?:bachelor|master|undergraduate|postgraduate|graduate|degree|doctoral|enrolled|student|university|MBBS|BDS|MPH|PhD|AYUSH|BAMS|BHMS|nursing)\b', re.I)
 QUAL_LABEL = r'(?:(?:minimum|essential|required|educational|academic)\s+)?(?:qualifications?(?:,\s*skills\s+and\s+experience)?|eligibility(?:\s+criteria)?|education(?:\s+requirements?)?|who can apply)'
 DEADLINE_LABEL = r'(?:last\s+date(?:\s+(?:for|of|to)\s+(?:receipt|receiving|submission|submitting|apply|application(?:s)?)(?:\s+of\s+applications?)?)?|application\s+deadline|closing\s+date|apply\s+by|deadline(?:\s+for\s+applications?)?)'
 DATE_RE = re.compile(r'\b(?:20\d{2}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}(?:\s*(?:st|nd|rd|th))?\s+[A-Za-z]{3,9}\.?[ ,]+20\d{2}|[A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?[ ,]+20\d{2})\b',re.I)
@@ -307,7 +307,26 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
         return category,dict(base,title=title,org=org,region=region,field='Public health / related discipline',eligibility=description,funding='See official notice',window=note if event or offline else 'Applications close '+deadline,status='Automatically checked call',url=url,apply=apply)
     return category,dict(base,title=title,organization=org,sector=source.get('sector','International organisation' if region=='Worldwide' else 'Research'),type=kind,state=state,location=location,degree=tags,eligibility=description,experience='See full official criteria',salary='See official notice',deadline_note=note,notification=url,apply=apply,apply_label=label,status='active')
 
-def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
+def verify_group_notice(candidate, source, body, structured, day, url):
+    """Verify a recruitment notice without guessing qualifications across roles."""
+    if not candidate.get('broad_notice') or not source.get('notice_wide') or structured or not origin_ok(url,source['url']):return None
+    if CLOSED.search(body) or re.search(r'\b(?:result notice|merit list|list of shortlisted candidates|interview\s+(?:is|has been)\s+(?:cancelled|postponed))\b',body,re.I):return None
+    if not (RELEVANCE.search(body) and ROLE.search(body) and EDUCATION.search(body)):return None
+    dates=explicit_deadlines(body); events=interview_dates(body)
+    if len(dates)==1:deadline=next(iter(dates))
+    elif not dates and len(events)==1:deadline=next(iter(events))
+    else:return None
+    listed=candidate.get('deadline_candidate') if candidate.get('explicit_table_deadline') else None
+    if listed and listed!=deadline:return None
+    if deadline<day:return None
+    if not re.search(r'\b(?:applications? (?:are|is) invited|invited to apply|application form|how to apply|walk[\s-]*in interview)\b',body,re.I):return None
+    summary=clean(candidate.get('title') or next((x for x in candidate.get('cells',[]) if len(x)>25),candidate.get('summary','')))
+    if len(summary)<15:return None
+    title='Official recruitment notice – '+summary[:180]
+    ident='auto-notice-'+hashlib.sha256(canonical(url).encode()).hexdigest()[:20]
+    return 'job',dict(id=ident,title=title,organization=source['name'],sector=source.get('sector','Government'),type='Check notice',state=source.get('state','Check notice'),location='See official notice',degree=['Other relevant qualifications'],eligibility='Official recruitment notice; separate posts and qualifications may be listed. Open the original notice for role-specific eligibility, salary, age and experience. No blanket MPH eligibility is implied.',experience='See role-specific criteria in official notice',salary='See official notice',deadline=deadline,deadline_note='Official closing/interview date checked; confirm exact cutoff and instructions in the notice.',notification=url,apply=url,apply_label='Official notice / application instructions',verified=day,status='active',verification_method=METHOD,auto_source=source['name'])
+
+def collect(fresh, sources, day, budget=220, max_details=80, reader=None):
     """Only current-run candidates; caps prevent free runner overruns. Never retry blocked hosts."""
     reader=reader or Reader(); started=time.monotonic(); jobs=[];interns=[]; checked=0; failures=0; seen=set(); accepted=set(); outcomes=[]
     mapping={s['name']:s for s in sources}
@@ -315,17 +334,17 @@ def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
     candidates=[]
     for c in fresh:
         source=mapping.get(c['source']);hint,_=row_title(c)
-        if source and (single_title(hint) or (hint and ROLE.search(hint) and RELEVANCE.search(hint))): candidates.append((c,source))
+        if source and (c.get('broad_notice') or single_title(hint) or (hint and ROLE.search(hint) and RELEVANCE.search(hint))): candidates.append((c,source))
     # Interleave official sources to avoid exhausting the detail budget on one institution.
     from collections import defaultdict, deque
     buckets=defaultdict(deque)
-    for c,s in candidates: buckets[s['name']].append((c,s))
+    for c,s in sorted(candidates,key=lambda pair:(pair[0].get('last_attempt',''),pair[0].get('deadline_candidate') or '9999')): buckets[s['name']].append((c,s))
     candidates=[]
     while buckets:
         for name in list(buckets):
             candidates.append(buckets[name].popleft())
             if not buckets[name]: del buckets[name]
-    candidates.sort(key=lambda pair: 0 if WALK_IN.search(pair[0].get('summary','')+' '+row_title(pair[0])[0]) else 1)
+    candidates.sort(key=lambda pair: (0 if pair[0].get('deadline_candidate')==day else 1, pair[0].get('last_attempt',''), 0 if WALK_IN.search(pair[0].get('summary','')+' '+row_title(pair[0])[0]) else 1))
     for c,source in candidates:
         if time.monotonic()-started>budget or checked>=max_details:break
         urls=c.get('official_links',[])
@@ -337,13 +356,13 @@ def collect(fresh, sources, day, budget=160, max_details=32, reader=None):
             if not origin_ok(url,source['url']) or canonical(url)==canonical(source['url']) or canonical(url) in seen:continue
             seen.add(canonical(url));checked+=1
             try:
-                body,structured=reader.detail(url); diagnostic=[]; result=verify(c,source,body,structured,day,url,diagnostic)
+                body,structured=reader.detail(url); diagnostic=[]; result=verify(c,source,body,structured,day,url,diagnostic) or verify_group_notice(c,source,body,structured,day,url)
                 outcomes.append({'source':source['name'],'id':c.get('id',''), 'result':'checked' if result else diagnostic[0] if diagnostic else 'incomplete'})
                 if result:
                     category,record=result;accepted.add(canonical(url));(interns if category=='internship' else jobs).append(record)
                     break
             except Exception:failures+=1;outcomes.append({'source':source['name'],'id':c.get('id',''),'result':'official detail inaccessible or unreadable'})
-    return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details,'outcomes':outcomes}
+    return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details,'eligible_candidates':len(candidates),'deferred_candidates':max(0,len(candidates)-len({o['id'] for o in outcomes})),'outcomes':outcomes}
 
 def merge_manual(existing,new,link_key):
     """Refresh machine records only. Preserve reviewed records byte-for-byte and dedupe by official link."""

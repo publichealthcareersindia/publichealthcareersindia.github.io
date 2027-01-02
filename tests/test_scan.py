@@ -39,6 +39,24 @@ class Tests(unittest.TestCase):
         j={"deadline":"2027-01-31","deadline_at":"2027-01-31T23:59:00+00:00"}
         self.assertFalse(scan.expired_by(j,"2027-02-01",datetime.fromisoformat("2027-02-01T05:00:00+05:30")))
         self.assertTrue(scan.expired_by(j,"2027-02-01",datetime.fromisoformat("2027-02-01T05:30:00+05:30")))
+    def test_aiims_generic_ayush_recruitment(self):
+        s={'name':'AIIMS Rishikesh – Project jobs','url':'https://aiimsrishikesh.edu.in/a1_1/?page_id=6279','notice_wide':True,'state':'Uttarakhand'}
+        page='<tr><th>S. No.</th><th>Advertisement</th><th>Date of opening</th><th>Last Date</th></tr><tr><td>2</td><td><a href="/images/upload_documents/notice.pdf">Recruitment of Contractual Staff in ICMR-funded extramural project on Holistic Ayurveda Intervention in Sarcopenia</a></td><td>31-12-2026</td><td>25-01-2027</td></tr>'
+        row=scan.parse_rows(page,s,'2027-01-02')[0]
+        self.assertTrue(row['broad_notice'])
+        self.assertTrue(row['explicit_table_deadline'])
+        self.assertEqual(row['deadline_candidate'],'2027-01-25')
+        body='Applications are invited for an ICMR-funded Ayurveda clinical trial. Project Research Scientist II and Senior Health Educator. Qualification: BAMS degree or postgraduate degree. Last Date to Apply: 25th January, 2027. Application form provided.'
+        result=scan.verify.verify_group_notice(row,s,body,[],'2027-01-02',row['official_links'][0])
+        self.assertIsNotNone(result)
+        scan.validate(result[1])
+        self.assertIsNone(scan.verify.verify_group_notice(row,s,body.replace('25th January','26th January'),[],'2027-01-02',row['official_links'][0]))
+        self.assertIsNone(scan.verify.verify_group_notice(row,s,body+' Applications are closed.',[],'2027-01-02',row['official_links'][0]))
+        self.assertTrue(scan.verify.single_title('Senior Health Educator – Ayurveda clinical trial'))
+    def test_pending_attempt_order(self):
+        base={'id':'a','source':'Example','summary':'Recruitment for project staff','official_links':['https://example.org/notice.pdf'],'broad_notice':True,'last_attempt':'2027-01-01'}
+        merged=scan.clean_discovered([base,dict(base,last_attempt=None)],'2027-01-02')
+        self.assertEqual(merged[0]['last_attempt'],'2027-01-01')
     def test_schema(self):
         for j in scan.read(scan.DATA/'jobs.json'): scan.validate(j)
 if __name__=='__main__':unittest.main()

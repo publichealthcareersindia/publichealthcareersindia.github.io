@@ -110,14 +110,18 @@ def iit_list_deadline(source_name,cells):
         if len(dates)==1:return next(iter(dates))
     return None
 
+def broad_notice(source, text):
+    return bool(source.get('notice_wide') and re.search(r'\b(?:recruitment|advertisement|vacanc(?:y|ies)|walk[\s-]*in|applications? invited|engagement)\b',text,re.I) and not NON_VACANCY.search(text))
+
 def parse_rows(html,source,today):
     if is_aiims_jodhpur_source(source): return parse_aiims_jodhpur(html,source,today)
     parser=Rows();parser.feed(html); candidates=[]
     nhsrc_header=source['name']=='NHSRC' and any(len(row)>=4 and 'job application title' in row[1].lower() and 'last date' in row[3].lower() for row,_ in parser.rows)
+    explicit_col=next((i for row,_ in parser.rows for i,cell in enumerate(row) if re.fullmatch(r'(?:last date|closing date|application deadline)',cell,re.I)),None) if source.get('notice_wide') else None
     for cells,links in parser.rows:
         raw=' | '.join(cells)
         if not iit_relevant(source['name'],raw):continue
-        if not (verify.RELEVANCE.search(raw) or re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position|project.technical.support|field.investigator|doctoral|studentship|scholarship|\bPhD\b',raw,re.I)): continue
+        if not (broad_notice(source,raw) or verify.RELEVANCE.search(raw) or re.search(r'internship|dissertation|fellowship|\bfellow\b|public.health|community.medicine|preventive.{0,8}social.medicine|\bpsm\b|health.policy|adolescent.health|epidemiolog|biostat|health.system|health.research|community.health|health.program|health.management|health.promotion|health.econom|maternal.health|child.health|nutrition|disease.surveillance|tuberculosis|immunization|vaccination|\bncd\b|monitoring.{0,10}evaluation|project.research|research.scientist|project.nurse|scientist|consultant|project.position|research.position|project.technical.support|field.investigator|doctoral|studentship|scholarship|\bPhD\b',raw,re.I)): continue
         if re.search(r'\bclosed\b|\bcancelled\b|\bexpired\b|\bwithdrawn\b',raw,re.I): continue
         if source['name']=='ICMR' and (len(cells)<6 or cells[3].strip().lower()!='open'): continue
         dates=[]
@@ -125,7 +129,8 @@ def parse_rows(html,source,today):
             for fmt in ('%d/%m/%Y','%d-%m-%Y','%b. %d, %Y','%b %d, %Y','%B %d, %Y','%Y-%m-%d','%d %b %Y','%d %B %Y','%d.%m.%Y'):
                 try: dates.append(datetime.strptime(cell,fmt).date().isoformat());break
                 except ValueError: pass
-        deadline=iit_list_deadline(source['name'],cells) or max(dates,default='')
+        explicit_date=verify.parse_date(cells[explicit_col]) if explicit_col is not None and len(cells)>explicit_col else None
+        deadline=explicit_date or iit_list_deadline(source['name'],cells) or max(dates,default='')
         if deadline and deadline<today: continue
         official=[]
         for link in links:
@@ -134,7 +139,7 @@ def parse_rows(html,source,today):
             if p.scheme=='https' and p.netloc==urllib.parse.urlsplit(source['url']).netloc and not re.search(r'login|signup|javascript:',url,re.I): official.append(url)
         if not official: continue
         ident=hashlib.sha256((source['name']+'|'+canonical(official[0])+'|'+raw).encode()).hexdigest()[:20]
-        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8],'explicit_table_deadline':nhsrc_header})
+        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8],'explicit_table_deadline':nhsrc_header or bool(explicit_date),'broad_notice':broad_notice(source,raw)})
     return candidates
 def get(url):
     data,kind=READER.raw(url,2_000_000)
@@ -167,7 +172,7 @@ def main():
                 rows=parse_rows(page,source,day)
                 # For an official status table, do not rediscover closed notices from generic anchors.
                 if not is_aiims_jodhpur_source(source): rows+=opportunity_links(page,source,day)
-                completed.append((source,rows,{'source':source['name'],'status':'scanned','candidates':len(rows)}))
+                completed.append((source,rows,{'source':source['name'],'status':'scanned','candidates':len(rows),'note':'No matching notices parsed; check employer page if vacancies are expected' if not rows else 'Recruitment candidates extracted'}))
             except Exception as e:
                 completed.append((source,[],{'source':source['name'],'status':'skipped','reason':str(e)[:220]}))
         return completed
@@ -177,7 +182,9 @@ def main():
                 fresh.extend(rows); reports.append(report)
                 if report['status']=='scanned' and is_aiims_jodhpur_source(source):
                     queue={k:v for k,v in queue.items() if v['source']!=source['name']}
-                for j in rows: queue[j['id']]=j
+                for j in rows:
+                    prior=queue.get(j['id'],{})
+                    queue[j['id']]=dict(j,**({'last_attempt':prior['last_attempt']} if prior.get('last_attempt') else {}))
     write(pending,list(queue.values()))
     write(DATA/'discovered.json',list(queue.values()))
     ok=sum(r['status']=='scanned' for r in reports)
@@ -209,6 +216,8 @@ def clean_discovered(rows, day):
         # A generic title link must not erase the table's status, date or PDF links.
         record=dict(j,deadline_candidate=deadline)
         prev=unique.get(key)
+        if prev is not None and prev.get('last_attempt') and not record.get('last_attempt'):record['last_attempt']=prev['last_attempt']
+        if prev is not None and record.get('last_attempt') and not prev.get('last_attempt'):prev['last_attempt']=record['last_attempt']
         if prev is None or (bool(record.get('explicit_table_deadline')),bool(record.get('cells')),len(record.get('official_links',[]))) > (bool(prev.get('explicit_table_deadline')),bool(prev.get('cells')),len(prev.get('official_links',[]))):
             unique[key]=record
     return list(unique.values())
@@ -226,13 +235,13 @@ def opportunity_links(html, source, day, only_training=False):
     p=Anchors();p.feed(html);result=[]
     for href,title in p.items:
         if only_training and not (verify.INTERNSHIP.search(title) or verify.FELLOWSHIP.search(title)): continue
-        if not verify.ROLE.search(title) or not (verify.RELEVANCE.search(title) or (source['name'].startswith('IIT ') and IIT_HEALTH.search(title))): continue
-        if len(title)<18 or len(title)>350: continue
+        if not broad_notice(source,title) and (not verify.ROLE.search(title) or not (verify.RELEVANCE.search(title) or (source['name'].startswith('IIT ') and IIT_HEALTH.search(title)))): continue
+        if len(title)<18 or len(title)>700 or NON_VACANCY.search(title): continue
         url=urllib.parse.urljoin(source['url'],href)
         up=urllib.parse.urlsplit(url)
         if up.scheme!='https' or up.hostname!=urllib.parse.urlsplit(source['url']).hostname: continue
-        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/|advertiseview\.jsp|/notices/|/recruitments/|/project[_-]positions|/career/|/careers/',url,re.I): continue
-        result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True,title=title))
+        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/|advertiseview\.jsp|/notices/|/recruitments/|/project[_-]positions|/career/|/careers/|/documents/|/document/|vacancies-desc\.php',url,re.I): continue
+        result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True,title=title,broad_notice=broad_notice(source,title)))
     return result
 
 if __name__=='__main__':
@@ -262,7 +271,13 @@ if __name__=='__main__':
         # Human-reviewed existing listings are preserved. Automatic listings that
         # cannot be reconfirmed leave the active feed but stay in searchable history.
         sources=read(DATA/'sources.json')+read(DATA/'internship-sources.json')
-        aut_jobs,aut_interns,accepted,stats=verify.collect(clean_discovered(fresh,day),sources,day,reader=READER)
+        reviewed={verify.canonical(j['notification']) for j in read(DATA/'jobs.json') if j.get('verification_method')!=verify.METHOD}
+        candidates=clean_discovered(all_rows+fresh,day)
+        candidates=[j for j in candidates if not any(verify.canonical(u) in reviewed for u in j.get('official_links',[]))]
+        aut_jobs,aut_interns,accepted,stats=verify.collect(candidates,sources,day,reader=READER)
+        attempted={o['id'] for o in stats['outcomes']}
+        for j in all_rows+jobs+interns:
+            if j['id'] in attempted:j['last_attempt']=now().isoformat()
         previous_jobs=read(DATA/'jobs.json')
         merged_jobs=verify.merge_manual(previous_jobs,aut_jobs,'notification')
         active_ids={j['id'] for j in merged_jobs}
