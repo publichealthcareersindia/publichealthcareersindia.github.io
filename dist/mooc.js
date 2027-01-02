@@ -12,10 +12,10 @@ function render(){
   let count=0;
   for(const card of cards){
     const includes=words.every(word=>card.dataset.search.includes(word));
-    const ok=includes && (!excludeCoursera||card.dataset.provider!=="Coursera") && filters.every((input,i)=>!input.value || card.dataset[names[i]]===input.value);
+    const ok=includes && (!excludeCoursera||card.dataset.provider!=="Coursera") && filters.every((input,i)=>!input.value || (input.id==="cost"&&input.value==="freelearning"?["free","mixed"].includes(card.dataset.cost):card.dataset[names[i]]===input.value));
     card.hidden=!ok; if(ok)count++;
   }
-  const active={free:byId("cost").value==="free",india:byId("region").value==="India",community:byId("topic").value==="Community medicine & primary health care",research:byId("topic").value==="Research methods",noncoursera:excludeCoursera};
+  const active={free:byId("cost").value==="freelearning",india:byId("region").value==="India",community:byId("topic").value==="Community medicine & primary health care",research:byId("topic").value==="Research methods",noncoursera:excludeCoursera};
   quick.forEach(btn=>btn.setAttribute("aria-pressed",String(active[btn.dataset.quick])));
   byId("course-count").textContent=count+" of "+cards.length+" entries";
   byId("no-results").hidden=count!==0;
@@ -24,7 +24,7 @@ const toggle=(field,val)=>{field.value=field.value===val?"":val;};
 for(const field of filters)field.addEventListener("change",()=>{if(field.id==="provider"&&field.value==="Coursera")excludeCoursera=false;render();});
 quick.forEach(btn=>btn.addEventListener("click",()=>{
   switch(btn.dataset.quick){
-    case "free":toggle(byId("cost"),"free");break;
+    case "free":toggle(byId("cost"),"freelearning");break;
     case "india":toggle(byId("region"),"India");break;
     case "community":toggle(byId("topic"),"Community medicine & primary health care");break;
     case "research":toggle(byId("topic"),"Research methods");break;
