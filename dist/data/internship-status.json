@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-02T17:56:38.001335+05:30",
+  "last_run": "2027-01-02T18:11:26.950839+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -29,13 +29,13 @@
   ],
   "verification": {
     "detail_checks": 80,
-    "detail_failures": 4,
-    "auto_jobs": 1,
+    "detail_failures": 26,
+    "auto_jobs": 4,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 80,
-    "eligible_candidates": 772,
-    "deferred_candidates": 719,
+    "eligible_candidates": 465,
+    "deferred_candidates": 392,
     "outcomes": [
       {
         "source": "AIIMS Nagpur – Recruitment",
@@ -43,124 +43,114 @@
         "result": "multiple roles in official notice"
       },
       {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "6e3d2808e5d04a5599c2",
+        "result": "checked"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "ab6477026cbae4878be2",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "ICMR",
+        "id": "9bff7bdc3a2b8b19e003",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "AIIMS Rishikesh – Recruitment",
+        "id": "150e74d2dcc24a9ccb51",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "48687fcc72367e5358e5",
+        "result": "checked"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "3f57da2fc38c8ce7f193",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "c3bd94925afdb0cae2a5",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "ICMR",
+        "id": "98c3ab027513f9f2f6ae",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "ICMR",
+        "id": "98c3ab027513f9f2f6ae",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "AIIMS Rishikesh – Recruitment",
+        "id": "eb1b5b38d68910d234f9",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "1a22ab7841d46a970c17",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "8bce6d57724202f3f93b",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "ad90fced02420c011e32",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "7e75cd01e1f3784bdeff",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "7e75cd01e1f3784bdeff",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "481d6442990902463f2c",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "481d6442990902463f2c",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "45c0f557cf298f52a7ca",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "45c0f557cf298f52a7ca",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "d89267c5f0b4669fc443",
+        "result": "checked"
+      },
+      {
         "source": "AIIMS Raipur – Intramural and extramural project vacancies",
         "id": "98c8ea98a7c6c0cbe018",
         "result": "title not specific or relevant"
       },
       {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "cf57c5a9730f06e6f004",
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "44da13aadce20b8b3b03",
         "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "0533ef1c285ab4cf42c3",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "0533ef1c285ab4cf42c3",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "dc79141061a4e5079734",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "c18018787c25bb4451c5",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "c18018787c25bb4451c5",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "c18018787c25bb4451c5",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "bf07d5b04deff05a40e3",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "a382829a6dc2f2106149",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "937eaf659d487acdfa9d",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "937eaf659d487acdfa9d",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "a727969733d9d3bf7c09",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "df715fb6d53a4fd4e022",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "6dcf24557ff16bbc2dc2",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "605c3d53c911fb29f058",
-        "result": "multiple roles in official notice"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "fd4be3c6c822c2346f2c",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a9e64cef13d7a492faf2",
-        "result": "multiple roles in official notice"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a9e64cef13d7a492faf2",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a9e64cef13d7a492faf2",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "9fcffa45020eb72e45bc",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "4e683bf646b5b639a3e9",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "4e683bf646b5b639a3e9",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "4e683bf646b5b639a3e9",
-        "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
@@ -168,277 +158,287 @@
         "result": "checked"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "20f63abd24d3449fb0b7",
+        "source": "AIIMS Raipur – Non-faculty recruitment",
+        "id": "12c0a0f44bbdb437706f",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "20f63abd24d3449fb0b7",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "20f63abd24d3449fb0b7",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "c44ecc1302086db6670c",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "c44ecc1302086db6670c",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "c44ecc1302086db6670c",
+        "source": "NHM Meghalaya – Recruitment",
+        "id": "5454189e2f4f91a50419",
         "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "938b46866ebcab720204",
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "2990dfb35464b9f82625",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "UNICEF – Global vacancies",
+        "id": "3e6d932af96bf1cf4d3f",
+        "result": "application instructions not readable"
+      },
+      {
+        "source": "UNFPA – Global jobs",
+        "id": "1b5ea8d0cdb7349e32a6",
+        "result": "qualification section not readable"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "28ba119fb9afafbe664e",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "938b46866ebcab720204",
+        "source": "IIT BHU Varanasi – Positions available",
+        "id": "2acf7a3106c0e93aa7c0",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "9e1a61bc2c1033ee7661",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "2c1e3caf7cf4fb90b51b",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "c3c5e159534ca6447cc4",
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "fbb5ae1ed1664e9acf61",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "0f63a11f11e63db5aa59",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "c3c5e159534ca6447cc4",
+        "source": "AIIMS Raipur – Non-faculty recruitment",
+        "id": "ec97a0baaea58d289f5b",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "NHM Meghalaya – Recruitment",
+        "id": "c9b7447ac1e1dd4ffc01",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "f03eee2a49c98cef5041",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "UNICEF – Global vacancies",
+        "id": "d03200d9ab0a3a4b2a68",
+        "result": "application instructions not readable"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "50f2410f4c098a8b6d14",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "c63b490a380589f160e3",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a1da44f8cba85c76916b",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a1da44f8cba85c76916b",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "99ab165800cfdf3dca20",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "6b362385f07ece2a7b2b",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "39e589d88cc458f56435",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "e49962b55c29d7301244",
+        "id": "b2d832136b7f8bef62ba",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "af3627ec070f7bc66a76",
+        "id": "b2d832136b7f8bef62ba",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "9472ba08a73d20bf6093",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "fc55c3c73db8c4f84497",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "50b55ceb368da3ff32b9",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Non-faculty recruitment",
+        "id": "aba29921d29fb16a7203",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "NHM Meghalaya – Recruitment",
+        "id": "1539a55d8efa1a9cf3ff",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "393153db66c5e457f231",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "UNICEF – Global vacancies",
+        "id": "745dccd10d72ccbcd7b8",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "557df2c39d7840ff9990",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "53aecae733e417e49a2f",
+        "id": "79acbf96c55e6ba969d3",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "79acbf96c55e6ba969d3",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "249f9c2b0d59a6a06230",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "06364976f21e12f6774d",
-        "result": "title not specific or relevant"
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "2fb023ce2eba5a1681d9",
+        "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "251f4d5734abbd85560e",
+        "id": "460cde9dffcc0596daaf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "89448bb143dc15e4bcec",
+        "source": "AIIMS Raipur – Non-faculty recruitment",
+        "id": "9513a8e88f061158223d",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "NHM Meghalaya – Recruitment",
+        "id": "1f44aae0e59c7b383b97",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "57ac4e311a55281ed683",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "UNICEF – Global vacancies",
+        "id": "600c506685db8b897a87",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "5c704a9ff442512c5cf1",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "e5b743fdec927701070f",
-        "result": "multiple roles in official notice"
+        "id": "add07509a641c31b0217",
+        "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "e6b6aa2dbd0f403737dc",
+        "source": "IIPH Shillong",
+        "id": "3884a33b663df9edf20c",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "9e2346c91fcbb6527395",
-        "result": "title not specific or relevant"
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "dfa847d5f629a4441f2d",
+        "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "9e2346c91fcbb6527395",
-        "result": "title not specific or relevant"
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "dc1363601ffca219324f",
+        "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "9e2346c91fcbb6527395",
-        "result": "title not specific or relevant"
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "f5f8018062accddc44b0",
+        "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "244e6d67e496e5db1310",
+        "source": "AIIMS Jammu – Open positions",
+        "id": "687777dab71946274b33",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "5adcd623346105bdcfba",
+        "id": "e23fa5f1329a9b03dba9",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "70358e8f43666a9a573a",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "b3742d8a91a47b8f05c3",
-        "result": "cancelled or ambiguous walk-in schedule"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "b3742d8a91a47b8f05c3",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "b3742d8a91a47b8f05c3",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "11e0223f8334cf551080",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "11e0223f8334cf551080",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "11e0223f8334cf551080",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "bc8afc3907557298a49e",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "fb5d3ba1847ec3982707",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "cbc8cbe102d0c01ab40b",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "77d15a558c63bd8aa3a7",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "e3d3722bdfb20069f509",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "365890c7526733417eba",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "365890c7526733417eba",
-        "result": "title not specific or relevant"
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "a55c59926e00c9de33fb",
+        "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "c137bf4b80bddcaf315d",
+        "id": "ab9878c161230d41270b",
         "result": "title not specific or relevant"
+      },
+      {
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "c07d8d79ecc29333ec11",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "8830ac52ef735499afe0",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "e1750364f09782cc5e23",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "1ba66d73aa2320d6285d",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "1610bed01a77781df3e3",
+        "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "456d5b19570511f064bd",
+        "id": "8c921c5ac16e2ea7cb98",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "1578aa9c437ea063091f",
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "db1c502f25b8847d6fc4",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "2906f1fe03ca65afdf6c",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "1578aa9c437ea063091f",
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "0034084d4a02260715f2",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "1578aa9c437ea063091f",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a451353f7743ad31a2ff",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "a451353f7743ad31a2ff",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "a0908cabac83996fc0e2",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "417afcee8aa74a813feb",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "417afcee8aa74a813feb",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Gorakhpur – Current notices",
-        "id": "417afcee8aa74a813feb",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "4aaab1ccf26b0d59c4ff",
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "0034084d4a02260715f2",
         "result": "title not specific or relevant"
       }
     ],
-    "published_auto_jobs": 1,
+    "published_auto_jobs": 4,
     "published_auto_fellowships": 0,
     "published_auto_internships": 0
   }
