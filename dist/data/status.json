@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-02T13:41:34.129927+05:30",
+  "last_run": "2027-01-02T14:45:53.414045+05:30",
   "results": [
     {
       "source": "NHSRC",
@@ -38,8 +38,8 @@
     },
     {
       "source": "JIPMER Puducherry – Job notices",
-      "status": "skipped",
-      "reason": "robots.txt unavailable (URLError); access not attempted"
+      "status": "scanned",
+      "candidates": 0
     },
     {
       "source": "AIIMS Rishikesh – Project jobs",
@@ -378,8 +378,8 @@
     },
     {
       "source": "IIT Goa – Project positions",
-      "status": "skipped",
-      "reason": "robots.txt unavailable (URLError); access not attempted"
+      "status": "scanned",
+      "candidates": 0
     },
     {
       "source": "IIT Indore – Project positions",
@@ -447,7 +447,7 @@
       "reason": "robots.txt unavailable (URLError); access not attempted"
     }
   ],
-  "note": "49/89 configured sources scanned; 40 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 7; published 0 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
+  "note": "51/89 configured sources scanned; 38 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 7; published 0 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
   "verification": {
     "detail_checks": 7,
     "detail_failures": 2,
