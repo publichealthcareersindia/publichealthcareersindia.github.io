@@ -1003,5 +1003,29 @@
     "apply_label": "Official fellowship application / Register Now",
     "verified": "2027-01-01",
     "status": "active"
+  },
+  {
+    "id": "auto-notice-04670dda3d1ab226d8db",
+    "title": "Official recruitment notice – WALK-IN INTERVIEW FOR VIRAL RESEARCH & DIAGNOSTIC LABORATORY (VRDL) SYNDROMIC SURVEILLANCE SCHEME (VRDL-SS) DHR-ICMR,Aiims Mangalagiri WALK-IN INTERVIEW FOR VIRAL RESEARCH & DIAGNO",
+    "organization": "AIIMS Mangalagiri – Vacancies",
+    "sector": "Government",
+    "type": "Check notice",
+    "state": "Andhra Pradesh",
+    "location": "See official notice",
+    "degree": [
+      "Other relevant qualifications"
+    ],
+    "eligibility": "Official recruitment notice; separate posts and qualifications may be listed. Open the original notice for role-specific eligibility, salary, age and experience. No blanket MPH eligibility is implied.",
+    "experience": "See role-specific criteria in official notice",
+    "salary": "See official notice",
+    "deadline": "2027-01-20",
+    "deadline_note": "Official closing/interview date checked; confirm exact cutoff and instructions in the notice.",
+    "notification": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/Advertisement-for-VRDL-Syndromic-Surveillance-Staff-Recruitment-2026-Reg.pdf",
+    "apply": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/Advertisement-for-VRDL-Syndromic-Surveillance-Staff-Recruitment-2026-Reg.pdf",
+    "apply_label": "Official notice / application instructions",
+    "verified": "2027-01-02",
+    "status": "active",
+    "verification_method": "automated-official-source",
+    "auto_source": "AIIMS Mangalagiri – Vacancies"
   }
 ]

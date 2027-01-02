@@ -1,20 +1,23 @@
 {
-  "last_run": "2027-01-02T16:22:27.734711+05:30",
+  "last_run": "2027-01-02T17:56:38.000635+05:30",
   "results": [
     {
       "source": "NHSRC",
       "status": "scanned",
-      "candidates": 2
+      "candidates": 2,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "ICMR",
       "status": "scanned",
-      "candidates": 8
+      "candidates": 9,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "ICMR-NIHR Jodhpur",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "PGIMER Chandigarh – Vacancies",
@@ -24,12 +27,14 @@
     {
       "source": "NIMHANS Bengaluru – Project vacancies",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "NIMHANS Bengaluru – Recruitment notifications",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "SGPGIMS Lucknow – Active recruitment",
@@ -39,22 +44,26 @@
     {
       "source": "JIPMER Puducherry – Job notices",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "AIIMS Rishikesh – Project jobs",
       "status": "scanned",
-      "candidates": 2
+      "candidates": 39,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "AIIMS Rishikesh – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 12,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "SCTIMST Thiruvananthapuram – Active notifications",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIPS Mumbai – Careers and jobs",
@@ -64,7 +73,8 @@
     {
       "source": "AIIMS New Delhi – Recruitment",
       "status": "scanned",
-      "candidates": 8
+      "candidates": 21,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "AIIMS Jodhpur – Research recruitment",
@@ -124,7 +134,8 @@
     {
       "source": "NHM Kerala – State-level recruitment",
       "status": "scanned",
-      "candidates": 2
+      "candidates": 2,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "Ministry of Health & Family Welfare",
@@ -139,12 +150,14 @@
     {
       "source": "Piramal Foundation",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "NHM Maharashtra – Recruitments",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "State Health Society Bihar – Advertisements",
@@ -159,12 +172,14 @@
     {
       "source": "Haryana Health – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "NHM Uttarakhand – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "NHM Himachal Pradesh – Jobs",
@@ -174,17 +189,20 @@
     {
       "source": "NHM Tamil Nadu – Careers",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "NHM Manipur – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "NHM Meghalaya – Recruitment",
       "status": "scanned",
-      "candidates": 1
+      "candidates": 4,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "Mizoram Health – Advertisements",
@@ -199,17 +217,20 @@
     {
       "source": "Andaman & Nicobar DHS – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "DNH and Daman & Diu – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "Lakshadweep – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "AIIMS Bhubaneswar – Research projects",
@@ -223,8 +244,9 @@
     },
     {
       "source": "AIIMS Nagpur – Recruitment",
-      "status": "skipped",
-      "reason": "robots.txt invalid or redirected (Non-robots response); access not attempted"
+      "status": "scanned",
+      "candidates": 13,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "AIIMS Bathinda – Recruitment",
@@ -234,12 +256,26 @@
     {
       "source": "AIIMS Kalyani – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
+    },
+    {
+      "source": "AIIMS Gorakhpur – Current notices",
+      "status": "scanned",
+      "candidates": 204,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "AIIMS Mangalagiri – Vacancies",
       "status": "scanned",
-      "candidates": 18
+      "candidates": 264,
+      "note": "Recruitment candidates extracted"
+    },
+    {
+      "source": "AIIMS Jammu – Open positions",
+      "status": "scanned",
+      "candidates": 14,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "AIIMS Guwahati – Recruitment",
@@ -249,17 +285,30 @@
     {
       "source": "AIIMS Bilaspur – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
+    },
+    {
+      "source": "AIIMS Rajkot – Recruitment",
+      "status": "skipped",
+      "reason": "robots.txt unavailable (URLError); access not attempted"
+    },
+    {
+      "source": "AIIMS Bibinagar",
+      "status": "skipped",
+      "reason": "robots.txt unavailable (URLError); access not attempted"
     },
     {
       "source": "NEIGRIHMS Shillong – Recruitment notices",
       "status": "scanned",
-      "candidates": 5
+      "candidates": 17,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "IIPH Gandhinagar – Careers",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "THSTI – Jobs",
@@ -269,17 +318,20 @@
     {
       "source": "UNICEF – Global vacancies",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "UNFPA – Global jobs",
       "status": "scanned",
-      "candidates": 1
+      "candidates": 1,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "ECDC – Recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "LSHTM – Vacancies",
@@ -294,7 +346,8 @@
     {
       "source": "University of Leeds – PhD projects",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "Chhattisgarh – NHM Recruitment",
@@ -309,47 +362,56 @@
     {
       "source": "IIT Jodhpur – Project recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Bombay – Research jobs",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Delhi – IRD project openings",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Kanpur – Staff vacancies",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Kharagpur – Project positions",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Madras – IC&SR careers",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Roorkee – Project jobs",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Guwahati – R&D recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Hyderabad – Careers",
       "status": "scanned",
-      "candidates": 2
+      "candidates": 2,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "IIT Bhilai – R&D staff recruitment",
@@ -359,32 +421,38 @@
     {
       "source": "IIT Bhubaneswar – Project jobs",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT BHU Varanasi – Positions available",
       "status": "scanned",
-      "candidates": 3
+      "candidates": 8,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "IIT Dharwad – Other recruitments",
       "status": "scanned",
-      "candidates": 1
+      "candidates": 1,
+      "note": "Recruitment candidates extracted"
     },
     {
       "source": "IIT Gandhinagar – Staff openings",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Goa – Project positions",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Indore – Project positions",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT ISM Dhanbad – Project openings",
@@ -394,12 +462,14 @@
     {
       "source": "IIT Mandi – Project recruitment",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Patna – Official notices",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Ropar – Project positions",
@@ -409,7 +479,8 @@
     {
       "source": "IIT Tirupati – Project positions",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Jammu – Contract and project jobs",
@@ -434,65 +505,473 @@
     {
       "source": "IIT Bombay – Doctoral admissions",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "IIT Delhi – PG and PhD admissions",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
     },
     {
       "source": "Indian Statistical Institute – Jobs",
+      "status": "skipped",
+      "reason": "robots.txt unavailable (URLError); access not attempted"
+    },
+    {
+      "source": "AIIMS Raipur – Intramural and extramural project vacancies",
       "status": "scanned",
-      "candidates": 0
+      "candidates": 296,
+      "note": "Recruitment candidates extracted"
+    },
+    {
+      "source": "AIIMS Raipur – Non-faculty recruitment",
+      "status": "scanned",
+      "candidates": 37,
+      "note": "Recruitment candidates extracted"
+    },
+    {
+      "source": "AIIMS Bhopal – Careers",
+      "status": "skipped",
+      "reason": "robots.txt unavailable (URLError); access not attempted"
+    },
+    {
+      "source": "AIIMS Deoghar – Recruitment",
+      "status": "scanned",
+      "candidates": 37,
+      "note": "Recruitment candidates extracted"
+    },
+    {
+      "source": "AIIMS Raebareli – Job portal",
+      "status": "scanned",
+      "candidates": 0,
+      "note": "No matching notices parsed; check employer page if vacancies are expected"
+    },
+    {
+      "source": "CCRAS – Vacancies",
+      "status": "skipped",
+      "reason": "robots.txt unavailable (URLError); access not attempted"
+    },
+    {
+      "source": "CCRAS – Institute vacancies",
+      "status": "skipped",
+      "reason": "robots.txt unavailable (URLError); access not attempted"
     }
   ],
-  "note": "51/89 configured sources scanned; 38 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 7; published 0 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
+  "note": "57/100 configured sources scanned; 43 unavailable or blocked. Official notices that pass automatic checks are published; remaining leads are unverified. Other sources are directory-only. Automatic source checks this run: 80; published 1 jobs, 0 fellowships and 0 internships. Full applicant eligibility must still be checked against the notice.",
   "verification": {
-    "detail_checks": 7,
-    "detail_failures": 2,
-    "auto_jobs": 0,
+    "detail_checks": 80,
+    "detail_failures": 4,
+    "auto_jobs": 1,
     "auto_fellowships": 0,
     "auto_internships": 0,
-    "scanner_limit": 32,
+    "scanner_limit": 80,
+    "eligible_candidates": 772,
+    "deferred_candidates": 719,
     "outcomes": [
       {
-        "source": "ICMR",
-        "id": "0b74c5cd90b17f2fecbd",
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "e886d56dee7f90860b67",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "98c8ea98a7c6c0cbe018",
         "result": "title not specific or relevant"
       },
       {
-        "source": "ICMR",
-        "id": "0b74c5cd90b17f2fecbd",
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "cf57c5a9730f06e6f004",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "0533ef1c285ab4cf42c3",
         "result": "title not specific or relevant"
       },
       {
-        "source": "ICMR",
-        "id": "0b74c5cd90b17f2fecbd",
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "0533ef1c285ab4cf42c3",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Rishikesh – Project jobs",
-        "id": "c3aeb368db5602c04894",
-        "result": "title not matched in notice"
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "dc79141061a4e5079734",
+        "result": "title not specific or relevant"
       },
       {
-        "source": "NHM Meghalaya – Recruitment",
-        "id": "5454189e2f4f91a50419",
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "c18018787c25bb4451c5",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "c18018787c25bb4451c5",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "c18018787c25bb4451c5",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "bf07d5b04deff05a40e3",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "a382829a6dc2f2106149",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "937eaf659d487acdfa9d",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "937eaf659d487acdfa9d",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "a727969733d9d3bf7c09",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "NEIGRIHMS Shillong – Recruitment notices",
+        "id": "df715fb6d53a4fd4e022",
         "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "f03eee2a49c98cef5041",
+        "id": "6dcf24557ff16bbc2dc2",
         "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "UNFPA – Global jobs",
-        "id": "1b5ea8d0cdb7349e32a6",
-        "result": "qualification section not readable"
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "605c3d53c911fb29f058",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "fd4be3c6c822c2346f2c",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a9e64cef13d7a492faf2",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a9e64cef13d7a492faf2",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a9e64cef13d7a492faf2",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "9fcffa45020eb72e45bc",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "4e683bf646b5b639a3e9",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "4e683bf646b5b639a3e9",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "4e683bf646b5b639a3e9",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "5121ce3f805258a69c48",
+        "result": "checked"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "20f63abd24d3449fb0b7",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "20f63abd24d3449fb0b7",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "20f63abd24d3449fb0b7",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "c44ecc1302086db6670c",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "c44ecc1302086db6670c",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "c44ecc1302086db6670c",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "938b46866ebcab720204",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "938b46866ebcab720204",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "c3c5e159534ca6447cc4",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "c3c5e159534ca6447cc4",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "c63b490a380589f160e3",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a1da44f8cba85c76916b",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a1da44f8cba85c76916b",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "99ab165800cfdf3dca20",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "6b362385f07ece2a7b2b",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "39e589d88cc458f56435",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "e49962b55c29d7301244",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "af3627ec070f7bc66a76",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "53aecae733e417e49a2f",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "06364976f21e12f6774d",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "251f4d5734abbd85560e",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "89448bb143dc15e4bcec",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "e5b743fdec927701070f",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "e6b6aa2dbd0f403737dc",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "9e2346c91fcbb6527395",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "9e2346c91fcbb6527395",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "9e2346c91fcbb6527395",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "244e6d67e496e5db1310",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "5adcd623346105bdcfba",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "b3742d8a91a47b8f05c3",
+        "result": "cancelled or ambiguous walk-in schedule"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "b3742d8a91a47b8f05c3",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "b3742d8a91a47b8f05c3",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "11e0223f8334cf551080",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "11e0223f8334cf551080",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "11e0223f8334cf551080",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "bc8afc3907557298a49e",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "fb5d3ba1847ec3982707",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "cbc8cbe102d0c01ab40b",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "77d15a558c63bd8aa3a7",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "e3d3722bdfb20069f509",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "365890c7526733417eba",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "365890c7526733417eba",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "c137bf4b80bddcaf315d",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "456d5b19570511f064bd",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "1578aa9c437ea063091f",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "1578aa9c437ea063091f",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "1578aa9c437ea063091f",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a451353f7743ad31a2ff",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "a451353f7743ad31a2ff",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "a0908cabac83996fc0e2",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "417afcee8aa74a813feb",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "417afcee8aa74a813feb",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Gorakhpur – Current notices",
+        "id": "417afcee8aa74a813feb",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "4aaab1ccf26b0d59c4ff",
+        "result": "title not specific or relevant"
       }
     ],
-    "published_auto_jobs": 0,
+    "published_auto_jobs": 1,
     "published_auto_fellowships": 0,
     "published_auto_internships": 0
   }
