@@ -45,6 +45,11 @@ def origin_ok(url, source):
         return p.scheme=='https' and p.hostname==base.hostname and p.port in (None,443) and not p.username and not p.password and not p.fragment
     except ValueError: return False
 
+def source_origin_ok(url,source):
+    # Additional detail hosts must be explicitly configured and independently robots-checked.
+    if origin_ok(url,source['url']):return True
+    return any(origin_ok(url,'https://'+host) for host in source.get('allowed_detail_hosts',[]))
+
 def parse_date(v):
     v=clean(v); v=re.sub(r'(?<=\d)\s*(?:st|nd|rd|th)\b','',v,flags=re.I).replace(',',' ').replace('. ', ' ')
     v=clean(v)
@@ -279,7 +284,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
     if not tags:tags=['Other relevant qualifications']
     # Require an explicit application instruction or a JobPosting with direct application eligibility.
     if not re.search(r'\b(?:how to apply|apply online|online application|applications? (?:will be|are|must be|should be|can be)|submit (?:your |the )?application|apply now|application procedure|application form|send (?:your |the )?application)\b',body,re.I) and not (event or offline or (post and post.get('directApply') is True)):return reject('application instructions not readable')
-    if not origin_ok(url,source['url']):return reject('official host mismatch')
+    if not source_origin_ok(url,source):return reject('official host mismatch')
     category='internship' if INTERNSHIP.search(title) else 'fellowship' if FELLOWSHIP.search(title) else 'job'
     org='National Health Systems Resource Centre' if source['name']=='NHSRC' else source['name']
     location='See official notice';state='Check notice';region=source.get('region') or ('Worldwide' if source['name'] in ('UNFPA careers','UNICEF vacancies','WHO internship vacancies') else 'India');state=source.get('state','Worldwide / check notice' if region=='Worldwide' else 'Check notice')
@@ -309,7 +314,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
 
 def verify_group_notice(candidate, source, body, structured, day, url):
     """Verify a recruitment notice without guessing qualifications across roles."""
-    if not candidate.get('broad_notice') or not source.get('notice_wide') or structured or not origin_ok(url,source['url']):return None
+    if not candidate.get('broad_notice') or not source.get('notice_wide') or structured or not source_origin_ok(url,source):return None
     if CLOSED.search(body) or re.search(r'\b(?:result notice|merit list|list of shortlisted candidates|interview\s+(?:is|has been)\s+(?:cancelled|postponed))\b',body,re.I):return None
     if not (RELEVANCE.search(body) and ROLE.search(body) and EDUCATION.search(body)):return None
     dates=explicit_deadlines(body); events=interview_dates(body)
@@ -338,13 +343,19 @@ def collect(fresh, sources, day, budget=220, max_details=80, reader=None):
     # Interleave official sources to avoid exhausting the detail budget on one institution.
     from collections import defaultdict, deque
     buckets=defaultdict(deque)
-    for c,s in sorted(candidates,key=lambda pair:(pair[0].get('last_attempt',''),pair[0].get('deadline_candidate') or '9999')): buckets[s['name']].append((c,s))
+    def priority(pair):
+        c=pair[0];deadline=c.get('deadline_candidate')
+        # Confirming today's/near-term deadlines first prevents large undated historical archives
+        # from exhausting the scan. Within each tier, rotate unattempted/oldest first.
+        tier=0 if deadline==day else 1 if deadline else 2
+        return (tier,c.get('last_attempt',''),deadline or '9999',-int((c.get('posted_candidate') or '0000-00-00').replace('-','')))
+    for c,s in sorted(candidates,key=priority): buckets[s['name']].append((c,s))
     candidates=[]
     while buckets:
         for name in list(buckets):
             candidates.append(buckets[name].popleft())
             if not buckets[name]: del buckets[name]
-    candidates.sort(key=lambda pair: (0 if pair[0].get('deadline_candidate')==day else 1, pair[0].get('last_attempt',''), 0 if WALK_IN.search(pair[0].get('summary','')+' '+row_title(pair[0])[0]) else 1))
+    candidates.sort(key=lambda pair: priority(pair)[:2])
     for c,source in candidates:
         if time.monotonic()-started>budget or checked>=max_details:break
         urls=c.get('official_links',[])
@@ -353,7 +364,7 @@ def collect(fresh, sources, day, budget=220, max_details=80, reader=None):
         urls=sorted(urls,key=lambda u:0 if re.search(r'\.pdf(?:$|[?#])|/web/content/',u,re.I) else 1)
         for url in urls[:3]:
             if checked>=max_details or time.monotonic()-started>budget:break
-            if not origin_ok(url,source['url']) or canonical(url)==canonical(source['url']) or canonical(url) in seen:continue
+            if not source_origin_ok(url,source) or canonical(url)==canonical(source['url']) or canonical(url) in seen:continue
             seen.add(canonical(url));checked+=1
             try:
                 body,structured=reader.detail(url); diagnostic=[]; result=verify(c,source,body,structured,day,url,diagnostic) or verify_group_notice(c,source,body,structured,day,url)

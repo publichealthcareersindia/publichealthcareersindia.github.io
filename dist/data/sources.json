@@ -225,10 +225,11 @@
   {
     "name": "IIPH Shillong",
     "sector": "University",
-    "url": "https://iiphs.ac.in/career/job-offers-current-openings/",
+    "url": "https://iiphs.ac.in/",
     "scan": true,
     "state": "Meghalaya",
-    "region": "India"
+    "region": "India",
+    "notice_wide": true
   },
   {
     "name": "Clinton Health Access Initiative",
@@ -476,11 +477,14 @@
   {
     "name": "AIIMS Patna – Advertisements",
     "sector": "Government",
-    "url": "https://www.aiimspatna.edu.in/advertisement",
+    "url": "https://aiimspatna.edu.in/advertisement",
     "scan": true,
     "region": "India",
     "state": "Bihar",
-    "notice_wide": true
+    "notice_wide": true,
+    "allowed_detail_hosts": [
+      "api.aiimspatna.edu.in"
+    ]
   },
   {
     "name": "AIIMS Nagpur – Recruitment",

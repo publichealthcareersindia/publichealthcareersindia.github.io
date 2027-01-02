@@ -113,11 +113,38 @@ def iit_list_deadline(source_name,cells):
 def broad_notice(source, text):
     return bool(source.get('notice_wide') and re.search(r'\b(?:recruitment|advertisement|vacanc(?:y|ies)|walk[\s-]*in|applications? invited|engagement)\b',text,re.I) and not NON_VACANCY.search(text))
 
+def listing_date(cell):
+    """Parse date-only cells and dates with display/sorting metadata; disagreement stays unknown."""
+    value=verify.parse_date(cell)
+    if value:return value
+    matches=set()
+    for m in re.finditer(r'(?<!\d)(?:20\d{2}\d{4}|\d{1,2}[-/][A-Za-z]{3,9}[-/]20\d{2}|[A-Za-z]{3,9}/\d{1,2}/20\d{2})\b',cell):
+        token=m.group()
+        for fmt in ('%Y%m%d','%d-%b-%Y','%d-%B-%Y','%d/%b/%Y','%b/%d/%Y','%B/%d/%Y'):
+            try:matches.add(datetime.strptime(token,fmt).date().isoformat());break
+            except ValueError:pass
+    return next(iter(matches)) if len(matches)==1 else None
+
+def closing_col(rows):
+    return next((i for row,_ in rows for i,cell in enumerate(row) if re.fullmatch(r'(?:last date(?: of application| to apply)?|closing date|application deadline|end date)',cell.strip(),re.I)),None)
+
+def expired_table_links(html,source,today):
+    parser=Rows();parser.feed(html)
+    idx=closing_col(parser.rows)
+    if idx is None:return set()
+    old=set();current=set()
+    for cells,links in parser.rows:
+        if len(cells)<=idx:continue
+        deadline=listing_date(cells[idx])
+        dest=old if deadline and deadline<today else current
+        dest.update(canonical(urllib.parse.urljoin(source['url'],u)) for u in links)
+    return old-current
+
 def parse_rows(html,source,today):
     if is_aiims_jodhpur_source(source): return parse_aiims_jodhpur(html,source,today)
     parser=Rows();parser.feed(html); candidates=[]
     nhsrc_header=source['name']=='NHSRC' and any(len(row)>=4 and 'job application title' in row[1].lower() and 'last date' in row[3].lower() for row,_ in parser.rows)
-    explicit_col=next((i for row,_ in parser.rows for i,cell in enumerate(row) if re.fullmatch(r'(?:last date|closing date|application deadline)',cell,re.I)),None) if source.get('notice_wide') else None
+    explicit_col=closing_col(parser.rows) if source.get('notice_wide') else None
     for cells,links in parser.rows:
         raw=' | '.join(cells)
         if not iit_relevant(source['name'],raw):continue
@@ -129,17 +156,18 @@ def parse_rows(html,source,today):
             for fmt in ('%d/%m/%Y','%d-%m-%Y','%b. %d, %Y','%b %d, %Y','%B %d, %Y','%Y-%m-%d','%d %b %Y','%d %B %Y','%d.%m.%Y'):
                 try: dates.append(datetime.strptime(cell,fmt).date().isoformat());break
                 except ValueError: pass
-        explicit_date=verify.parse_date(cells[explicit_col]) if explicit_col is not None and len(cells)>explicit_col else None
-        deadline=explicit_date or iit_list_deadline(source['name'],cells) or max(dates,default='')
+        explicit_date=listing_date(cells[explicit_col]) if explicit_col is not None and len(cells)>explicit_col else None
+        deadline=explicit_date if explicit_col is not None else iit_list_deadline(source['name'],cells) or (None if source.get('notice_wide') else max(dates,default=''))
+        posted=max((d for cell in cells for d in [listing_date(cell)] if d and d<=today),default=None)
         if deadline and deadline<today: continue
         official=[]
         for link in links:
             url=urllib.parse.urljoin(source['url'],link)
             p=urllib.parse.urlsplit(url)
-            if p.scheme=='https' and p.netloc==urllib.parse.urlsplit(source['url']).netloc and not re.search(r'login|signup|javascript:',url,re.I): official.append(url)
+            if verify.source_origin_ok(url,source) and not re.search(r'login|signup|javascript:',url,re.I): official.append(url)
         if not official: continue
         ident=hashlib.sha256((source['name']+'|'+canonical(official[0])+'|'+raw).encode()).hexdigest()[:20]
-        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8],'explicit_table_deadline':nhsrc_header or bool(explicit_date),'broad_notice':broad_notice(source,raw)})
+        candidates.append({'id':ident,'source':source['name'],'summary':raw,'deadline_candidate':deadline or None,'official_links':list(dict.fromkeys(official)),'discovered':today,'review_required':True,'cells':cells[:8],'explicit_table_deadline':nhsrc_header or bool(explicit_date),'broad_notice':broad_notice(source,raw),'posted_candidate':posted})
     return candidates
 def get(url):
     data,kind=READER.raw(url,2_000_000)
@@ -172,14 +200,18 @@ def main():
                 rows=parse_rows(page,source,day)
                 # For an official status table, do not rediscover closed notices from generic anchors.
                 if not is_aiims_jodhpur_source(source): rows+=opportunity_links(page,source,day)
-                completed.append((source,rows,{'source':source['name'],'status':'scanned','candidates':len(rows),'note':'No matching notices parsed; check employer page if vacancies are expected' if not rows else 'Recruitment candidates extracted'}))
+                old_links=expired_table_links(page,source,day)
+                rows=[j for j in rows if canonical(j['official_links'][0]) not in old_links]
+                completed.append((source,rows,{'source':source['name'],'status':'scanned','candidates':len(rows),'note':'No matching notices parsed; check employer page if vacancies are expected' if not rows else 'Recruitment candidates extracted','expired_table_links':sorted(old_links)}))
             except Exception as e:
                 completed.append((source,[],{'source':source['name'],'status':'skipped','reason':str(e)[:220]}))
         return completed
     with ThreadPoolExecutor(max_workers=5) as executor:
         for completed in executor.map(scan_host,groups.values()):
             for source,rows,report in completed:
+                old_links=set(report.pop('expired_table_links',[]))
                 fresh.extend(rows); reports.append(report)
+                if old_links:queue={k:v for k,v in queue.items() if v['source']!=source['name'] or not v.get('official_links') or canonical(v['official_links'][0]) not in old_links}
                 if report['status']=='scanned' and is_aiims_jodhpur_source(source):
                     queue={k:v for k,v in queue.items() if v['source']!=source['name']}
                 for j in rows:
@@ -207,7 +239,8 @@ def clean_discovered(rows, day):
         for m in re.finditer(r'(?<!\d)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(20\d{2})(?!\d)',raw):
             try: dates.append(date(int(m[3]),int(m[2]),int(m[1])).isoformat())
             except ValueError: pass
-        deadline=iit_list_deadline(j['source'],j.get('cells',[])) or j.get('deadline_candidate') or max(dates,default=None)
+        deadline=iit_list_deadline(j['source'],j.get('cells',[])) or j.get('deadline_candidate')
+        if not deadline and not j.get('cells') and not j.get('broad_notice'):deadline=max(dates,default=None)
         if deadline and deadline<day: continue
         links=j.get('official_links',[])
         if not links: continue
@@ -232,15 +265,15 @@ def opportunity_links(html, source, day, only_training=False):
         def handle_endtag(self,tag):
             if tag=='a' and self.href:
                 self.items.append((self.href,' '.join(' '.join(self.words).split())));self.href=None
-    p=Anchors();p.feed(html);result=[]
+    p=Anchors();p.feed(html);result=[]; old_links=expired_table_links(html,source,day)
     for href,title in p.items:
         if only_training and not (verify.INTERNSHIP.search(title) or verify.FELLOWSHIP.search(title)): continue
         if not broad_notice(source,title) and (not verify.ROLE.search(title) or not (verify.RELEVANCE.search(title) or (source['name'].startswith('IIT ') and IIT_HEALTH.search(title)))): continue
         if len(title)<18 or len(title)>700 or NON_VACANCY.search(title): continue
         url=urllib.parse.urljoin(source['url'],href)
         up=urllib.parse.urlsplit(url)
-        if up.scheme!='https' or up.hostname!=urllib.parse.urlsplit(source['url']).hostname: continue
-        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/|advertiseview\.jsp|/notices/|/recruitments/|/project[_-]positions|/career/|/careers/|/documents/|/document/|vacancies-desc\.php',url,re.I): continue
+        if not verify.source_origin_ok(url,source) or canonical(url) in old_links: continue
+        if not re.search(r'/job[s]?/|jobdetail|/vacanc(?:y|ies)(?:/|\.aspx)|/career[s]?/|/upload|/internship/|/fellowship/|/project/|/phd-opportunities/|/funding-scholarships/|/notice/|\.pdf|/web/content/|advertiseview\.jsp|/notices/|/recruitments/|/project[_-]positions|/career/|/careers/|/documents/|/document/|vacancies-desc\.php|/recruitment-for-|/advertisements-for-',url,re.I): continue
         result.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,deadline_candidate=None,official_links=[url],discovered=day,review_required=True,title=title,broad_notice=broad_notice(source,title)))
     return result
 

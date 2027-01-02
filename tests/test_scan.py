@@ -57,6 +57,25 @@ class Tests(unittest.TestCase):
         base={'id':'a','source':'Example','summary':'Recruitment for project staff','official_links':['https://example.org/notice.pdf'],'broad_notice':True,'last_attempt':'2027-01-01'}
         merged=scan.clean_discovered([base,dict(base,last_attempt=None)],'2027-01-02')
         self.assertEqual(merged[0]['last_attempt'],'2027-01-01')
+    def test_closed_table_rows_not_rediscovered(self):
+        src={'name':'AIIMS Patna – Advertisements','url':'https://aiimspatna.edu.in/advertisement','allowed_detail_hosts':['api.aiimspatna.edu.in'],'notice_wide':True}
+        page='<tr><th>Advertisement</th><th>Last Date</th></tr><tr><td><a href="https://api.aiimspatna.edu.in/advertisement/old.pdf">Recruitment for public health officer</a></td><td>Dec/31/2026</td></tr><tr><td><a href="https://api.aiimspatna.edu.in/advertisement/new.pdf">Recruitment of ICMR staff</a></td><td>Jan/09/2027</td></tr>'
+        rows=scan.parse_rows(page,src,'2027-01-02')
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['deadline_candidate'],'2027-01-09')
+        self.assertEqual(len(scan.opportunity_links(page,src,'2027-01-02')),1)
+        self.assertFalse(scan.verify.source_origin_ok('https://evil.example/notice.pdf',src))
+        self.assertEqual(scan.listing_date('20261231 31-Dec-2026'),'2026-12-31')
+        self.assertIsNone(scan.listing_date('20270105 05-Jan-2026'))
+    def test_dated_notice_priority(self):
+        src={'name':'Fixture','url':'https://example.org/jobs','notice_wide':True}
+        old={'id':'old','source':'Fixture','summary':'Recruitment notice','broad_notice':True,'official_links':['https://example.org/old.pdf']}
+        new=dict(old,id='new',deadline_candidate='2027-01-05',last_attempt='2027-01-01',official_links=['https://example.org/new.pdf'])
+        class Reader:
+            def __init__(self):self.urls=[]
+            def detail(self,url):self.urls.append(url);raise ValueError('fixture')
+        reader=Reader();scan.verify.collect([old,new],[src],'2027-01-02',max_details=1,reader=reader)
+        self.assertEqual(reader.urls,[new['official_links'][0]])
     def test_schema(self):
         for j in scan.read(scan.DATA/'jobs.json'): scan.validate(j)
 if __name__=='__main__':unittest.main()
