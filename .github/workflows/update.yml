@@ -43,7 +43,11 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
           fi
       - run: python -m unittest discover -s tests
-      - run: node --check dist/app.js && node --check dist/internships.js
+      - run: node --check dist/app.js && node --check dist/internships.js && node --check dist/mooc.js
+      - name: Check public MOOC course and registration links
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python scripts/audit_mooc.py
       - run: python scripts/scan.py
       - name: Persist source, archive and review queue
         run: |
