@@ -20,7 +20,7 @@
     ],
     "explicit_table_deadline": false,
     "remark": "title not matched in notice",
-    "last_attempt": "2027-01-02T18:18:25.383463+05:30"
+    "last_attempt": "2027-01-02T18:38:17.193833+05:30"
   },
   {
     "id": "67c421e7133a90a2bd46",
@@ -205,32 +205,6 @@
     "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
-    "id": "e886d56dee7f90860b67",
-    "source": "AIIMS Nagpur – Recruitment",
-    "summary": "5 | Advertisement for the posts of Project Research Scientist-I (Medical and Non-Medical), Project Nurse-I and Project Technical Support-I under the ICMR-funded M-LATTICE trial, Department of Radiation Oncology, AIIMS Nagpur | Project | AIIMS/NGP/RO/2026/78 Google Form Links: Apply: M-LATTICE trial (all four posts) Application Files: Advertisement and Application Form (Annexure 1) | 2026-12-21 | 2027-01-02 | Not available | Not available",
-    "deadline_candidate": "2027-01-02",
-    "official_links": [
-      "https://aiimsnagpur.edu.in/upload/recruitment/Advt_M_LATTICE_Trial_Radiation_Oncology_21122026.pdf"
-    ],
-    "discovered": "2027-01-02",
-    "review_required": true,
-    "cells": [
-      "5",
-      "Advertisement for the posts of Project Research Scientist-I (Medical and Non-Medical), Project Nurse-I and Project Technical Support-I under the ICMR-funded M-LATTICE trial, Department of Radiation Oncology, AIIMS Nagpur",
-      "Project",
-      "AIIMS/NGP/RO/2026/78 Google Form Links: Apply: M-LATTICE trial (all four posts) Application Files: Advertisement and Application Form (Annexure 1)",
-      "2026-12-21",
-      "2027-01-02",
-      "Not available",
-      "Not available"
-    ],
-    "explicit_table_deadline": true,
-    "broad_notice": true,
-    "posted_candidate": "2027-01-02",
-    "last_attempt": "2027-01-02T18:18:25.383480+05:30",
-    "remark": "multiple roles in official notice"
-  },
-  {
     "id": "1832c88215c276d5f551",
     "source": "AIIMS Mangalagiri – Vacancies",
     "summary": "26 | Advertisement for Recruitment of a Research Associate for the Technical Resource Centre under the Centre for Evidence-Based Guidelines, Department of Health Research, MOHFW Advertisement for Recruitment of a Research Associate for the Technical Resource Centre under the Centre for Evidence-Based Guidelines, Department of Health Research, MOHFW Advertisement for Recruitment of a Research Associate for the Technical Resource Centre under the Centre for Evidence-Based Guidelines, Department of Health Research, MOHFW | 28-September-2026 12:00 am | Project Project Project |  |  | ",
@@ -253,7 +227,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-09-28",
     "last_attempt": "2027-01-02T18:18:25.383484+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "2b5fafee0d18e24df9bb",
@@ -278,7 +252,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-05",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193855+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "fa851a6871d2ba7a974a",
@@ -302,7 +277,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-07-20",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193858+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "dc79141061a4e5079734",
@@ -755,7 +731,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-31",
-    "last_attempt": "2027-01-02T18:18:25.383494+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193868+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -933,7 +909,7 @@
     "explicit_table_deadline": false,
     "broad_notice": false,
     "posted_candidate": null,
-    "last_attempt": "2027-01-02T18:18:25.383498+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193873+05:30",
     "remark": "title not matched in notice"
   },
   {
@@ -997,7 +973,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-30",
-    "last_attempt": "2027-01-02T18:18:25.383501+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193875+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1049,7 +1025,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-26",
-    "last_attempt": "2027-01-02T18:18:25.383503+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193878+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1074,7 +1050,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-19",
-    "last_attempt": "2027-01-02T18:18:25.383506+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193880+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1099,7 +1075,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": null,
-    "last_attempt": "2027-01-02T18:18:25.383508+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193882+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1124,7 +1100,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-12",
-    "last_attempt": "2027-01-02T18:18:25.383510+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193884+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1148,7 +1124,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-23",
     "last_attempt": "2027-01-02T18:18:25.383512+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "2fb023ce2eba5a1681d9",
@@ -1217,7 +1193,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-29",
     "last_attempt": "2027-01-02T18:18:25.383515+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "13c98041250458d7172a",
@@ -1240,7 +1216,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-29",
     "last_attempt": "2027-01-02T18:18:25.383517+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "f285799f8fb0c64af73c",
@@ -1263,7 +1239,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-08",
     "last_attempt": "2027-01-02T18:18:25.383519+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "a55c59926e00c9de33fb",
@@ -1309,7 +1285,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-29",
     "last_attempt": "2027-01-02T18:18:25.383522+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "fbb5ae1ed1664e9acf61",
@@ -1378,7 +1354,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-16",
     "last_attempt": "2027-01-02T18:18:25.383525+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "668ba0ab4e0cc95dadae",
@@ -1401,7 +1377,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-12-29",
     "last_attempt": "2027-01-02T18:18:25.383527+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "dfa847d5f629a4441f2d",
@@ -1495,7 +1471,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-28",
-    "last_attempt": "2027-01-02T18:18:25.383530+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193892+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1522,7 +1498,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-22",
-    "last_attempt": "2027-01-02T18:18:25.383532+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193894+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -1673,7 +1649,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-29",
     "last_attempt": "2027-01-02T18:18:25.383534+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "2fe1da6cd3e10b221a83",
@@ -1698,7 +1674,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-29",
     "last_attempt": "2027-01-02T18:18:25.383536+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "e49962b55c29d7301244",
@@ -1748,7 +1724,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-23",
     "last_attempt": "2027-01-02T18:18:25.383539+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "fd03bb0994ec417829c0",
@@ -1773,7 +1749,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-10",
     "last_attempt": "2027-01-02T18:18:25.383541+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "b75bedc04d02435a89e8",
@@ -1798,7 +1774,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-07",
     "last_attempt": "2027-01-02T18:18:25.383543+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "1639196da99d2ac2d837",
@@ -1823,7 +1799,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-05",
     "last_attempt": "2027-01-02T18:18:25.383545+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "3a07bced8f8d6a2c3fe7",
@@ -1848,7 +1824,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-05",
     "last_attempt": "2027-01-02T18:18:25.383546+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "251f4d5734abbd85560e",
@@ -1924,7 +1900,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-09-25",
     "last_attempt": "2027-01-02T18:18:25.383549+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "36a070e2a4632d2d91f4",
@@ -1949,7 +1925,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-09-22",
     "last_attempt": "2027-01-02T18:18:25.383551+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "73312fa7cc6487dfd904",
@@ -1975,7 +1951,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-09-17",
     "last_attempt": "2027-01-02T18:18:25.383552+05:30",
-    "remark": "official detail inaccessible or unreadable"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "2172757ab38d5d58e9c9",
@@ -1999,7 +1975,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-09-02",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193902+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "9e149fa939831daf9271",
@@ -2023,7 +2000,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-31",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193904+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "a1f76af9e679525c1062",
@@ -2047,7 +2025,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-25",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193905+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "43433555d358f4350f67",
@@ -2071,7 +2050,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-18",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193907+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "592ec51706c042a64781",
@@ -2095,7 +2075,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-17",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193908+05:30",
+    "remark": "official detail inaccessible or unreadable"
   },
   {
     "id": "da7151f194e26e967fe5",
@@ -2120,7 +2101,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-11",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193910+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "ee2218b8a58704eaffd0",
@@ -2145,7 +2127,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-05",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193911+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "097329d0cba4c1f3bb8c",
@@ -2169,7 +2152,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-05",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193913+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "51902da54555f53e86d6",
@@ -2194,7 +2178,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-08-03",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193914+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "8f050badcc68c2720da1",
@@ -2218,7 +2203,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-07-23",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193916+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "3ac371bcfdac8fa6d4d6",
@@ -2242,7 +2228,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-07-17",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193918+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "fa8c5d582fa4778c559a",
@@ -2267,7 +2254,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-06-16",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193919+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "58f2f52ecba60d3295fd",
@@ -2291,7 +2279,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-06-15",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193921+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "78fc2025a331c24a7e77",
@@ -2315,7 +2304,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-06-14",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193922+05:30",
+    "remark": "multiple roles in official notice"
   },
   {
     "id": "2d8658782efe90412596",
@@ -2340,7 +2330,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-06-10",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193924+05:30",
+    "remark": "official detail inaccessible or unreadable"
   },
   {
     "id": "c137bf4b80bddcaf315d",
@@ -2414,7 +2405,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": "2026-06-06",
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.193926+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "4cb068fa9a004ebd1369",
@@ -6979,7 +6971,7 @@
     "title": "Download Advertisement",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383608+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "e838b93ce399b57675b5",
@@ -6994,7 +6986,7 @@
     "title": "Download Cycle-2 of Rolling Advertisement (Closed)",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383610+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "0aa325f894b54557a0b4",
@@ -7009,7 +7001,7 @@
     "title": "Download Cycle 1 Rolling Advertisement (Closed)",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383611+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "6062d31665d621110d10",
@@ -7024,7 +7016,7 @@
     "title": "Download Cycle-2 of Rolling Advertisement (open)",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383613+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "dc33a6a368db45443f5e",
@@ -7039,7 +7031,7 @@
     "title": "Download Cycle-1 of Rolling advertisement (closed)",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383615+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "f0a52899ed275110659b",
@@ -7270,7 +7262,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2027-01-01",
-    "last_attempt": "2027-01-02T18:18:25.383620+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193992+05:30",
     "remark": "multiple roles in official notice"
   },
   {
@@ -7293,7 +7285,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-31",
-    "last_attempt": "2027-01-02T18:18:25.383622+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193994+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -7316,7 +7308,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2027-01-01",
-    "last_attempt": "2027-01-02T18:18:25.383624+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193995+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -7339,7 +7331,7 @@
     "explicit_table_deadline": true,
     "broad_notice": true,
     "posted_candidate": "2026-12-22",
-    "last_attempt": "2027-01-02T18:18:25.383626+05:30",
+    "last_attempt": "2027-01-02T18:38:17.193997+05:30",
     "remark": "title not specific or relevant"
   },
   {
@@ -7559,7 +7551,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383630+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "ba11f4d689e66131a902",
@@ -7583,7 +7575,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383632+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "9fcffa45020eb72e45bc",
@@ -7632,7 +7624,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383634+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "f1af3ef45d7fbdb66945",
@@ -7661,7 +7653,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383636+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "c44ecc1302086db6670c",
@@ -7714,7 +7706,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383638+05:30",
-    "remark": "multiple roles in official notice"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "c63b490a380589f160e3",
@@ -7765,7 +7757,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383640+05:30",
-    "remark": "title not matched in notice"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "d883fc378e2f256a9c99",
@@ -7795,7 +7787,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383642+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "ad44980b6d3a85d49fd8",
@@ -7819,7 +7811,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383644+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "e12c723baa358e07626b",
@@ -7843,7 +7835,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383646+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "7137a2d5649a991875c4",
@@ -7867,7 +7859,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383648+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "11846568e16242b5f3b8",
@@ -7895,7 +7887,7 @@
     "broad_notice": true,
     "posted_candidate": null,
     "last_attempt": "2027-01-02T18:18:25.383649+05:30",
-    "remark": "multiple roles in official notice"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "af3627ec070f7bc66a76",
@@ -7967,7 +7959,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194005+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "c406466220cf055d8ae2",
@@ -7991,7 +7984,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194007+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "eb55835ae66cf997f327",
@@ -8017,7 +8011,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194008+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "11f4b96237616f2b6103",
@@ -8040,7 +8035,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194010+05:30",
+    "remark": "title not matched in notice"
   },
   {
     "id": "e5b743fdec927701070f",
@@ -8088,7 +8084,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194011+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "6b59a72a99e7d3020237",
@@ -8112,7 +8109,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194013+05:30",
+    "remark": "title not matched in notice"
   },
   {
     "id": "6aa80424180a652bc538",
@@ -8135,7 +8133,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194014+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "bc06ec222b6fb9182003",
@@ -8158,7 +8157,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194016+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "1caa85b75c308d0cd59c",
@@ -8182,7 +8182,8 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194017+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "5adcd623346105bdcfba",
@@ -8353,7 +8354,7 @@
     "title": "Recruitment for the post of Field Supervisor / Project Nurse III (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383657+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "a8e2ea45250d347b48e5",
@@ -8368,7 +8369,7 @@
     "title": "Recruitment for the post of Field Research Assistant / Project Nurse II (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383659+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "14d19176b3b19e1647e6",
@@ -8383,7 +8384,7 @@
     "title": "Recruitment for the post of Site Supervisor/ Project Research Scientist–I (Medical)",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383661+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "74ad8f4d3d3198afd5f6",
@@ -8398,7 +8399,7 @@
     "title": "Recruitment for the post of Admin Assistant",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383663+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "a7bfd1696db3b8d212a7",
@@ -8413,7 +8414,7 @@
     "title": "Recruitment for the post of Field Research Assistant / Project Technical Staff II (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383665+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "4d10f07b772556275ec8",
@@ -8428,7 +8429,7 @@
     "title": "Recruitment for the post of Field Research Assistant / Project Technical Staff I (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383667+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "08ae350d7c2ec73baa14",
@@ -8443,7 +8444,7 @@
     "title": "Recruitment for the post of Field Supervisor / Project Nurse III (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383668+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "53f5e190d9b6edcd6157",
@@ -8458,7 +8459,7 @@
     "title": "Recruitment for the post of Field Research Assistant / Project Nurse II (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383670+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "02196a261f614206678f",
@@ -8473,7 +8474,7 @@
     "title": "Recruitment for the post of Site Data Manager / Project Research Scientist–II (Non-Medical) (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383672+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "edc6364f174dbb2d5313",
@@ -8488,7 +8489,7 @@
     "title": "Recruitment for the post of Site Supervisor/Project Research Scientist–I (Medical/Non-Medical) (ISTHMUS), Tripura",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383674+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "469589f9e2ea1954aeee",
@@ -8503,7 +8504,7 @@
     "title": "Recruitment for the post of Field Research Assistant / Project Technical Staff II (ISTHMUS)",
     "broad_notice": true,
     "last_attempt": "2027-01-02T18:18:25.383676+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "30769b0810558f04e8f7",
@@ -8517,7 +8518,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Research Assistant / Project Technical Staff I (ISTHMUS)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194024+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "c1a8bbddc4fa7774c56d",
@@ -8531,7 +8533,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Supervisor/ Project Nurse III (ISTHMUS)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194026+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "164b4a38210b97f3c64a",
@@ -8545,7 +8548,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Research Assistant / Project Nurse II (ISTHMUS)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194027+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "38b3a0f723b1d915122f",
@@ -8559,7 +8563,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Site Data Manager / Project Research Scientist–II (Non-Medical) (ISTHMUS)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194029+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "0845bceb943cff0585fb",
@@ -8573,7 +8578,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Site Supervisor/ Project Research Scientist–I (Medical/Non-Medical) (ISTHMUS)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194030+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "56904891bc95266e8bd8",
@@ -8587,7 +8593,8 @@
     "review_required": true,
     "title": "Recruitment for the position of Field Research Associate (CMAM)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194031+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "b0e4744f724447209751",
@@ -8601,7 +8608,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Human Resources Executive",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194033+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "0f55d81a295c96e99849",
@@ -8615,7 +8623,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Finance Assistant",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194034+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "01248271fbb6bfa193b5",
@@ -8629,7 +8638,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Volunteer",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194036+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "045da9b8d07924e14956",
@@ -8643,7 +8653,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Project Research Scientist – III (Medical)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194037+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "596de19f77ff3e6468b9",
@@ -8657,7 +8668,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Officer (RRH)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194039+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "f6b9b89dc8b4227b2137",
@@ -8671,7 +8683,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Admin Assistant",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194040+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "a1523b5ac2eb390778e1",
@@ -8685,7 +8698,8 @@
     "review_required": true,
     "title": "Recruitment for the position of Laboratory Assistant / Project Technical Support (GDP-FINER)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194042+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "a99ed8a569980fc9475a",
@@ -8699,7 +8713,8 @@
     "review_required": true,
     "title": "Recruitment for the position of Laboratory Associate / Project Scientist-B (Non Medical) (GDP-FINER)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194043+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "80dd3618f5320f4d5497",
@@ -8713,7 +8728,8 @@
     "review_required": true,
     "title": "Recruitment for the position of Field Investigator (ICSSR)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194044+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "b48de1ef8feff4c4c9b7",
@@ -8727,7 +8743,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Research Assistant (ZVBD)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194046+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "23fe7e17111f6ceeab36",
@@ -8741,7 +8758,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Volunteer (ICSSR)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194047+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "5543f051c37e5d97d95d",
@@ -8755,7 +8773,8 @@
     "review_required": true,
     "title": "Recruitment for the post of Field Volunteer (CMAM)",
     "broad_notice": true,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194049+05:30",
+    "remark": "title not specific or relevant"
   },
   {
     "id": "8c5b75090aa2b9196f41",
@@ -9925,7 +9944,7 @@
     "broad_notice": true,
     "posted_candidate": "2026-10-05",
     "last_attempt": "2027-01-02T18:18:25.383701+05:30",
-    "remark": "title not specific or relevant"
+    "remark": "Not confirmed by an official detail check; consult the employer notice."
   },
   {
     "id": "41b1cc9c09c3884613af",
@@ -10416,6 +10435,7 @@
     "explicit_table_deadline": false,
     "broad_notice": true,
     "posted_candidate": null,
-    "remark": "Not confirmed by an official detail check; consult the employer notice."
+    "last_attempt": "2027-01-02T18:38:17.194075+05:30",
+    "remark": "title not specific or relevant"
   }
 ]
