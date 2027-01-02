@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Public Health Careers India",
   "short_name": "PH Careers",
-  "description": "Independent public health jobs, internships and career counselling.",
+  "description": "Independent public health jobs, internships, MOOCs, online learning and career counselling.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -29,6 +29,19 @@
       "short_name": "Counselling",
       "description": "Book an expert counselling session",
       "url": "./guidance.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "MOOC & Online Learning",
+      "short_name": "MOOCs",
+      "description": "Browse public health and research courses",
+      "url": "./mooc.html",
       "icons": [
         {
           "src": "icon-192.png",
