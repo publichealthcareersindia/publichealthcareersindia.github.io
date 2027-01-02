@@ -275,7 +275,7 @@ def verify(candidate, source, body, structured, day, url, diagnostic=None):
         if listed_deadline and listed_deadline not in (deadline,event):return reject('deadline disagreement')
         criteria=qualification_block(body)
     if event and deadline:deadline=min(deadline,event)
-    if not deadline or deadline<day or (deadline==day and not (event or offline)):return reject('deadline has passed or is today')
+    if not deadline or deadline<day:return reject('deadline has passed')
     if WALK_IN.search(body) and not event:return reject('walk-in date missing or unreadable')
     if not criteria or not EDUCATION.search(criteria):return reject('qualification section not readable')
     tags=degree_tags(criteria)
@@ -368,11 +368,11 @@ def collect(fresh, sources, day, budget=220, max_details=80, reader=None):
             seen.add(canonical(url));checked+=1
             try:
                 body,structured=reader.detail(url); diagnostic=[]; result=verify(c,source,body,structured,day,url,diagnostic) or verify_group_notice(c,source,body,structured,day,url)
-                outcomes.append({'source':source['name'],'id':c.get('id',''), 'result':'checked' if result else diagnostic[0] if diagnostic else 'incomplete'})
+                outcomes.append({'source':source['name'],'id':c.get('id',''), 'url':canonical(url), 'result':'checked' if result else diagnostic[0] if diagnostic else 'incomplete'})
                 if result:
                     category,record=result;accepted.add(canonical(url));(interns if category=='internship' else jobs).append(record)
                     break
-            except Exception:failures+=1;outcomes.append({'source':source['name'],'id':c.get('id',''),'result':'official detail inaccessible or unreadable'})
+            except Exception:failures+=1;outcomes.append({'source':source['name'],'id':c.get('id',''),'url':canonical(url),'result':'official detail inaccessible or unreadable'})
     return jobs,interns,accepted,{'detail_checks':checked,'detail_failures':failures,'auto_jobs':sum(x['type']!='Fellowship' for x in jobs),'auto_fellowships':sum(x['type']=='Fellowship' for x in jobs),'auto_internships':len(interns),'scanner_limit':max_details,'eligible_candidates':len(candidates),'deferred_candidates':max(0,len(candidates)-len({o['id'] for o in outcomes})),'outcomes':outcomes}
 
 def merge_manual(existing,new,link_key):
@@ -384,15 +384,32 @@ def merge_manual(existing,new,link_key):
         if k not in used:result.append(x);used.add(k)
     return result
 
-def merge_internship_history(existing,new,day):
+def retain_open_verified(existing,new,link_key,day,closed_urls=(),kind='job'):
+    """Do not equate a skipped or failed recheck with an official closure."""
+    result=merge_manual(existing,new,link_key)
+    used={canonical(x[link_key]) for x in result}
+    closed=set(closed_urls)
+    for x in existing:
+        url=canonical(x[link_key])
+        if x.get('verification_method')!=METHOD or url in used or url in closed or x.get('archive_reason') or x.get('status')=='archived' or x.get('deadline','')<day:
+            continue
+        entry=dict(x)
+        if kind=='job':
+            entry['deadline_note']=entry.get('deadline_note','').split(' Latest recheck:')[0]+' Latest recheck: not confirmed this scan; check the official notice for changes.'
+        else:
+            entry['status']='Previously checked; latest recheck unavailable'
+        result.append(entry);used.add(url)
+    return result
+
+def merge_internship_history(existing,new,day,closed_urls=()):
     """Retain expired and temporarily unconfirmed dated calls outside Open."""
-    active=merge_manual(existing,new,'url')
+    active=retain_open_verified(existing,new,'url',day,closed_urls,kind='internship')
     ids={x.get('id') for x in active if x.get('id')}
     urls={canonical(x['url']) for x in active}
     for x in existing:
         if x.get('verification_method')!=METHOD or x.get('id') in ids or canonical(x['url']) in urls:
             continue
-        reason='expired' if x.get('deadline','')<day else 'not-reconfirmed'
-        active.append(dict(x,archive_reason=reason,status='Expired call' if reason=='expired' else 'Previously checked — not reconfirmed'))
+        reason='expired' if x.get('deadline','')<day else 'officially-closed' if canonical(x['url']) in closed_urls else 'not-reconfirmed'
+        active.append(dict(x,archive_reason=reason,status='Expired call' if reason=='expired' else 'Officially closed' if reason=='officially-closed' else 'Previously checked — not reconfirmed'))
         urls.add(canonical(x['url']))
     return active

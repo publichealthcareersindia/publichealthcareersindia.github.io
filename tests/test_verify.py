@@ -18,7 +18,8 @@ class VerifyTests(unittest.TestCase):
     def test_no_guessing(self):
         for body in [BODY.replace('5th January 2027','6th January 2027'),BODY.replace('Last date for receiving applications is','Posted on'), BODY.replace('Qualifications: MBBS and a Master of Public Health (MPH).','Duties: support public health.'), BODY+' Applications are closed.',BODY.replace(TITLE,'Other role'), BODY.replace('How to apply: submit your application online.',''),BODY+' Closing date: 06/01/2027.']:
             self.assertIsNone(verify.verify(CAND,SRC,body,[],DAY,URL),body)
-        self.assertIsNone(verify.verify(CAND,SRC,BODY,[],'2027-01-05',URL))
+        self.assertIsNotNone(verify.verify(CAND,SRC,BODY,[],'2027-01-05',URL))
+        self.assertIsNone(verify.verify(CAND,SRC,BODY,[],'2027-01-06',URL))
         self.assertIsNone(verify.verify(CAND,SRC,BODY,[],DAY,'https://external.example/notice'))
     def test_document_date_and_explicit_table_header(self):
         page='<tr><th>Job code</th><th>Job application title</th><th>Publish date</th><th>Last date</th></tr><tr><td>JC</td><td>'+TITLE+'</td><td>04/12/2026</td><td>05/01/2027</td><td><a href="/web/content/123?download=true">Notice</a></td></tr>'
@@ -73,10 +74,26 @@ class VerifyTests(unittest.TestCase):
     def test_internship_history_preserves_older_calls(self):
         x={'id':'x','url':'https://example.org/job/x','deadline':'2027-01-05','verification_method':verify.METHOD,'status':'Automatically checked call'}
         history=verify.merge_internship_history([x],[],DAY)
-        self.assertEqual(history[0]['archive_reason'],'not-reconfirmed')
+        self.assertNotIn('archive_reason',history[0])
+        self.assertEqual(history[0]['status'],'Previously checked; latest recheck unavailable')
         expired=verify.merge_internship_history(history,[],'2027-01-06')
         self.assertEqual(expired[0]['archive_reason'],'expired')
         self.assertEqual(verify.merge_internship_history(history,[x],DAY),[x])
+    def test_verified_jobs_survive_skipped_scan(self):
+        _,job=verify.verify(CAND,SRC,BODY,[],DAY,URL)
+        kept=verify.retain_open_verified([job],[],'notification',DAY)
+        self.assertEqual(kept[0]['verified'],job['verified'])
+        self.assertIn('not confirmed this scan',kept[0]['deadline_note'])
+        self.assertEqual(verify.retain_open_verified(kept,[],'notification',DAY),kept)
+        self.assertEqual(verify.retain_open_verified([job],[],'notification',DAY,{verify.canonical(URL)}),[])
+        self.assertEqual(verify.retain_open_verified([job],[],'notification','2027-01-06'),[])
+        self.assertEqual(verify.retain_open_verified(kept,[job],'notification',DAY),[job])
+    def test_explicit_closure_reports_url(self):
+        class Closed:
+            def detail(self,url):return BODY+' Applications are closed.',[]
+        _,_,_,stats=verify.collect([CAND],[SRC],DAY,reader=Closed())
+        self.assertEqual(stats['outcomes'][0]['result'],'closed notice')
+        self.assertEqual(stats['outcomes'][0]['url'],verify.canonical(URL))
     def test_multiple_roles_not_inferred(self):
         self.assertIsNone(verify.verify(CAND,SRC,BODY+' Multiple posts are advertised.',[],DAY,URL))
     def test_blocked_documents_are_not_promoted(self):

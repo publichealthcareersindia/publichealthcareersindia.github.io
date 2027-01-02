@@ -209,7 +209,7 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as executor:
         for completed in executor.map(scan_host,groups.values()):
             for source,rows,report in completed:
-                old_links=set(report.pop('expired_table_links',[]))
+                old_links=set(report.get('expired_table_links',[]))
                 fresh.extend(rows); reports.append(report)
                 if old_links:queue={k:v for k,v in queue.items() if v['source']!=source['name'] or not v.get('official_links') or canonical(v['official_links'][0]) not in old_links}
                 if report['status']=='scanned' and is_aiims_jodhpur_source(source):
@@ -300,25 +300,39 @@ if __name__=='__main__':
             except Exception as e: reports.append(dict(source=source['name'],status='skipped',reason=str(e)[:180]))
         interns=clean_discovered(interns,day)
         jobs=clean_discovered(jobs,day)
-        # Verify only fresh notices from this run, then refresh machine-published records.
-        # Human-reviewed existing listings are preserved. Automatic listings that
-        # cannot be reconfirmed leave the active feed but stay in searchable history.
+        # Recheck pending notices and verified active calls. Source outages
+        # are not evidence that an officially dated call has closed.
         sources=read(DATA/'sources.json')+read(DATA/'internship-sources.json')
         reviewed={verify.canonical(j['notification']) for j in read(DATA/'jobs.json') if j.get('verification_method')!=verify.METHOD}
-        candidates=clean_discovered(all_rows+fresh,day)
+        previous_jobs=read(DATA/'jobs.json')
+        previous_interns=read(DATA/'internships.json')
+        source_map={x['name']:x for x in sources}
+        rechecks=[]
+        for j in previous_jobs+previous_interns+read(DATA/'archive.json'):
+            source=source_map.get(j.get('auto_source'))
+            if not source or j.get('verification_method')!=verify.METHOD or j.get('deadline','')<day or j.get('archive_reason') not in (None,'not-reconfirmed'):continue
+            url=j.get('notification') or j.get('url')
+            title=j['title'].removeprefix('Official recruitment notice – ')
+            rechecks.append(dict(id=hashlib.sha256(canonical(url).encode()).hexdigest()[:20],source=source['name'],summary=title,title=title,official_links=[url],deadline_candidate=j['deadline'],broad_notice=bool(source.get('notice_wide')),last_attempt=j.get('last_recheck_attempt',j.get('verified','')),discovered=day,review_required=True))
+        candidates=clean_discovered(all_rows+fresh+rechecks,day)
         candidates=[j for j in candidates if not any(verify.canonical(u) in reviewed for u in j.get('official_links',[]))]
         aut_jobs,aut_interns,accepted,stats=verify.collect(candidates,sources,day,reader=READER)
         attempted={o['id'] for o in stats['outcomes']}
         for j in all_rows+jobs+interns:
             if j['id'] in attempted:j['last_attempt']=now().isoformat()
-        previous_jobs=read(DATA/'jobs.json')
-        merged_jobs=verify.merge_manual(previous_jobs,aut_jobs,'notification')
+        closed_urls={o['url'] for o in stats['outcomes'] if o.get('url') and o['result']=='closed notice'}
+        for report in read(DATA/'status.json')['results']:
+            closed_urls.update(verify.canonical(u) for u in report.get('expired_table_links',[]))
+        merged_jobs=verify.retain_open_verified(previous_jobs,aut_jobs,'notification',day,closed_urls)
         active_ids={j['id'] for j in merged_jobs}
-        historical=read(DATA/'archive.json')+[dict(j,status='archived',archive_reason='not-reconfirmed') for j in previous_jobs if j.get('verification_method')==verify.METHOD and j['id'] not in active_ids]
+        historical=read(DATA/'archive.json')+[dict(j,status='archived',archive_reason='officially-closed' if verify.canonical(j['notification']) in closed_urls else 'not-reconfirmed') for j in previous_jobs if j.get('verification_method')==verify.METHOD and j['id'] not in active_ids]
         historical=[dict(j,archive_reason='expired') if expired_by(j,day,now()) else j for j in historical]
         merged_jobs,historical=archive(merged_jobs,historical,day,now())
         write(DATA/'archive.json',historical)
-        merged_interns=verify.merge_internship_history(read(DATA/'internships.json'),aut_interns,day)
+        merged_interns=verify.merge_internship_history(previous_interns,aut_interns,day,closed_urls)
+        attempted_urls={o['url'] for o in stats['outcomes'] if o.get('url')}
+        for j in merged_jobs+merged_interns:
+            if j.get('verification_method')==verify.METHOD and verify.canonical(j.get('notification') or j.get('url')) in attempted_urls:j['last_recheck_attempt']=now().isoformat()
         for j in merged_jobs: validate(j)
         write(DATA/'jobs.json',dedupe(merged_jobs))
         write(DATA/'internships.json',merged_interns)
@@ -327,7 +341,7 @@ if __name__=='__main__':
         def outstanding(items):
             return [dict(j,remark=outcomes.get(j['id'],'Not confirmed by an official detail check; consult the employer notice.')) for j in items if not any(verify.canonical(u) in accepted|approved_links for u in j.get('official_links',[]))]
         # Never relabel an incomplete candidate as a checked opportunity.
-        write(q,outstanding(all_rows))
+        write(q,outstanding(clean_discovered(all_rows+jobs+interns,day)))
         write(DATA/'discovered.json',outstanding(jobs))
         write(DATA/'internship-discovered.json',outstanding(interns))
         status=read(DATA/'status.json')
