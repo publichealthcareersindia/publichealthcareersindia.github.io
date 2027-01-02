@@ -1,5 +1,5 @@
 {
-  "last_run": "2027-01-02T18:11:26.950839+05:30",
+  "last_run": "2027-01-02T18:18:25.483148+05:30",
   "results": [
     {
       "source": "UNFPA careers",
@@ -29,413 +29,493 @@
   ],
   "verification": {
     "detail_checks": 80,
-    "detail_failures": 26,
-    "auto_jobs": 4,
+    "detail_failures": 8,
+    "auto_jobs": 3,
     "auto_fellowships": 0,
     "auto_internships": 0,
     "scanner_limit": 80,
     "eligible_candidates": 465,
-    "deferred_candidates": 392,
+    "deferred_candidates": 401,
     "outcomes": [
       {
         "source": "AIIMS Nagpur – Recruitment",
         "id": "e886d56dee7f90860b67",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Advt_M_LATTICE_Trial_Radiation_Oncology_21122026.pdf",
         "result": "multiple roles in official notice"
       },
       {
         "source": "AIIMS Rishikesh – Project jobs",
         "id": "6e3d2808e5d04a5599c2",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/Advertisemen.pdf",
         "result": "checked"
-      },
-      {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "ab6477026cbae4878be2",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "ICMR",
-        "id": "9bff7bdc3a2b8b19e003",
-        "result": "title not matched in notice"
-      },
-      {
-        "source": "AIIMS Rishikesh – Recruitment",
-        "id": "150e74d2dcc24a9ccb51",
-        "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Nagpur – Recruitment",
         "id": "48687fcc72367e5358e5",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Advt_Project_Nurse_II_and_PTS_II_SMRITI_Anaesthesiology_29122026.pdf",
         "result": "checked"
       },
       {
         "source": "AIIMS Rishikesh – Project jobs",
-        "id": "3f57da2fc38c8ce7f193",
+        "id": "d89267c5f0b4669fc443",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/Adv.pdf",
+        "result": "checked"
+      },
+      {
+        "source": "ICMR",
+        "id": "9bff7bdc3a2b8b19e003",
+        "url": "https://icmr.gov.in/icmrobject/uploads/Recruitment/1797933456_advertisement1.PDF",
+        "result": "title not matched in notice"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "481d6442990902463f2c",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/IRDL_AD%2031%2012%202026.pdf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
-        "id": "c3bd94925afdb0cae2a5",
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "481d6442990902463f2c",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/Application%20form_VRDL.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "ICMR",
         "id": "98c3ab027513f9f2f6ae",
+        "url": "https://icmr.gov.in/icmrobject/uploads/Recruitment/1798796084_detailednotification.pdf",
         "result": "title not matched in notice"
       },
       {
         "source": "ICMR",
         "id": "98c3ab027513f9f2f6ae",
+        "url": "https://icmr.gov.in/icmrobject/uploads/Recruitment/1798796205_application.pdf",
         "result": "title not matched in notice"
-      },
-      {
-        "source": "AIIMS Rishikesh – Recruitment",
-        "id": "eb1b5b38d68910d234f9",
-        "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Nagpur – Recruitment",
         "id": "1a22ab7841d46a970c17",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Advt_PTS_III_Transfusion_Medicine_30122026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Project jobs",
+        "id": "3f57da2fc38c8ce7f193",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/manpower%20for%20project%20word%20File%20Dr.%20Vikas.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Rishikesh – Project jobs",
         "id": "8bce6d57724202f3f93b",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/manpower%20for%20project%20pdf%20File.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Recruitment",
+        "id": "eb1b5b38d68910d234f9",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/Final%20Advt%20Tutor-Demonstrator%20of%20AIIMS%20Rishikesh-upldate%2030122026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Rishikesh – Recruitment",
+        "id": "150e74d2dcc24a9ccb51",
+        "url": "https://aiimsrishikesh.edu.in/images/upload_documents/Final%20Notice%20for%20empanellment%20of%20Law%20firms%20advocates%20for%20publication%20on%20website%20%281%29.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "45c0f557cf298f52a7ca",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Advt_Biomedical_Engineer_28122026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "45c0f557cf298f52a7ca",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Application_Form_Biomedical_Engineer_28122026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "7e75cd01e1f3784bdeff",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Advt_Technical_Coordinator_CoE_Rare_Diseases_22122026.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Nagpur – Recruitment",
+        "id": "7e75cd01e1f3784bdeff",
+        "url": "https://aiimsnagpur.edu.in/upload/recruitment/Application_Form_Technical_Coordinator_22122026.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Raipur – Intramural and extramural project vacancies",
         "id": "ad90fced02420c011e32",
+        "url": "https://new.aiimsraipur.edu.in/user/vacancies-desc.php?descscr=961&desctype=Advrt",
         "result": "multiple roles in official notice"
-      },
-      {
-        "source": "AIIMS Nagpur – Recruitment",
-        "id": "7e75cd01e1f3784bdeff",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Nagpur – Recruitment",
-        "id": "7e75cd01e1f3784bdeff",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Rishikesh – Project jobs",
-        "id": "481d6442990902463f2c",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Rishikesh – Project jobs",
-        "id": "481d6442990902463f2c",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Nagpur – Recruitment",
-        "id": "45c0f557cf298f52a7ca",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Nagpur – Recruitment",
-        "id": "45c0f557cf298f52a7ca",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Rishikesh – Project jobs",
-        "id": "d89267c5f0b4669fc443",
-        "result": "checked"
       },
       {
         "source": "AIIMS Raipur – Intramural and extramural project vacancies",
         "id": "98c8ea98a7c6c0cbe018",
+        "url": "https://new.aiimsraipur.edu.in/user/vacancies-desc.php?descscr=959&desctype=Advrt",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "ab6477026cbae4878be2",
+        "url": "https://new.aiimsraipur.edu.in/user/vacancies-desc.php?descscr=960&desctype=Advrt",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Raipur – Intramural and extramural project vacancies",
+        "id": "c3bd94925afdb0cae2a5",
+        "url": "https://new.aiimsraipur.edu.in/user/vacancies-desc.php?descscr=957&desctype=Advrt",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS New Delhi – Recruitment",
-        "id": "44da13aadce20b8b3b03",
+        "id": "beca1efe1e8317bd93d0",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25532",
         "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "5121ce3f805258a69c48",
-        "result": "checked"
-      },
-      {
-        "source": "AIIMS Raipur – Non-faculty recruitment",
-        "id": "12c0a0f44bbdb437706f",
+        "id": "545b4e19592ac3021798",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Advertisement-for-recruitment-of-Senior-Residents-Senior-Demonstrators-at-AIIMS-Mangalagiri-Oct-2026.pdf",
         "result": "title not specific or relevant"
-      },
-      {
-        "source": "NHM Meghalaya – Recruitment",
-        "id": "5454189e2f4f91a50419",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "2990dfb35464b9f82625",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "UNICEF – Global vacancies",
-        "id": "3e6d932af96bf1cf4d3f",
-        "result": "application instructions not readable"
-      },
-      {
-        "source": "UNFPA – Global jobs",
-        "id": "1b5ea8d0cdb7349e32a6",
-        "result": "qualification section not readable"
       },
       {
         "source": "AIIMS Jammu – Open positions",
-        "id": "28ba119fb9afafbe664e",
+        "id": "e2e08b605c8918ade05b",
+        "url": "https://aiimsjammu.edu.in/wp-content/uploads/2026/11/Advertisement-Faculty-Recruitent-2026-3-1.pdf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "IIT BHU Varanasi – Positions available",
-        "id": "2acf7a3106c0e93aa7c0",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "9e1a61bc2c1033ee7661",
-        "result": "official detail inaccessible or unreadable"
+        "id": "4a8563caf23668ae63fb",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/6th_rolling_faculty_recruitment_phase2_03072023012832577.pdf",
+        "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "2c1e3caf7cf4fb90b51b",
+        "id": "cd9cb4b5156ef868140b",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-supervisor-project-nurse-iii-isthmus-tripura-2",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS New Delhi – Recruitment",
-        "id": "fbb5ae1ed1664e9acf61",
+        "id": "13c98041250458d7172a",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25533",
         "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "0f63a11f11e63db5aa59",
+        "id": "2fe1da6cd3e10b221a83",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Advertisement-for-recruitment-of-Tutors.-Demonstrators-on-contractual-basis-October-2026.pdf",
         "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Non-faculty recruitment",
-        "id": "ec97a0baaea58d289f5b",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "NHM Meghalaya – Recruitment",
-        "id": "c9b7447ac1e1dd4ffc01",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "f03eee2a49c98cef5041",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "UNICEF – Global vacancies",
-        "id": "d03200d9ab0a3a4b2a68",
-        "result": "application instructions not readable"
       },
       {
         "source": "AIIMS Jammu – Open positions",
-        "id": "50f2410f4c098a8b6d14",
+        "id": "e838b93ce399b57675b5",
+        "url": "https://aiimsjammu.edu.in/wp-content/uploads/2026/09/Advt-SR-Cycle-2-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "b2d832136b7f8bef62ba",
+        "id": "ba11f4d689e66131a902",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/nonfaculty_recruitment_of_deputation_phase_x_16082023051958730.pdf",
         "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "b2d832136b7f8bef62ba",
-        "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "IIPH Shillong",
-        "id": "9472ba08a73d20bf6093",
+        "id": "a8e2ea45250d347b48e5",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-nurse-ii-isthmus-2",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS New Delhi – Recruitment",
-        "id": "fc55c3c73db8c4f84497",
+        "id": "0c264cc23a74527a2d14",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25534",
         "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "50b55ceb368da3ff32b9",
+        "id": "08ba7abce17fdf77b163",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Schedule-for-Screening-Written-Test-and-Interview.pdf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "AIIMS Raipur – Non-faculty recruitment",
-        "id": "aba29921d29fb16a7203",
+        "source": "AIIMS Jammu – Open positions",
+        "id": "0aa325f894b54557a0b4",
+        "url": "https://aiimsjammu.edu.in/wp-content/uploads/2026/03/Draft-Advertisement.pdf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "NHM Meghalaya – Recruitment",
-        "id": "1539a55d8efa1a9cf3ff",
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "5862004d82df83e27726",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/srf_advt_biochemistry_31082023054455695.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "5862004d82df83e27726",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/new_doc_09192023_1607_20092023023805824.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "14d19176b3b19e1647e6",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-site-supervisor-project-research-scientist-i-medical",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "668ba0ab4e0cc95dadae",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25530",
         "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "393153db66c5e457f231",
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "fd03bb0994ec417829c0",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Advertisement-draft-for-Research-Scientist-B-Non-Medical-staff-recruitment-Reg.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "6062d31665d621110d10",
+        "url": "https://aiimsjammu.edu.in/wp-content/uploads/2025/10/Rolling-Advt-Cycle-2-2.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "f1af3ef45d7fbdb66945",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/sr_recruitment_29092023112452264.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "f1af3ef45d7fbdb66945",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/sr_interview_schedule_11102023065958984.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "f1af3ef45d7fbdb66945",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/sr_eligibility_list_12102023075730852.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "74ad8f4d3d3198afd5f6",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-admin-assistant-3",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "cbb59f3c1906bbc03129",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25496",
         "result": "official detail inaccessible or unreadable"
       },
       {
-        "source": "UNICEF – Global vacancies",
-        "id": "745dccd10d72ccbcd7b8",
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "b75bedc04d02435a89e8",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Postponement-notice_Nursing.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Jammu – Open positions",
+        "id": "dc33a6a368db45443f5e",
+        "url": "https://aiimsjammu.edu.in/wp-content/uploads/2025/06/SR-Rolling-Advertisement-2025-3.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "e12dba938f4480c05a91",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/6th_rolling_advertisement_6275_phase_4_16112023051711042.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "e12dba938f4480c05a91",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/provisional_eligibility_list_for_6th_rolling_faculty_recruitment_phase4_12122023112630335.pdf",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "e12dba938f4480c05a91",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/final_faculty_interview_eligibility_list_18122023041900117.pdf",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "a7bfd1696db3b8d212a7",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-technical-staff-ii-isthmus-tripura",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS New Delhi – Recruitment",
+        "id": "f1afa88d7032281637e3",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25439",
+        "result": "official detail inaccessible or unreadable"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "1639196da99d2ac2d837",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Notice-Closing-Date-for-Recruitment-of-Non-faculty-Group-A-B-posts-on-Deputation-Basis-at-AIIMS-Mangalagiri.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "8c25d414a6c6c2979840",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/rata_project_advertisement_new_07032024121634186.pdf",
+        "result": "missing or ambiguous closing date"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "8c25d414a6c6c2979840",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/corrigendum__06042024014551269.pdf",
         "result": "title not matched in notice"
       },
       {
-        "source": "AIIMS Jammu – Open positions",
-        "id": "557df2c39d7840ff9990",
-        "result": "title not specific or relevant"
-      },
-      {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "79acbf96c55e6ba969d3",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "79acbf96c55e6ba969d3",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "249f9c2b0d59a6a06230",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS New Delhi – Recruitment",
-        "id": "2fb023ce2eba5a1681d9",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "460cde9dffcc0596daaf",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Raipur – Non-faculty recruitment",
-        "id": "9513a8e88f061158223d",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "NHM Meghalaya – Recruitment",
-        "id": "1f44aae0e59c7b383b97",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "57ac4e311a55281ed683",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "UNICEF – Global vacancies",
-        "id": "600c506685db8b897a87",
+        "id": "8c25d414a6c6c2979840",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/provisionally_eligible_candidate_list_06042024015508113.pdf",
         "result": "title not matched in notice"
       },
       {
-        "source": "AIIMS Jammu – Open positions",
-        "id": "5c704a9ff442512c5cf1",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "add07509a641c31b0217",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
         "source": "IIPH Shillong",
-        "id": "3884a33b663df9edf20c",
+        "id": "4d10f07b772556275ec8",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-technical-staff-i-isthmus-tripura",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS New Delhi – Recruitment",
-        "id": "dfa847d5f629a4441f2d",
+        "id": "f285799f8fb0c64af73c",
+        "url": "https://aiims.edu/index.php/hi/2015-04-29-04-51-47/2015-04-29-04-52-33?id=25313",
         "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "dc1363601ffca219324f",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "f5f8018062accddc44b0",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Jammu – Open positions",
-        "id": "687777dab71946274b33",
+        "id": "3a07bced8f8d6a2c3fe7",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Recruitment-Advertisement-INHIBIT-Study-and-Application-Form-1st-October-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "e23fa5f1329a9b03dba9",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "IIPH Shillong",
-        "id": "70358e8f43666a9a573a",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS New Delhi – Recruitment",
-        "id": "a55c59926e00c9de33fb",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "ab9878c161230d41270b",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "c07d8d79ecc29333ec11",
-        "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Jammu – Open positions",
-        "id": "8830ac52ef735499afe0",
+        "id": "d883fc378e2f256a9c99",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/contractual_post_advertisement_of_non_faculty_posts_06082024_015100652.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "AIIMS Deoghar – Recruitment",
-        "id": "e1750364f09782cc5e23",
+        "id": "d883fc378e2f256a9c99",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/corrigendum_for_nonfaculty_cont_recruitment_19082024_053404808.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "d883fc378e2f256a9c99",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/eligibility_list_of_contractual_rectt_of_non_faculty_post_30122024100335627.pdf",
         "result": "title not specific or relevant"
       },
       {
         "source": "IIPH Shillong",
-        "id": "1ba66d73aa2320d6285d",
+        "id": "08ae350d7c2ec73baa14",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-supervisor-project-nurse-iii-isthmus-tripura",
         "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS New Delhi – Recruitment",
-        "id": "1610bed01a77781df3e3",
-        "result": "official detail inaccessible or unreadable"
       },
       {
         "source": "AIIMS Mangalagiri – Vacancies",
-        "id": "8c921c5ac16e2ea7cb98",
+        "id": "9f80b367f5132127fd6f",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Closing-date-notice_Faculty-Advt-2026.pdf",
         "result": "title not specific or relevant"
       },
       {
-        "source": "NEIGRIHMS Shillong – Recruitment notices",
-        "id": "db1c502f25b8847d6fc4",
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "ad44980b6d3a85d49fd8",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/advt_dda_gorakhpur_debghar_rewari_darbhanga_05112024_055138594.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "53f5e190d9b6edcd6157",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-nurse-ii-isthmus-tripura",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "1832c88215c276d5f551",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/09/Research-associate-advt-IT-cell-1.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "e12c723baa358e07626b",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/mo_atf_receuitment_23112024_122603604.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "02196a261f614206678f",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-site-data-manager-project-research-scientist-ii-non-medical-isthmus-tripura",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "2dfe36f593defb52a230",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/09/Schedule-for-Screening-Written-Test-and-Interview-for-recruitment-of-Assistant-Professor-Lecturer-in-Nursing-College-of-Nursing-at-AIIMS-Mangalagiri.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "2dfe36f593defb52a230",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/10/Postponement-notice_Nursing-1.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "7137a2d5649a991875c4",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/raiii_advt_02122024044956919.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "edc6364f174dbb2d5313",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-site-supervisor-project-research-scientist-i-medical-non-medical-isthmus-tripura",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "36a070e2a4632d2d91f4",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/09/Advertisement-for-Recruitment-of-Various-Non-Faculty-Group-A-B-Posts-on-Deputation-basis-at-AIIMS-Mangalagiri.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "11846568e16242b5f3b8",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Recruitment/7th_rolling_advertisement_phase_3_advertisement_27122024053838307.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "11846568e16242b5f3b8",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/notice_for_extension_1_20012025045119085.pdf",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Deoghar – Recruitment",
+        "id": "11846568e16242b5f3b8",
+        "url": "https://aiimsdeoghar.edu.in/Content/resources/document/Notice/provisional_eligibility_list_for_7th_rolling_faculty_recruitment_phase3_08022025030902748.pdf",
+        "result": "multiple roles in official notice"
+      },
+      {
+        "source": "IIPH Shillong",
+        "id": "469589f9e2ea1954aeee",
+        "url": "https://iiphs.ac.in/recruitment-for-the-post-of-field-research-assistant-project-technical-staff-ii-isthmus",
+        "result": "title not specific or relevant"
+      },
+      {
+        "source": "AIIMS Mangalagiri – Vacancies",
+        "id": "73312fa7cc6487dfd904",
+        "url": "https://aiimsmangalagiri.edu.in/wp-content/uploads/2026/09/ADVERTISEMENT-FOR-DIRECT-RECRUITMENT-OF-FACULTY-POSTS-GROUP-‘A-IN-VARIOUS-DEPARTMENTS-OF-AIIMS-MANGALAGIRI-.pdf",
         "result": "official detail inaccessible or unreadable"
-      },
-      {
-        "source": "AIIMS Jammu – Open positions",
-        "id": "2906f1fe03ca65afdf6c",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "0034084d4a02260715f2",
-        "result": "title not specific or relevant"
-      },
-      {
-        "source": "AIIMS Deoghar – Recruitment",
-        "id": "0034084d4a02260715f2",
-        "result": "title not specific or relevant"
       }
     ],
     "published_auto_jobs": 4,

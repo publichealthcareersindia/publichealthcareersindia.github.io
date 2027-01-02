@@ -1026,7 +1026,8 @@
     "verified": "2027-01-02",
     "status": "active",
     "verification_method": "automated-official-source",
-    "auto_source": "AIIMS Rishikesh – Project jobs"
+    "auto_source": "AIIMS Rishikesh – Project jobs",
+    "last_recheck_attempt": "2027-01-02T18:18:25.397964+05:30"
   },
   {
     "id": "auto-notice-7dc42bfc97f8d1d9123d",
@@ -1050,7 +1051,8 @@
     "verified": "2027-01-02",
     "status": "active",
     "verification_method": "automated-official-source",
-    "auto_source": "AIIMS Nagpur – Recruitment"
+    "auto_source": "AIIMS Nagpur – Recruitment",
+    "last_recheck_attempt": "2027-01-02T18:18:25.397976+05:30"
   },
   {
     "id": "auto-notice-39f5ba83ddea38cc63bc",
@@ -1074,7 +1076,8 @@
     "verified": "2027-01-02",
     "status": "active",
     "verification_method": "automated-official-source",
-    "auto_source": "AIIMS Rishikesh – Project jobs"
+    "auto_source": "AIIMS Rishikesh – Project jobs",
+    "last_recheck_attempt": "2027-01-02T18:18:25.397983+05:30"
   },
   {
     "id": "auto-notice-04670dda3d1ab226d8db",
@@ -1091,7 +1094,7 @@
     "experience": "See role-specific criteria in official notice",
     "salary": "See official notice",
     "deadline": "2027-01-20",
-    "deadline_note": "Official closing/interview date checked; confirm exact cutoff and instructions in the notice.",
+    "deadline_note": "Official closing/interview date checked; confirm exact cutoff and instructions in the notice. Latest recheck: not confirmed this scan; check the official notice for changes.",
     "notification": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/Advertisement-for-VRDL-Syndromic-Surveillance-Staff-Recruitment-2026-Reg.pdf",
     "apply": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/Advertisement-for-VRDL-Syndromic-Surveillance-Staff-Recruitment-2026-Reg.pdf",
     "apply_label": "Official notice / application instructions",
